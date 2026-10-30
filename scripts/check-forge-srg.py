@@ -85,8 +85,16 @@ def main():
         assert refmap['mappings'] and refmap['data']['searge'], 'Empty production refmap'
         assert 'smoke' not in json.dumps(refmap).lower(), 'Leaked fixture refmap entries'
         assert 'dev/minetex/core/FormulaRenderer.class' in names, 'Missing renderer'
-        assert 'LICENSE-MineTeX' in names, 'Missing MineTeX license'
-        assert any(name.startswith('META-INF/licenses/') for name in names), 'Missing bundled notices'
+        assert after.read('LICENSE-MineTeX') == Path('LICENSE').read_bytes(), 'MineTeX license changed'
+        for notice in Path('forge/src/main/resources/META-INF/licenses').rglob('*'):
+            if notice.is_file():
+                entry = notice.relative_to('forge/src/main/resources').as_posix()
+                assert after.read(entry) == notice.read_bytes(), f'Bundled notice changed: {entry}'
+        core_classes = list(Path('core/build/classes/java/main').rglob('*.class'))
+        assert core_classes, 'Missing compiled core bytecode for comparison'
+        for compiled in core_classes:
+            entry = compiled.relative_to('core/build/classes/java/main').as_posix()
+            assert after.read(entry) == compiled.read_bytes(), f'Core bytecode changed: {entry}'
         for name in names:
             old, new = before.read(name), after.read(name)
             if name.endswith('.class') and name.startswith('dev/minetex/client/'):
