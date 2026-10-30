@@ -38,6 +38,12 @@ repositories {
 }
 
 dependencies {
+    if (rootProject.minecraft_version == '1.21') {
+        runtimeOnly('net.sf.jopt-simple:jopt-simple:5.0.4') {
+            version { strictly '5.0.4' }
+            because 'ModLauncher 10.2.1 requires jopt.simple'
+        }
+    }
     implementation minecraft.dependency("net.minecraftforge:forge:${rootProject.minecraftTarget.forge}")
     implementation project(':core')
     bundledLibraries 'org.scilab.forge:jlatexmath:1.0.7'
