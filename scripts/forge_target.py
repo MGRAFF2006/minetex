@@ -29,11 +29,17 @@ def load_forge_target(version, repository=None):
     return target
 
 
-def validate_forge_profile(profile, version, forge):
+def validate_forge_profile_id(profile_id, version, forge):
     """Forge has shipped both forge-VERSION and forgeVERSION profile names."""
     suffix = forge.split('-', 1)[1]
     expected_ids = {f'{version}-forge-{suffix}', f'{version}-forge{suffix}'}
-    if profile.get('inheritsFrom') != version or profile.get('id') not in expected_ids:
+    if not isinstance(profile_id, str) or profile_id not in expected_ids:
+        raise ValueError(f'Expected exact Forge{forge} profile for Minecraft{version}')
+
+
+def validate_forge_profile(profile, version, forge):
+    validate_forge_profile_id(profile.get('id'), version, forge)
+    if profile.get('inheritsFrom') != version:
         raise ValueError(f'Expected exact Forge{forge} profile for Minecraft{version}')
     expected_libraries = {f'net.minecraftforge:forge:{forge}:universal',
                           f'net.minecraftforge:fmlloader:{forge}'}

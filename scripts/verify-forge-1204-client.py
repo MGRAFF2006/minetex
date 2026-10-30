@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 from zipfile import ZipFile
-from forge_target import load_forge_target, validate_forge_profile
+from forge_target import load_forge_target, validate_forge_profile, validate_forge_profile_id
 
 
 def allowed(rules):
@@ -66,6 +66,25 @@ def verified_file(root, artifact):
     return path
 
 
+def profile_client_jar(client, game, profile_id, chain):
+    if (not profile_id or profile_id in ('.', '..')
+            or Path(profile_id).name != profile_id or '\\' in profile_id):
+        raise ValueError('Expected a profile basename for the private client alias')
+    # Older installed profiles exclude this basename from the bootstrap module layer.
+    declarations = [argument for profile in chain
+                    for argument in profile.get('arguments', {}).get('jvm', [])
+                    if isinstance(argument, str) and argument.startswith('-DignoreList=')]
+    if not declarations:
+        return client
+    ignored = declarations[-1].split('=', 1)[1].replace('${version_name}', profile_id).split(',')
+    if profile_id + '.jar' not in ignored or any(client.name.startswith(prefix) for prefix in ignored):
+        return client
+    staged = game / (profile_id + '.jar')
+    with client.open('rb') as source, staged.open('xb') as output:
+        shutil.copyfileobj(source, output)
+    return staged
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--client-root', required=True, type=Path)
@@ -82,9 +101,11 @@ def main():
         (evidence / name).unlink(missing_ok=True)
     target = load_forge_target(args.minecraft_version)
     version, forge = args.minecraft_version, target['forge']
+    validate_forge_profile_id(args.profile, version, forge)
     chain = profile_chain(root, args.profile)
     assert chain[0]['id'] == version, f'Expected exact Minecraft{version} base profile'
     validate_forge_profile(chain[-1], version, forge)
+    assert chain[-1]['id'] == args.profile, 'Installed profile id differs from requested name'
     # A child Maven coordinate overrides its parent at group/artifact/classifier.
     libraries = {}
     for profile in chain:
@@ -133,7 +154,7 @@ def main():
         expected = chain[0].get('downloads', {}).get('client', {}).get('sha1')
         if expected:
             assert hashlib.sha1(client.read_bytes()).hexdigest() == expected, 'Vanilla client checksum mismatch'
-        classpath.append(client)
+        classpath.append(profile_client_jar(client, game, args.profile, chain))
         index = next(p['assetIndex']['id'] for p in reversed(chain) if 'assetIndex' in p)
         properties = {
             'natives_directory': str(natives), 'launcher_name': 'MineTeXProductionProof',
