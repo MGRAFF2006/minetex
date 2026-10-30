@@ -427,7 +427,7 @@ public final class DocumentSmokeHarness {
         Path fixture = Path.of(selected).toAbsolutePath().normalize();
         engine = Path.of(configuredEngine).toAbsolutePath().normalize();
         require(Files.isRegularFile(fixture) && Files.isExecutable(engine), "explicit source and engine exist");
-        compileProject = folder.resolveSibling("document-smoke-project");
+        compileProject = folder.resolveSibling("document-smoke-project").normalize();
         Files.createDirectories(compileProject);
         compileSource = compileProject.resolve("main.tex");
         originalSource = Files.readAllBytes(fixture);

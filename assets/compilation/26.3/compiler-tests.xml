@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.minetex.document.TectonicJobTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-30T15:35:46.251Z" hostname="box-node-10cd8959df33a210" time="1.357">
+  <properties/>
+  <testcase name="refusesSymlinkPdfAndCleanupPreservesItsSourceTarget()" classname="dev.minetex.document.TectonicJobTest" time="0.031"/>
+  <testcase name="successfulExitWithoutNewPdfCannotReuseAProjectPdf()" classname="dev.minetex.document.TectonicJobTest" time="0.011"/>
+  <testcase name="gameJvmShutdownStopsCompilerAndChildAndDeletesOwnedOutput()" classname="dev.minetex.document.TectonicJobTest" time="0.489"/>
+  <testcase name="runsFixedArgumentsInSourceProjectAndReturnsOnlyFreshOutput()" classname="dev.minetex.document.TectonicJobTest" time="0.023"/>
+  <testcase name="stopsCompilerWhenDiagnosticOrOutputLimitsAreExceeded()" classname="dev.minetex.document.TectonicJobTest" time="0.023"/>
+  <testcase name="stopsUnresponsiveCompilerAtDeadline()" classname="dev.minetex.document.TectonicJobTest" time="0.328"/>
+  <testcase name="closeStopsCompilerAndObservedChildAndCleansOutput()" classname="dev.minetex.document.TectonicJobTest" time="0.425"/>
+  <testcase name="missingCompilerAndCachedPackageErrorKeepSourceAndUsefulDiagnostic()" classname="dev.minetex.document.TectonicJobTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

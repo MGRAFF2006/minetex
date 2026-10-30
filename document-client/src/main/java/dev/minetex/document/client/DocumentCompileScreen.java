@@ -145,7 +145,7 @@ public final class DocumentCompileScreen extends Screen {
                     compiling = false;
                     String message = exception.getMessage();
                     status = message == null ? "Compilation failed. Check the executable and cached packages; original source is retained." : message;
-                    diagnostic = status + "\n" + details;
+                    diagnostic = details.isEmpty() ? status : details;
                     updateButtons();
                     triggerImmediateNarration(false);
                 });
@@ -192,8 +192,9 @@ public final class DocumentCompileScreen extends Screen {
         graphics.enableScissor(12, 162, width - 12, height - 8);
         graphics.textWithWordWrap(font, Component.literal(status), 16, 166, width - 32, 0xfff2dfaa);
         int statusHeight = font.split(Component.literal(status), width - 32).size() * font.lineHeight;
-        if (!diagnostic.isEmpty()) {
-            String excerpt = diagnostic.substring(0, Math.min(1500, diagnostic.length())).replaceAll("[\\p{Cntrl}&&[^\\n]]", " ");
+        String detail = diagnostic.startsWith(status) ? diagnostic.substring(status.length()).stripLeading() : diagnostic;
+        if (!detail.isEmpty()) {
+            String excerpt = detail.substring(0, Math.min(1500, detail.length())).replaceAll("[\\p{Cntrl}&&[^\\n]]", " ");
             graphics.textWithWordWrap(font, Component.literal(excerpt), 16, 166 + Math.max(32, statusHeight), width - 32, 0xffc3cbd5);
         }
         graphics.disableScissor();
