@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 from zipfile import ZipFile
-from forge_target import load_forge_target
+from forge_target import load_forge_target, validate_forge_profile
 
 
 def allowed(rules):
@@ -84,7 +84,7 @@ def main():
     version, forge = args.minecraft_version, target['forge']
     chain = profile_chain(root, args.profile)
     assert chain[0]['id'] == version, f'Expected exact Minecraft{version} base profile'
-    assert chain[-1]['id'].endswith('-' + forge.split('-', 1)[1]), f'Expected exact Forge{forge} profile'
+    validate_forge_profile(chain[-1], version, forge)
     # A child Maven coordinate overrides its parent at group/artifact/classifier.
     libraries = {}
     for profile in chain:
@@ -109,9 +109,9 @@ def main():
                 classpath.append(verified_file(root / 'libraries', artifact))
             else:
                 coordinate = library['name'].split(':')
-                group, name, version = coordinate[:3]
+                group, name, library_version = coordinate[:3]
                 classifier = '-' + coordinate[3] if len(coordinate) > 3 else ''
-                path = root / 'libraries' / group.replace('.', '/') / name / version / f'{name}-{version}{classifier}.jar'
+                path = root / 'libraries' / group.replace('.', '/') / name / library_version / f'{name}-{library_version}{classifier}.jar'
                 assert path.is_file(), f'Missing installed Forge library: {path}'
                 classpath.append(path)
             classifier = library.get('natives', {}).get('linux')
@@ -151,8 +151,10 @@ def main():
         assert main_class != 'net.minecraft.client.main.Main', 'Expected Forge production bootstrap'
         assert not any('userdev' in value.lower() for value in [*jvm, *game_args]), 'Userdev launch rejected'
         assert not any('mixin.config' in value or 'refMapRemapping' in value for value in [*jvm, *game_args])
+        # Forge 49.0.2 omits this property and otherwise searches the isolated game directory.
         command = [str(args.java.resolve()), '-Xms32m', '-Xmx2G',
                    '-Dminetex.smoke.screenshot=' + str(evidence / 'forge-production.png'),
+                   '-DlibraryDirectory=' + str(root / 'libraries'),
                    *jvm, main_class, *game_args, '--width', '1280', '--height', '720']
         (game / 'options.txt').write_text('soundCategory_master:0.0\nnarrator:0\npauseOnLostFocus:false\nmaxFps:30\n')
         (evidence / 'forge-production-command.json').write_text(json.dumps(command, indent=2) + '\n')

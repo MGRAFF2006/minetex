@@ -27,3 +27,15 @@ def load_forge_target(version, repository=None):
     if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{40}', digest):
         raise ValueError(f'Minecraft {version} needs a lowercase 40-hex forge_installer_sha1')
     return target
+
+
+def validate_forge_profile(profile, version, forge):
+    """Forge has shipped both forge-VERSION and forgeVERSION profile names."""
+    suffix = forge.split('-', 1)[1]
+    expected_ids = {f'{version}-forge-{suffix}', f'{version}-forge{suffix}'}
+    if profile.get('inheritsFrom') != version or profile.get('id') not in expected_ids:
+        raise ValueError(f'Expected exact Forge{forge} profile for Minecraft{version}')
+    expected_libraries = {f'net.minecraftforge:forge:{forge}:universal',
+                          f'net.minecraftforge:fmlloader:{forge}'}
+    if not any(library.get('name') in expected_libraries for library in profile.get('libraries', [])):
+        raise ValueError(f'Forge profile has no exact {forge} runtime library')
