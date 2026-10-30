@@ -1,0 +1,42 @@
+{
+  "source_commit": "a81dfa215d5b86b2db28e5d26698b1dc7fba8c26",
+  "implementation": "26.3 book and lectern reading only; signs remain separate",
+  "tests": {
+    "core": 8,
+    "document": 17
+  },
+  "inline_clients": "Fabric and Forge passed all 28 states, integrated world/server and teardown",
+  "reader_clients": "Fabric and Forge passed; original cached precompiled PDF",
+  "compiler_clients": "blocked: authorized 11pt/no-booktabs input reaches missing lmroman17-regular font; Forge not repeated",
+  "compiler_input_variant": "12pt to 11pt, remove booktabs package, top/mid/bottomrule to hline; no other changes",
+  "original_12pt_script": "not passed in this regression; absent cached size12.clo/booktabs.sty",
+  "warm_chat_package_regressions": [
+    "26.3 Fabric/Forge passed",
+    "26.1 Fabric/Forge passed; book overlay absent"
+  ],
+  "graphics": {
+    "fabric": {
+      "backend": "Vulkan",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+    },
+    "forge": {
+      "backend": "Vulkan",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+    }
+  },
+  "visual_review": "all 28 inline states per loader and all 11 reader states per loader inspected",
+  "limits": [
+    "large forced-Unicode GUI can place vanilla navigation below viewport",
+    "native movement tutorial toast can cover library Refresh",
+    "no OpenGL support claim"
+  ],
+  "review": "parent independent feature/bug review pending; no PR while compiler regression blocked",
+  "attribution": {
+    "agent": "minetex-inline-books",
+    "runtime": "T3 Code/Codex/OpenAI",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  }
+}

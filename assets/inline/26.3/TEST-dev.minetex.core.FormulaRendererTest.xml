@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.minetex.core.FormulaRendererTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-30T21:33:07.155Z" hostname="box-node-c83022c4421d7435" time="0.664">
+  <properties/>
+  <testcase name="rejectsOversizedSourceDeepNestingAndOversizedOutput()" classname="dev.minetex.core.FormulaRendererTest" time="0.558"/>
+  <testcase name="rendersRealMathToTransparentPixelsWithUsefulMetrics()" classname="dev.minetex.core.FormulaRendererTest" time="0.06"/>
+  <testcase name="invalidOrExecutableTexFallsBackWithoutRendering()" classname="dev.minetex.core.FormulaRendererTest" time="0.002"/>
+  <testcase name="repeatedMathReusesRasterAndOldEntriesAreEvicted()" classname="dev.minetex.core.FormulaRendererTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

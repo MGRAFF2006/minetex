@@ -158,8 +158,11 @@ retain formula textures; page layout is remeasured on every visit.
 The additional retained pixel storage is bounded by 16 MiB of Java raster images
 (registry plus renderer cache), 8 MiB of native image pixels and 8 MiB of GPU
 texture pixels. Shared images can reduce that total; object overhead and temporary
-JLaTeXMath rendering allocations are additional. This source description does
-not establish client verification; see the dedicated inline fixture evidence.
+JLaTeXMath rendering allocations are additional. The separate
+[inline fixture](inline-smoke/README.md) passed on both isolated 26.3 development
+clients; its [captures, source hashes and regression status](assets/inline/26.3/checkpoint.json)
+record the tested scope. These captures use llvmpipe software Vulkan and do not
+establish OpenGL or older-target book support.
 
 Vanilla's fixed book controls can fall below the viewport at very large GUI
 scales. The forced-Unicode/requested-scale-3 capture at 1280 × 720 demonstrates

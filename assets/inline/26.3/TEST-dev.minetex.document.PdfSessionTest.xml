@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.minetex.document.PdfSessionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-30T21:33:08.677Z" hostname="box-node-c83022c4421d7435" time="1.595">
+  <properties/>
+  <testcase name="cleanupRemovesSymlinkWithoutDeletingItsTarget()" classname="dev.minetex.document.PdfSessionTest" time="0.083"/>
+  <testcase name="startupTimeoutKillsHelperAndRemovesPrivateFiles()" classname="dev.minetex.document.PdfSessionTest" time="0.276"/>
+  <testcase name="rejectsInvalidPdfAndHugePageWithUsefulErrors()" classname="dev.minetex.document.PdfSessionTest" time="0.448"/>
+  <testcase name="rendersSelectedPagesAndPreservesAspectRatioWithinRequestedBounds()" classname="dev.minetex.document.PdfSessionTest" time="0.335"/>
+  <testcase name="rejectsOversizedProtocolImageBeforeAllocatingItInGameJvm()" classname="dev.minetex.document.PdfSessionTest" time="0.049"/>
+  <testcase name="closeRemovesWorkerFontCacheAndNestedTemporaryFiles()" classname="dev.minetex.document.PdfSessionTest" time="0.041"/>
+  <testcase name="closeDuringBlockedRenderUnblocksCallerAndRemovesPrivateFiles()" classname="dev.minetex.document.PdfSessionTest" time="0.061"/>
+  <testcase name="interruptDuringBlockedRenderKillsHelper()" classname="dev.minetex.document.PdfSessionTest" time="0.055"/>
+  <testcase name="gameJvmShutdownKillsBlockedHelperAndRemovesPrivateFiles()" classname="dev.minetex.document.PdfSessionTest" time="0.227"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
