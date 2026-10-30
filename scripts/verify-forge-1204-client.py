@@ -75,6 +75,9 @@ def main():
     parser.add_argument('--evidence', required=True, type=Path)
     args = parser.parse_args()
     root, evidence = args.client_root.resolve(), args.evidence.resolve()
+    evidence.mkdir(parents=True, exist_ok=True)
+    for name in ['forge-srg-runtime.json', 'forge-production.png', 'forge-production.png.passed']:
+        (evidence / name).unlink(missing_ok=True)
     chain = profile_chain(root, args.profile)
     assert chain[0]['id'] == '1.20.4', 'Expected exact Minecraft1.20.4 base profile'
     assert '49.2.13' in chain[-1]['id'], 'Expected exact Forge49.2.13 profile'
@@ -84,9 +87,6 @@ def main():
         for library in profile.get('libraries', []):
             coordinate = library['name'].split(':')
             libraries[tuple(coordinate[:2] + coordinate[3:])] = library
-    evidence.mkdir(parents=True, exist_ok=True)
-    for name in ['forge-srg-runtime.json', 'forge-production.png', 'forge-production.png.passed']:
-        (evidence / name).unlink(missing_ok=True)
     with tempfile.TemporaryDirectory(prefix='minetex-srg-client-') as temporary:
         game = Path(temporary)
         natives = game / 'natives'
