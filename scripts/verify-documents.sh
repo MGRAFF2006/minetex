@@ -12,6 +12,8 @@ evidence_dir="build/document-smoke/$version"
 fixture_dir="$PWD/document-smoke/fixtures"
 export MINETEX_DOCUMENT_RED_CAPTURE="$PWD/assets/documents/26.3/blank-fit-before.png"
 mkdir -p "$evidence_dir"
+# Invalidate previous success before fixture compilation or builds can fail.
+rm -f "$evidence_dir/fabric.png.passed" "$evidence_dir/forge.png.passed"
 if [[ -f "$evidence_dir/verified.json" ]]; then
     mv "$evidence_dir/verified.json" "$evidence_dir/verified.previous.json"
 fi

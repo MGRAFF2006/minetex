@@ -46,7 +46,7 @@ public class DocumentLibraryScreen extends Screen {
         int rows = visibleRows();
         for (int index = offset; index < Math.min(documents.size(), offset + rows); index++) {
             Path path = documents.get(index);
-            String label = font.plainSubstrByWidth(path.getFileName().toString(), width - 40);
+            String label = font.plainSubstrByWidth(libraryFolder().relativize(path).toString(), width - 40);
             addRenderableWidget(Button.builder(Component.literal(label), b -> select(path))
                     .bounds(16, 86 + (index - offset) * 24, width - 32, 20).build());
         }
@@ -67,9 +67,9 @@ public class DocumentLibraryScreen extends Screen {
             try {
                 Path directory = libraryFolder();
                 Files.createDirectories(directory);
-                try (Stream<Path> paths = Files.list(directory)) {
+                try (Stream<Path> paths = Files.walk(directory, 3)) {
                     return paths.filter(Files::isRegularFile)
-                            .filter(p -> p.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".pdf"))
+                            .filter(DocumentLibraryScreen::supportedFile)
                             .limit(1001).sorted(Comparator.comparing(p -> p.getFileName().toString())).toList();
                 }
             } catch (IOException exception) {
@@ -80,24 +80,33 @@ public class DocumentLibraryScreen extends Screen {
             documents = error == null ? files.subList(0, Math.min(1000, files.size())) : List.of();
             offset = Math.min(offset, Math.max(0, documents.size() - visibleRows()));
             status = error != null ? "Cannot read folder. Check its permissions, then Refresh."
-                    : documents.isEmpty() ? "No PDFs yet. Add a PDF to this folder, then Refresh."
-                    : files.size() > 1000 ? "Showing first 1000 PDFs. Select a file to read."
-                    : "Select a local PDF to read. You can also drop a PDF here.";
+                    : documents.isEmpty() ? "No documents yet. Add a PDF or TeX project here, then Refresh."
+                    : files.size() > 1000 ? "Showing first 1000 documents. Select a PDF or TeX source."
+                    : "Select a PDF to read or a TeX source to compile. You can also drop one here.";
             layout();
             triggerImmediateNarration(false);
         }));
     }
 
+    private static boolean supportedFile(Path path) {
+        String name = path.getFileName().toString().toLowerCase(Locale.ROOT);
+        return name.endsWith(".pdf") || name.endsWith(".tex");
+    }
+
     public void select(Path file) {
-        minecraft.setScreenAndShow(new DocumentReaderScreen(this, file));
+        if (file.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".tex")) {
+            minecraft.setScreenAndShow(new DocumentCompileScreen(this, file));
+        } else {
+            minecraft.setScreenAndShow(new DocumentReaderScreen(this, file));
+        }
     }
 
     @Override
     public void onFilesDrop(List<Path> paths) {
-        if (paths.size() == 1 && paths.getFirst().getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".pdf")) {
+        if (paths.size() == 1 && supportedFile(paths.getFirst())) {
             select(paths.getFirst());
         } else {
-            status = "Drop one local PDF file to read it.";
+            status = "Drop one local PDF or .tex source file.";
             triggerImmediateNarration(false);
         }
     }
@@ -111,7 +120,7 @@ public class DocumentLibraryScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, width, height, 0xff20252b);
         graphics.centeredText(font, title, width / 2, 36, 0xffffffff);
-        graphics.text(font, "Local PDF folder:", 16, 52, 0xffc3cbd5);
+        graphics.text(font, "Local document folder:", 16, 52, 0xffc3cbd5);
         graphics.text(font, font.plainSubstrByWidth(libraryFolder().toString(), width - 32), 16, 64, 0xffc3cbd5);
         graphics.textWithWordWrap(font, Component.literal(status), 16, height - 52, width - 32, 0xfff2dfaa);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);

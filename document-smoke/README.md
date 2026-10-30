@@ -50,3 +50,32 @@ blocked, bounded protocol images, scoped font/temp cleanup, symlink safety and
 normal JVM shutdown during a blocked render. Each dependency's license/notice,
 Java 8 class version, isolated helper bundling and fixture exclusion are checked
 by the verification script. This proves PDF importing, not product TeX compilation.
+
+## Optional local compilation fixture
+
+The compiler verification runs the complete reader flow first, then selects a
+local `.tex` project through the real library's drop handler. Selection alone
+must leave the compiler idle. The harness fills the explicit executable field
+and clicks **Compile**, then waits for the actual Tectonic process, generated
+PDF and Minecraft reader. Both page captures use the same document-ink check
+and original blank-capture rejection as the importing flow.
+
+```sh
+TECTONIC=/absolute/path/to/tectonic scripts/verify-compilation.sh 26.3
+```
+
+This requires the same explicitly prepared offline package cache and does not
+download an engine or packages. The harness copies the fixture project into its
+isolated game directory and checks that the source and image bytes survive
+successful compilation. It also exercises an absent executable, a real
+undefined-command TeX error with retained diagnostics and cache guidance, and
+cancellation of a real infinite TeX loop. Cancellation waits for the native
+process to start, clicks **Cancel**, and checks that it exits while the source
+stays available. Temporary compiler output remains owned by the product flow.
+
+The runner sets `MINETEX_COMPILE_SMOKE=1` only for this explicit verification and
+copies logs, state captures and `compilation-verified.json` to
+`build/compile-smoke/26.3/`. It leaves the published reader proof under
+`assets/documents/26.3/` unchanged. A successful compile here demonstrates this
+project and cached Tectonic package set; it does not claim every TeX engine,
+package or external-tool workflow is supported.

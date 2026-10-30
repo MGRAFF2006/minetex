@@ -1,17 +1,20 @@
 package dev.minetex.documentsmoke;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import dev.minetex.document.client.DocumentCompileScreen;
 import dev.minetex.document.client.DocumentLibraryScreen;
 import dev.minetex.document.client.DocumentReaderScreen;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
@@ -40,6 +43,16 @@ public final class DocumentSmokeHarness {
     private static Path screenshot;
     private static Path folder;
     private static Path hidden;
+    private static DocumentCompileScreen compiler;
+    private static DocumentCompileScreen successfulCompiler;
+    private static Path compileProject;
+    private static Path compileSource;
+    private static Path engine;
+    private static byte[] originalSource;
+    private static byte[] originalImage;
+    private static byte[] originalErrorSource;
+    private static byte[] originalLoopSource;
+    private static boolean compileSmoke;
     private static double zoom;
     private static double scroll;
     private static final List<String> FILES = List.of("full-document.pdf", "invalid.pdf", "huge-page.pdf");
@@ -66,6 +79,7 @@ public final class DocumentSmokeHarness {
         for (String file : FILES) { require(Files.isRegularFile(folder.resolve(file)), "fixture exists: " + file); }
         log("initial screen=" + minecraft.gui.screen().getClass().getSimpleName());
         origin = minecraft.gui.screen();
+        compileSmoke = "1".equals(System.getenv("MINETEX_COMPILE_SMOKE"));
         rejectOriginalBlankCapture();
         advance(0);
         started = true;
@@ -216,7 +230,7 @@ public final class DocumentSmokeHarness {
                 }
                 case 19 -> {
                     if (library.statusText().contains("Loading")) { return; }
-                    require(library.statusText().contains("No PDFs"), "empty library explains how to add PDF files");
+                    require(library.statusText().contains("No documents yet"), "empty library explains how to add PDF files");
                     require(!hasButton(library, "full-document.pdf"), "empty library removes stale file buttons");
                     capture(minecraft, "empty-library", 20);
                 }
@@ -260,20 +274,188 @@ public final class DocumentSmokeHarness {
                 }
                 case 25 -> {
                     reader.onClose();
-                    Files.createDirectories(screenshot.getParent());
-                    Files.writeString(screenshot.resolveSibling(screenshot.getFileName() + ".passed"),
-                            "PASS Minecraft 26.3: actual title/book library entries, full LaTeX PDF pages, "
-                            + "GPU textures, fit/zoom/scroll/drag, navigation, cancel/close/reopen, "
-                            + "origin preservation, invalid/huge PDF errors, empty library, GUI scale.\n");
-                    log("PASS screenshot-prefix=" + screenshot);
-                    minecraft.execute(minecraft::stop);
-                    advance(26);
+                    if (compileSmoke) {
+                        prepareCompileProject();
+                        minecraft.options.guiScale().set(2);
+                        minecraft.resizeGui();
+                        library.onFilesDrop(List.of(compileSource));
+                        compiler = requireCompiler(minecraft);
+                        require(!compiler.isCompiling(), "dropping source does not start a compiler automatically");
+                        require(compiler.sourceFile().equals(compileSource), "compile screen retains selected project source");
+                        engineField(compiler).setValue(compileProject.resolve("missing-tectonic").toString());
+                        click(compiler, "Compile");
+                        advance(26);
+                    } else {
+                        finish(minecraft);
+                    }
+                }
+                case 26 -> {
+                    if (compiler.isCompiling()) { return; }
+                    require(minecraft.gui.screen() == compiler, "missing compiler stays on source screen");
+                    String failure = (compiler.statusText() + " " + compiler.diagnosticText()).toLowerCase();
+                    require(failure.contains("missing") || failure.contains("executable"),
+                            "missing engine reports how to select an existing executable");
+                    require(Files.isRegularFile(compiler.sourceFile()), "missing engine preserves source");
+                    capture(minecraft, "compile-missing-engine", 27);
+                }
+                case 27 -> {
+                    engineField(compiler).setValue(engine.toString());
+                    click(compiler, "Compile");
+                    require(compiler.isCompiling(), "Compile explicitly starts the real local engine");
+                    successfulCompiler = compiler;
+                    advance(28);
+                }
+                case 28 -> {
+                    if (!(minecraft.gui.screen() instanceof DocumentReaderScreen)) {
+                        require(compiler.isCompiling(), "real compilation succeeds: " + compiler.statusText()
+                                + " " + compiler.diagnosticText());
+                        return;
+                    }
+                    reader = requireReader(minecraft);
+                    if (!reader.hasPageTexture()) { return; }
+                    require(reader.documentPages() >= 2, "actual local TeX project produces a multiple-page PDF");
+                    require(Arrays.equals(originalSource, Files.readAllBytes(compileSource)),
+                            "successful compilation preserves the original source bytes");
+                    require(Arrays.equals(originalImage, Files.readAllBytes(compileProject.resolve("sample-image.png"))),
+                            "successful compilation preserves the original project image");
+                    capture(minecraft, "compile-page-1-fit", 29);
+                }
+                case 29 -> {
+                    click(reader, "Fit width");
+                    zoom = reader.displayedScale();
+                    click(reader, "+");
+                    require(reader.displayedScale() > zoom, "compiled PDF supports reader zoom");
+                    reader.mouseScrolled(200, 140, 0, -4);
+                    capture(minecraft, "compile-page-1-zoom", 30);
+                }
+                case 30 -> {
+                    click(reader, "Next");
+                    require(reader.documentPage() == 1, "compiled PDF supports page navigation");
+                    advance(31);
+                }
+                case 31 -> {
+                    if (!reader.hasPageTexture()) { return; }
+                    capture(minecraft, "compile-page-2-fit", 32);
+                }
+                case 32 -> {
+                    click(reader, "Fit width");
+                    capture(minecraft, "compile-page-2-width", 33);
+                }
+                case 33 -> {
+                    reader.onClose();
+                    require(minecraft.gui.screen() == successfulCompiler, "compiled reader returns to its source screen");
+                    require(successfulCompiler.sourceFile().equals(compileSource), "reader Back preserves project selection");
+                    require(Files.isRegularFile(compileSource), "reader close retains original source file");
+                    successfulCompiler.onClose();
+                    require(minecraft.gui.screen() == library, "source Back restores local library");
+                    library.onFilesDrop(List.of(compileProject.resolve("compile-error.tex")));
+                    compiler = requireCompiler(minecraft);
+                    require(!compiler.isCompiling(), "selecting a failed project also requires explicit Compile");
+                    engineField(compiler).setValue(engine.toString());
+                    click(compiler, "Compile");
+                    advance(34);
+                }
+                case 34 -> {
+                    if (compiler.isCompiling()) { return; }
+                    require(minecraft.gui.screen() == compiler, "real TeX error retains its source screen");
+                    require(Files.isRegularFile(compiler.sourceFile()), "compile error retains source file");
+                    require(compiler.diagnosticText().toLowerCase().contains("undefined control sequence"),
+                            "real engine diagnostic identifies the source error");
+                    require(Arrays.equals(originalErrorSource, Files.readAllBytes(compiler.sourceFile())),
+                            "compile error preserves the original source bytes");
+                    String failure = (compiler.statusText() + " " + compiler.diagnosticText()).toLowerCase();
+                    require(failure.contains("cache") && (failure.contains("only-cached") || failure.contains("offline")),
+                            "compile error explains offline package-cache preparation");
+                    capture(minecraft, "compile-source-error", 35);
+                }
+                case 35 -> {
+                    compiler.onClose();
+                    require(minecraft.gui.screen() == library, "failed source Back returns to library");
+                    library.onFilesDrop(List.of(compileProject.resolve("compile-loop.tex")));
+                    compiler = requireCompiler(minecraft);
+                    engineField(compiler).setValue(engine.toString());
+                    click(compiler, "Compile");
+                    advance(36);
+                }
+                case 36 -> {
+                    require(compiler.isCompiling(), "looping project is still compiling before explicit Cancel");
+                    if (!hasCompilerProcess(compileProject.resolve("compile-loop.tex"))) { return; }
+                    click(compiler, "Cancel");
+                    advance(37);
+                }
+                case 37 -> {
+                    if (compiler.isCompiling() || hasCompilerProcess(compileProject.resolve("compile-loop.tex"))) { return; }
+                    require(minecraft.gui.screen() == compiler, "Cancel retains source screen");
+                    require(Files.isRegularFile(compiler.sourceFile()), "Cancel retains source file");
+                    require(Arrays.equals(originalLoopSource, Files.readAllBytes(compiler.sourceFile())),
+                            "Cancel preserves the original source bytes");
+                    require((compiler.statusText() + " " + compiler.diagnosticText()).toLowerCase().contains("cancel"),
+                            "Cancel exposes a useful completion state");
+                    capture(minecraft, "compile-cancelled", 38);
+                }
+                case 38 -> {
+                    compiler.onClose();
+                    require(minecraft.gui.screen() == library, "cancelled source Back returns to library");
+                    log("COMPILE PASS: explicit local TeX -> Tectonic -> real two-page PDF -> Minecraft, "
+                            + "missing engine, real TeX error, source/project preservation, native-process cancellation");
+                    finish(minecraft);
                 }
                 default -> { }
             }
         } catch (IOException exception) {
             throw new IllegalStateException("MINETEX_DOCUMENT_SMOKE FAIL: fixture I/O", exception);
         }
+    }
+
+    private static void prepareCompileProject() throws IOException {
+        String selected = System.getenv("MINETEX_COMPILE_PROJECT");
+        String configuredEngine = System.getenv("TECTONIC");
+        require(selected != null && configuredEngine != null, "compile smoke has explicit source and local executable");
+        Path fixture = Path.of(selected).toAbsolutePath().normalize();
+        engine = Path.of(configuredEngine).toAbsolutePath().normalize();
+        require(Files.isRegularFile(fixture) && Files.isExecutable(engine), "explicit source and engine exist");
+        compileProject = folder.resolveSibling("document-smoke-project");
+        Files.createDirectories(compileProject);
+        compileSource = compileProject.resolve("main.tex");
+        originalSource = Files.readAllBytes(fixture);
+        originalImage = Files.readAllBytes(fixture.resolveSibling("sample-image.png"));
+        Files.write(compileSource, originalSource);
+        Files.write(compileProject.resolve("sample-image.png"), originalImage);
+        for (String name : List.of("compile-error.tex", "compile-loop.tex")) {
+            Files.copy(fixture.resolveSibling(name), compileProject.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+        }
+        originalErrorSource = Files.readAllBytes(compileProject.resolve("compile-error.tex"));
+        originalLoopSource = Files.readAllBytes(compileProject.resolve("compile-loop.tex"));
+    }
+
+    private static EditBox engineField(DocumentCompileScreen screen) {
+        return screen.children().stream().filter(child -> child instanceof EditBox).map(child -> (EditBox) child)
+                .findFirst().orElseThrow(() -> new IllegalStateException("Compile screen has no engine field"));
+    }
+
+    private static boolean hasCompilerProcess(Path source) {
+        try (var children = ProcessHandle.current().descendants()) {
+            return children.anyMatch(child -> child.isAlive()
+                    && child.info().arguments().map(arguments -> Arrays.asList(arguments).contains(source.toString())).orElse(false));
+        }
+    }
+
+    private static DocumentCompileScreen requireCompiler(Minecraft minecraft) {
+        require(minecraft.gui.screen() instanceof DocumentCompileScreen, "local source selection opens explicit compile screen");
+        return (DocumentCompileScreen) minecraft.gui.screen();
+    }
+
+    private static void finish(Minecraft minecraft) throws IOException {
+        Files.createDirectories(screenshot.getParent());
+        Files.writeString(screenshot.resolveSibling(screenshot.getFileName() + ".passed"),
+                "PASS Minecraft 26.3: actual title/book library entries, full LaTeX PDF pages, "
+                + "GPU textures, fit/zoom/scroll/drag, navigation, cancel/close/reopen, "
+                + "origin preservation, invalid/huge PDF errors, empty library, GUI scale."
+                + (compileSmoke ? " Explicit local real-engine compilation, missing engine, source error, retained project and cancel." : "")
+                + "\n");
+        log("PASS screenshot-prefix=" + screenshot);
+        minecraft.execute(minecraft::stop);
+        advance(99);
     }
 
     private static DocumentReaderScreen requireReader(Minecraft minecraft) {
@@ -315,7 +497,7 @@ public final class DocumentSmokeHarness {
         Path file = screenshot.resolveSibling(screenshot.getFileName().toString().replace(".png", "-" + name + ".png"));
         Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
             try (image) {
-                if (name.startsWith("page-") || name.equals("small-gui")) {
+                if (name.startsWith("page-") || name.startsWith("compile-page-") || name.equals("small-gui")) {
                     requirePageContent(image, name);
                 }
                 Files.createDirectories(file.getParent());

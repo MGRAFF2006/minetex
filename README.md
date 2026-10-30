@@ -85,6 +85,39 @@ Password-protected PDFs, interactive links/forms, selection/search, and optional
 PDFBox codecs such as JPEG 2000/JBIG2 are not supported in this first reader.
 Errors leave the original PDF untouched and let you return to the library.
 
+### Compile a local TeX project (optional, 26.3 only)
+
+The library also lists `.tex` sources in the document folder and up to two
+nested project directories. Select one, or drop a local `.tex` file onto the
+library. The compile screen shows the source and its project directory. Enter
+the path to an **existing Tectonic executable**, then click **Compile**.
+Selecting a source or opening a book never starts compilation automatically.
+The saved engine path is local to this game directory (`minetex/tectonic.properties`).
+
+Tectonic 0.17.0 is tested. Install/configure the engine and prepare its package
+cache yourself outside Minecraft before using it here. MineTeX invokes it with
+`--only-cached --untrusted`, fixed arguments and the source's parent directory,
+so ordinary project images and included sources remain available. It never
+installs TeX, downloads packages, enables shell escape or compiles a server's
+request. A missing engine, missing cached package or source error stays visible
+with the original project retained; **Copy log** preserves the bounded diagnostic.
+
+A successful compilation opens the real PDF in the same reader. **Back** returns
+to its source screen; compile again to rebuild after editing your original file.
+**Cancel**, **Back**, switching screens and normal game shutdown stop the owned
+compiler/process tree and clean private job output. Each job has a 120-second
+deadline, a 64 KiB diagnostic cap and a monitored 64 MiB output limit. These are
+process controls; `--untrusted` is an engine flag, not an OS sandbox or a hard
+native-memory/disk quota. Sources and project assets are never copied over or
+rewritten by the product.
+
+This uses Tectonic's XeTeX-based engine and available cached packages, including
+many practical LaTeX packages. It does not promise every LuaTeX/pdfTeX package
+or an external-tool workflow. Compile with a full TeX Live installation or another
+engine outside Minecraft and import its PDF when those features are required.
+The [Tectonic compile reference](https://tectonic-typesetting.github.io/book/latest/v2cli/compile.html)
+describes its flags and offline/untrusted limits.
+
 The separate [document client fixture](document-smoke/README.md) exercises the
 reader using a real, multi-page LaTeX PDF. Its source and test clients are excluded
 from distributable jars.
