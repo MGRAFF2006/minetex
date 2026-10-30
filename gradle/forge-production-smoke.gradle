@@ -1,0 +1,47 @@
+// A real Forge mod fixture, compiled separately and never added to dev runs or distributions.
+if (project.hasProperty('smoke')) {
+    throw new GradleException('Use productionSmoke separately from the named development smoke mode')
+}
+def overlays = rootProject.minecraftTarget.production_smoke_set
+if (!(overlays instanceof List) || overlays.empty) {
+    throw new GradleException('productionSmoke requires a target production_smoke_set overlay list')
+}
+sourceSets {
+    productionSmoke {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+configureSmokeSources(sourceSets.productionSmoke, overlays)
+configurations.productionSmokeAnnotationProcessor.extendsFrom(configurations.annotationProcessor)
+renamer.mixin.source(sourceSets.productionSmoke) {
+    refMap = 'minetex-production-smoke.refmap.json'
+    defaultObfuscationEnv = 'searge'
+}
+def compile = tasks.named('compileProductionSmokeJava', JavaCompile)
+def refmap = sourceSets.productionSmoke.extensions.extraProperties.get('refMapFile')
+compile.configure {
+    outputs.file(refmap).withPropertyName('mixinRefmap')
+    outputs.file(extensions.extraProperties.get('outTsrgFile')).withPropertyName('mixinMappings')
+}
+renamer.mixin.generatedMappings.configure { dependsOn(compile) }
+tasks.named('processProductionSmokeResources') {
+    dependsOn(compile, tasks.named('generateMineTexResourceMetadata'))
+    from(refmap) { rename { 'minetex-production-smoke.refmap.json' } }
+    from(layout.buildDirectory.dir('generated/minetex-resource-pack'))
+    exclude 'fabric.mod.json', 'minetex-smoke.mixins.json', 'minetex.mixins.json'
+}
+def fixtureDirectory = layout.buildDirectory.dir('proof-fixtures')
+def fixtureName = "minetex-production-smoke-forge-${rootProject.minecraft_version}"
+def fixtureJar = tasks.register('productionSmokeJar', Jar) {
+    archiveBaseName = fixtureName
+    archiveClassifier = 'dev'
+    destinationDirectory = fixtureDirectory
+    from(sourceSets.productionSmoke.output)
+    manifest { attributes 'MixinConfigs': 'minetex-production-smoke.mixins.json' }
+}
+renamer.classes('renameProductionSmokeJar', fixtureJar) {
+    archiveClassifier = 'srg'
+    output = fixtureDirectory.map { it.file("${fixtureName}-${project.version}-srg.jar") }
+    mappings renamer.mixin.generatedMappings
+    libraries.from(sourceSets.productionSmoke.compileClasspath)
+}

@@ -46,3 +46,7 @@ artifacts {
     apiElements(srgJar)
     runtimeElements(srgJar)
 }
+
+if (project.hasProperty('productionSmoke')) {
+    apply from: rootProject.file('gradle/forge-production-smoke.gradle')
+}
