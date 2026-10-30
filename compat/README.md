@@ -8,10 +8,11 @@
 | 1.21.8 | 21 | Build and client verified | Build and client verified |
 | 1.21.7 | 21 | Build and client verified | Build and client verified |
 | 1.21.6 | 21 | Build and client verified | Build and client verified |
+| 1.21.5 | 21 | Build and client verified | Build and client verified |
 
 Verified on 2026-10-30 with eight passing core tests, both actual clients in
 isolated Xvfb/software OpenGL, and exact-version metadata/bundled-jar checks.
-Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png).
+Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png).
 The accepted Forge preparation had zero heap failures and failed methods.
 
 Select one exact target from [`versions.json`](versions.json):
@@ -22,7 +23,7 @@ Select one exact target from [`versions.json`](versions.json):
 ./gradlew :forge:runClient -Psmoke -Pminecraft_version=1.21.11
 ```
 
-Gradle and Loom run on JDK 25. Minecraft 1.21.11 and its adapter target Java 21;
+Gradle and Loom run on JDK 25. The verified 1.21.x clients and adapters target Java 21;
 the shared parser/rasterizer is compiled against the Java 8 API. JLaTeXMath
 1.0.7 and the existing math restrictions are unchanged.
 
@@ -37,7 +38,9 @@ Minecraft 1.21.8 uses the earlier FontSet API with a shared CPU registry and a
 small texture adapter. Its client regression checks vertical centering against
 vanilla capital letters as well as row bounds; the new GUI pipeline places glyph
 bounds directly, so applying the older 3D baseline adjustment shifted equations
-three pixels down.
+three pixels down. Minecraft 1.21.5 shares the registry but adapts the older
+texture and glyph constructors. Its fixture measures native `Font.drawInBatch`
+vertices because that version predates prepared-text geometry.
 
 A jar declares only its exact target. Compilation, a client smoke run, and visual
 inspection are separate checks; shared source does not prove another version.

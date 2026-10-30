@@ -49,7 +49,8 @@ Both screenshots per target matched byte-for-byte and were visually inspected.
 | 26.1.1 | 25 | 0.20.1 | 63.0.2 | [Verified](assets/backports/26.1.1-chat.png) |
 | 26.1 | 25 | 0.20.1 | 62.0.9 | [Verified](assets/backports/26.1-chat.png) |
 
-Older API-family ports are separate changes. A target is added only after its
+Older verified targets and their client captures are listed in the
+[legacy compatibility table](compat/README.md). A target is added only after its
 own build and client verification; sharing source does not establish support.
 
 ## Current scope and limits
@@ -76,8 +77,10 @@ own build and client verification; sharing source does not establish support.
 
 ## Develop
 
-Install a JDK 25 and set `JAVA_HOME` to it. The checked-in Gradle wrapper downloads
-Gradle 9.8.2. Run from the repository root:
+Install a JDK 25 and set `JAVA_HOME` to it for the Gradle/Loom runtime. The
+selected target determines the client and adapter Java version: Java 25 for
+26.x and Java 21 for the verified 1.21.x targets. The checked-in Gradle wrapper
+downloads Gradle 9.8.2. Run from the repository root:
 
 ```sh
 ./gradlew build
@@ -105,7 +108,7 @@ selects a Forge-only target; omitting the field selects both loaders. Unavailabl
 loader projects are excluded before dependency resolution.
 The initial Forge build downloads and prepares game development sources.
 The toolchain resolver can also download the Java 8 helper used by Forge’s
-development launcher; Minecraft and the mod still run on Java 25.
+development launcher; this helper does not determine the selected client’s Java version.
 
 The development-only [client smoke fixture](smoke/README.md) exercises actual
 chat layout/rendering in an isolated client; it is excluded from both jars.

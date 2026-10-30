@@ -193,9 +193,10 @@ public final class SmokeHarness {
     private static void checkActualRowBounds(Minecraft minecraft) {
         Style formulaStyle = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
                 .map(GuiMessage.Line::content).toList()).get(0);
-        ScreenRectangle formula = minecraft.font.prepareText(Component.literal("\ufffc")
-                .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true, 0).bounds();
-        ScreenRectangle ordinary = minecraft.font.prepareText("M", 0, 0, 0xffffffff, true, 0).bounds();
+        ScreenRectangle formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
+                .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true);
+        ScreenRectangle ordinary = SmokeGeometry.bounds(minecraft.font,
+                Component.literal("M").getVisualOrderText(), 0, 0, 0xffffffff, true);
         double formulaCenter = (formula.top() + formula.bottom()) / 2.0;
         double ordinaryCenter = (ordinary.top() + ordinary.bottom()) / 2.0;
         require(Math.abs(formulaCenter - ordinaryCenter) <= 1.0,
@@ -210,7 +211,7 @@ public final class SmokeHarness {
             require(separation >= 17,
                     "actual chat extractor reserves equation height plus shadow; row gap=" + separation);
             require(upper.bounds().bottom() <= lower.bounds().top(),
-                    "actual prepared glyph bounds do not overlap between chat rows: "
+                    "actual native glyph bounds do not overlap between chat rows: "
                             + upper.bounds() + " vs " + lower.bounds());
         }
     }
@@ -240,7 +241,7 @@ public final class SmokeHarness {
     public static void recordDraw(Font font, FormattedCharSequence message, int x, int y,
             int color, boolean shadow) {
         if (recordingChat) {
-            ScreenRectangle bounds = font.prepareText(message, x, y, color, shadow, 0).bounds();
+            ScreenRectangle bounds = SmokeGeometry.bounds(font, message, x, y, color, shadow);
             drawnRows.add(new RecordedLine(y, bounds, !formulaFonts(List.of(message)).isEmpty()));
         }
     }
