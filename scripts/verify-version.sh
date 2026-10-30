@@ -70,8 +70,18 @@ version = sys.argv[1]
 mod_version = next(line.split('=', 1)[1] for line in Path('gradle.properties').read_text().splitlines()
                    if line.startswith('mod_version='))
 artifacts = {}
+targets = json.loads(Path('versions.json').read_text())
+legacy = Path('compat/versions.json')
+if legacy.exists():
+    targets.update(json.loads(legacy.read_text()))
+target = targets[version]
 for loader in sys.argv[2:]:
-    path = Path(f'{loader}/build/{version}/libs/minetex-{loader}-{version}-{mod_version}.jar')
+    srg = loader == 'forge' and target.get('forge_srg', False)
+    if srg:
+        import subprocess
+        subprocess.run([sys.executable, 'scripts/check-forge-srg.py', version], check=True)
+    classifier = '-srg' if srg else ''
+    path = Path(f'{loader}/build/{version}/libs/minetex-{loader}-{version}-{mod_version}{classifier}.jar')
     with ZipFile(path) as jar:
         names = jar.namelist()
         generated = Path(f'{loader}/build/{version}/generated/minetex-resource-pack/pack.mcmeta')
@@ -89,7 +99,24 @@ for loader in sys.argv[2:]:
             dependency = next(item for item in metadata['dependencies']['minetex'] if item['modId'] == 'minecraft')
             assert dependency['versionRange'] == f'[{version}]'
             assert 'org/scilab/forge/jlatexmath/TeXFormula.class' in names
+            if srg:
+                config = json.loads(jar.read('minetex.mixins.json'))
+                assert config['refmap'] == 'minetex.refmap.json'
+                refmap = json.loads(jar.read(config['refmap']))
+                assert refmap['mappings'] and refmap['data']['searge'], 'empty production refmap'
+                assert 'smoke' not in json.dumps(refmap).lower(), 'leaked smoke refmap entries'
+                assert 'fabric.mod.json' not in names, 'Fabric metadata leaked into Forge'
     artifacts[loader] = {'artifact': str(path), 'client_smoke': 'passed'}
+    if srg:
+        # A named development client cannot establish that the shipped SRG binary works.
+        import hashlib
+        proof_path = Path(f'build/smoke/{version}/forge-srg-runtime.json')
+        assert proof_path.is_file(), 'Missing separate packaged Forge SRG runtime proof'
+        proof = json.loads(proof_path.read_text())
+        assert proof['minecraft'] == version and proof['production'] is True and proof['naming'] == 'srg'
+        assert proof['artifact_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest(), \
+            'Packaged Forge runtime proof refers to a different artifact'
+        artifacts[loader]['packaged_runtime'] = 'passed'
 Path(f'build/smoke/{version}/verified.json').write_text(json.dumps(
     {'minecraft': version, 'loaders': artifacts}, indent=2) + '\n')
 print(f'PASS Minecraft {version}: {", ".join(artifacts)} builds, client smoke tests and packaged metadata')
