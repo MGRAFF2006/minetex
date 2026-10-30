@@ -43,6 +43,8 @@ with ZipFile(path) as jar:
     assert dependencies['minecraft']['versionRange'] == f'[{version}]'
     assert dependencies['forge']['versionRange'] == f'[{target["forge"].split("-", 1)[1]}]'
     assert dependencies['minetex']['versionRange'] == '[0,)'
+    assert json.loads(jar.read('minetex-production-target.json')) == {
+        'minecraft': version, 'forge': target['forge']}
     manifest = jar.read('META-INF/MANIFEST.MF').decode()
     assert 'MixinConfigs: minetex-production-smoke.mixins.json' in manifest
     assert json.loads(jar.read('pack.mcmeta')) == json.loads(

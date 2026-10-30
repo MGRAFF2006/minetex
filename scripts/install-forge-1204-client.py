@@ -9,11 +9,16 @@ import runpy
 import subprocess
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
+from forge_target import load_forge_target
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('client_root', type=Path, help='isolated client installation directory')
 parser.add_argument('java', type=Path, help='Java 17 executable')
+parser.add_argument('--minecraft-version', default='1.20.4')
 args = parser.parse_args()
+target = load_forge_target(args.minecraft_version)
+MC = args.minecraft_version
+FORGE = target['forge']
 ROOT = args.client_root.resolve()
 JAVA = str(args.java.resolve())
 HOME = Path.home()
@@ -63,20 +68,27 @@ def library(record):
         obtain(artifact['url'], ROOT / 'libraries' / artifact['path'], artifact.get('sha1'))
 
 
-installer = obtain('https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.4-49.2.13/forge-1.20.4-49.2.13-installer.jar',
-                   ROOT / 'forge-1.20.4-49.2.13-installer.jar', '425dfd59b887e2357c6d0b447e52b94d4b3953ac')
+existing_profile = ROOT / 'forge-profile.json'
+if existing_profile.exists():
+    existing = json.loads(existing_profile.read_text())
+    assert existing.get('inheritsFrom') == MC and existing['id'].endswith('-' + FORGE.split('-', 1)[1]), \
+        'Client installation belongs to a different exact target; use an isolated root'
+installer = obtain(f'https://maven.minecraftforge.net/net/minecraftforge/forge/{FORGE}/forge-{FORGE}-installer.jar',
+                   ROOT / f'forge-{FORGE}-installer.jar', target['forge_installer_sha1'])
 with ZipFile(installer) as archive:
     install = json.loads(archive.read('install_profile.json'))
     forge = json.loads(archive.read('version.json'))
+assert install['minecraft'] == MC and forge['inheritsFrom'] == MC, 'Installer has a different Minecraft target'
+assert forge['id'].endswith('-' + FORGE.split('-', 1)[1]), 'Installer has a different Forge pin'
 (ROOT / 'installer-profile.json').write_text(json.dumps(install, indent=2) + '\n')
 (ROOT / 'forge-profile.json').write_text(json.dumps(forge, indent=2) + '\n')
 manifest = json_url('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json')
-version = next(item for item in manifest['versions'] if item['id'] == '1.20.4')
-profile_path = ROOT / 'versions/1.20.4/1.20.4.json'
+version = next(item for item in manifest['versions'] if item['id'] == MC)
+profile_path = ROOT / 'versions' / MC / (MC + '.json')
 obtain(version['url'], profile_path, version['sha1'])
 vanilla = json.loads(profile_path.read_text())
 client = vanilla['downloads']['client']
-obtain(client['url'], ROOT / 'versions/1.20.4/1.20.4.jar', client['sha1'], aliases=['client.jar'])
+obtain(client['url'], ROOT / 'versions' / MC / (MC + '.jar'), client['sha1'], aliases=['client.jar'])
 for profile in [vanilla, forge, install]:
     for record in profile.get('libraries', []):
         if allowed(record.get('rules')):

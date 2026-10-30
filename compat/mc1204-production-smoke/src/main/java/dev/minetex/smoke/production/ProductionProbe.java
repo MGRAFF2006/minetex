@@ -2,8 +2,12 @@ package dev.minetex.smoke.production;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,9 +38,13 @@ public final class ProductionProbe {
         require("srg".equals(FMLLoader.getNaming()), "Forge naming must be srg");
         String gameVersion = SharedConstants.getCurrentVersion().getId();
         String forgeVersion = ForgeVersion.getVersion();
-        require("1.20.4".equals(gameVersion), "unexpected running Minecraft: " + gameVersion);
-        require("49.2.13".equals(forgeVersion), "unexpected running Forge: " + forgeVersion);
-        require("1.20.4-49.2.13".equals(FMLLoader.versionInfo().mcAndForgeVersion()),
+        JsonObject expected = expectedTarget();
+        require(expected.get("minecraft").getAsString().equals(gameVersion),
+                "unexpected running Minecraft: " + gameVersion);
+        String combinedVersion = gameVersion + "-" + forgeVersion;
+        require(expected.get("forge").getAsString().equals(combinedVersion),
+                "unexpected running Forge: " + combinedVersion);
+        require(combinedVersion.equals(FMLLoader.versionInfo().mcAndForgeVersion()),
                 "Forge loader version metadata must match the running target");
         ModList mods = ModList.get();
         require(mods != null, "Forge ModList must exist");
@@ -78,6 +86,24 @@ public final class ProductionProbe {
             return true;
         } catch (IOException | NoSuchAlgorithmException exception) {
             throw new IllegalStateException("MINETEX_PRODUCTION_SMOKE cannot identify loaded artifact", exception);
+        }
+    }
+
+    private static JsonObject expectedTarget() {
+        try (InputStream input = ProductionSmokeMod.class.getResourceAsStream("/minetex-production-target.json")) {
+            require(input != null, "fixture must embed its exact expected target");
+            JsonElement document = JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8));
+            require(document.isJsonObject(), "fixture target must be a JSON object");
+            JsonObject expected = document.getAsJsonObject();
+            require(expected.size() == 2, "fixture target must contain only Minecraft and Forge versions");
+            for (String name : new String[] {"minecraft", "forge"}) {
+                require(expected.has(name) && expected.get(name).isJsonPrimitive()
+                                && expected.getAsJsonPrimitive(name).isString(),
+                        "fixture target must contain a string " + name);
+            }
+            return expected;
+        } catch (IOException exception) {
+            throw new IllegalStateException("MINETEX_PRODUCTION_SMOKE cannot read fixture target", exception);
         }
     }
 

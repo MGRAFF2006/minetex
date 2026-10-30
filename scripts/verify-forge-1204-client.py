@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 from zipfile import ZipFile
+from forge_target import load_forge_target
 
 
 def allowed(rules):
@@ -73,14 +74,17 @@ def main():
     parser.add_argument('--artifact', required=True, type=Path)
     parser.add_argument('--fixture', required=True, type=Path)
     parser.add_argument('--evidence', required=True, type=Path)
+    parser.add_argument('--minecraft-version', default='1.20.4')
     args = parser.parse_args()
     root, evidence = args.client_root.resolve(), args.evidence.resolve()
     evidence.mkdir(parents=True, exist_ok=True)
     for name in ['forge-srg-runtime.json', 'forge-production.png', 'forge-production.png.passed']:
         (evidence / name).unlink(missing_ok=True)
+    target = load_forge_target(args.minecraft_version)
+    version, forge = args.minecraft_version, target['forge']
     chain = profile_chain(root, args.profile)
-    assert chain[0]['id'] == '1.20.4', 'Expected exact Minecraft1.20.4 base profile'
-    assert '49.2.13' in chain[-1]['id'], 'Expected exact Forge49.2.13 profile'
+    assert chain[0]['id'] == version, f'Expected exact Minecraft{version} base profile'
+    assert chain[-1]['id'].endswith('-' + forge.split('-', 1)[1]), f'Expected exact Forge{forge} profile'
     # A child Maven coordinate overrides its parent at group/artifact/classifier.
     libraries = {}
     for profile in chain:
@@ -159,7 +163,7 @@ def main():
                                     env={**os.environ, 'LIBGL_ALWAYS_SOFTWARE': '1', 'ALSOFT_DRIVERS': 'null'})
         assert result.returncode == 0, f'Production client failed: {result.returncode}; see forge-production.log'
         report = json.loads((evidence / 'forge-srg-runtime.json').read_text())
-        assert report['minecraft'] == '1.20.4' and report['forge'] == '1.20.4-49.2.13'
+        assert report['minecraft'] == version and report['forge'] == forge
         assert report['production'] is True and report['naming'] == 'srg'
         loaded = Path(report['artifact_path']).resolve()
         assert loaded == (mods / args.artifact.name).resolve(), 'Unexpected loaded MineTeX ModFile'
