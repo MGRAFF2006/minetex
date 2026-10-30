@@ -1,14 +1,6 @@
 plugins { id 'base' }
 
-def targets = new groovy.json.JsonSlurper().parse(file('versions.json'))
-def legacyCatalog = file('compat/versions.json')
-if (legacyCatalog.exists()) {
-    targets.putAll(new groovy.json.JsonSlurper().parse(legacyCatalog))
-}
-ext.minecraftTarget = targets[project.minecraft_version]
-if (minecraftTarget == null) {
-    throw new GradleException("Unsupported Minecraft version '${minecraft_version}'. Choose: ${targets.keySet().join(', ')}")
-}
+ext.minecraftTarget = gradle.ext.minecraftTarget
 
 allprojects {
     group = 'dev.minetex'
@@ -23,5 +15,5 @@ subprojects {
     repositories { mavenCentral() }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 }
-tasks.named('build') { dependsOn ':core:build', ':fabric:build', ':forge:build' }
-tasks.named('check') { dependsOn ':core:check', ':fabric:check', ':forge:check' }
+tasks.named('build') { dependsOn(['core', *gradle.ext.minecraftLoaders].collect { ":${it}:build" }) }
+tasks.named('check') { dependsOn(['core', *gradle.ext.minecraftLoaders].collect { ":${it}:check" }) }

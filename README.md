@@ -81,6 +81,10 @@ the selected game version and embeds that exact version in its metadata.
 Distributable jars are in `fabric/build/<minecraft>/libs/` and
 `forge/build/<minecraft>/libs/`, with both loader and game version in each filename.
 Use the jar matching your Minecraft version and loader.
+A catalog entry can select `"loaders": ["fabric"]` with `"forge": null`
+when that Minecraft release has no Forge artifact. `"loaders": ["forge"]`
+selects a Forge-only target; omitting the field selects both loaders. Unavailable
+loader projects are excluded before dependency resolution.
 The initial Forge build downloads and prepares game development sources.
 The toolchain resolver can also download the Java 8 helper used by Forge’s
 development launcher; Minecraft and the mod still run on Java 25.
