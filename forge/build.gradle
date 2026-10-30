@@ -1,4 +1,4 @@
-plugins { id 'net.minecraftforge.gradle' version '7.0.17' }
+plugins { id 'net.minecraftforge.gradle' version '7.0.29' }
 
 apply from: rootProject.file('gradle/game-sources.gradle')
 base.archivesName = "minetex-forge-${rootProject.minecraft_version}"
