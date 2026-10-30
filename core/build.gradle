@@ -1,4 +1,6 @@
 plugins { id 'java-library' }
+// Keep the compiler/test runtime independent of the selected game's Java runtime.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 // The shared renderer also ships inside clients whose runtime is Java 8.
 tasks.named('compileJava', JavaCompile) { options.release = 8 }
 dependencies {

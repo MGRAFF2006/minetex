@@ -1,0 +1,16 @@
+{
+  "1.21.11": {
+    "forge": "1.21.11-61.2.4",
+    "forge_loader": 61,
+    "java": 21,
+    "source_set": [
+      "common",
+      "compat/mc12111"
+    ],
+    "smoke_set": [
+      "compat/mc12111-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null
+  }
+}
