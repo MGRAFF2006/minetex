@@ -1,0 +1,3 @@
+# Minecraft 1.19.2 provisional fixture
+
+Private source preparation only; compilation, exact bytecode/AP and real clients remain pending. The late overlay supplies the earlier matrix font call, PoseStack chat render signature and headerSignature record accessor. The old matrix is explicitly set to identity. The existing vertex collector, bounds value, initial-loading wrapper and every harness assertion remain intact. Shared callers change only two signature accessor expressions plus removal of an unused JOML import. Default bridge callers require a fresh complete 1.19.3 regression before promotion.
