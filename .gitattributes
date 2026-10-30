@@ -1,0 +1,3 @@
+gradlew.bat text eol=crlf whitespace=cr-at-eol
+# Retain upstream license notices byte-for-byte.
+forge/src/main/resources/META-INF/licenses/** -whitespace

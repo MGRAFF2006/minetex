@@ -1,0 +1,60 @@
+plugins { id 'net.minecraftforge.gradle' version '7.0.17' }
+
+base.archivesName = 'minetex-forge'
+
+sourceSets.main.java.srcDir '../common/src/main/java'
+sourceSets.main.resources.srcDir '../common/src/main/resources'
+
+configurations { bundledLibraries }
+
+if (project.hasProperty('smoke')) {
+    // Forge must discover the fixture in the same transformed module as the mod.
+    sourceSets.main.java.srcDir '../smoke/src/main/java'
+    sourceSets.main.resources.srcDir '../smoke/src/main/resources'
+}
+
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            args '--mixin.config=minetex.mixins.json'
+        }
+        register('client') {
+            if (project.hasProperty('smoke')) {
+                args '--mixin.config=minetex-smoke.mixins.json'
+                args '--width', '1280', '--height', '720'
+                systemProperty 'minetex.smoke.screenshot', rootProject.layout.buildDirectory.file('smoke/forge-chat.png').get().asFile.absolutePath
+            }
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.1.2')
+    implementation project(':core')
+    bundledLibraries 'org.scilab.forge:jlatexmath:1.0.7'
+}
+
+jar {
+    // The -Psmoke fixture is development-only, even when assembling in smoke mode.
+    exclude 'dev/minetex/smoke/**', 'minetex-smoke.mixins.json', 'fabric.mod.json'
+    from(rootProject.file('LICENSE')) { rename { 'LICENSE-MineTeX' } }
+    from project(':core').sourceSets.main.output
+    // The original notices for all three artifacts live in META-INF/licenses.
+    from({ configurations.bundledLibraries.collect { zipTree(it) } }) {
+        exclude 'META-INF/MANIFEST.MF', 'META-INF/LICENSE', 'META-INF/COPYING'
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+    manifest { attributes 'MixinConfigs': 'minetex.mixins.json' }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand version: project.version }
+}

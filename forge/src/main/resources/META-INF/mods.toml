@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+clientSideOnly=true
+
+[[mods]]
+modId="minetex"
+version="${version}"
+displayName="MineTeX"
+description='''Client-side LaTeX rendering in Minecraft text.'''
+
+[[dependencies.minetex]]
+modId="forge"
+mandatory=true
+versionRange="[66,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.minetex]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.3]"
+ordering="NONE"
+side="CLIENT"
