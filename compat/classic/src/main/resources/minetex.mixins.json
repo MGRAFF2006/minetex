@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.minetex.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FontMixin",
+    "GuiMessageMixin",
+    "ChatComponentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.7"
+}
