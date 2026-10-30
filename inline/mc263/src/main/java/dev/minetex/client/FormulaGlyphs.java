@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.minetex.core.FormulaRenderer;
 import java.awt.image.BufferedImage;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,8 +25,8 @@ import net.minecraft.util.RandomSource;
 
 /** Separate bounded chat and book lifetimes; both use the same glyph implementation. */
 public final class FormulaGlyphs {
-    private static final Registry CHAT = new Registry("formula/", 256, 16L * 1024 * 1024);
-    private static final Registry BOOK = new Registry("book-formula/", 64, 8L * 1024 * 1024);
+    private static final Registry CHAT = new Registry("formula/", 256, 16L * 1024 * 1024, null);
+    private static final Registry BOOK = new Registry("book-formula/", 64, 8L * 1024 * 1024, "book-texture/");
     private static final List<Entry> RETIRED_BOOKS = new ArrayList<>();
     private static long retiredBookBytes;
     private static long nextId;
@@ -90,15 +91,24 @@ public final class FormulaGlyphs {
         private final String prefix;
         private final int maxEntries;
         private final long maxBytes;
+        private final ArrayDeque<Identifier> textureSlots;
         private final FormulaRenderer renderer = new FormulaRenderer();
         private final Map<String, Entry> bySource = new HashMap<>();
         private final Map<FontDescription, Entry> byFont = new HashMap<>();
         private long bytes;
 
-        private Registry(String prefix, int maxEntries, long maxBytes) {
+        private Registry(String prefix, int maxEntries, long maxBytes, String texturePrefix) {
             this.prefix = prefix;
             this.maxEntries = maxEntries;
             this.maxBytes = maxBytes;
+            textureSlots = texturePrefix == null ? null : new ArrayDeque<>();
+            if (textureSlots != null) {
+                // Vanilla memoizes render types by texture ID for the lifetime of the JVM.
+                // Fonts stay fresh; only drained texture slots may be reused.
+                for (int i = 0; i < maxEntries; i++) {
+                    textureSlots.add(Identifier.fromNamespaceAndPath("minetex", texturePrefix + i));
+                }
+            }
         }
 
         private Optional<FontDescription> register(String source, int maxWidth, int retiredCount, long retiredBytes) {
@@ -125,7 +135,8 @@ public final class FormulaGlyphs {
                 return Optional.empty();
             }
             Identifier id = Identifier.fromNamespaceAndPath("minetex", prefix + nextId++);
-            Entry entry = new Entry(new FontDescription.Resource(id), id, image);
+            Identifier textureId = textureSlots == null ? id : textureSlots.removeFirst();
+            Entry entry = new Entry(new FontDescription.Resource(id), textureId, image, textureSlots);
             bySource.put(source, entry);
             byFont.put(entry.font, entry);
             bytes += imageBytes;
@@ -143,16 +154,19 @@ public final class FormulaGlyphs {
     private static final class Entry implements GlyphSource, BakedGlyph {
         private final FontDescription font;
         private final Identifier id;
+        private final ArrayDeque<Identifier> textureSlots;
         private final BufferedImage image;
         private final float width;
         private final float height;
         private final GlyphInfo info;
         private BakedSheetGlyph baked;
+        private boolean released;
 
-        private Entry(FontDescription font, Identifier id, BufferedImage image) {
+        private Entry(FontDescription font, Identifier id, BufferedImage image, ArrayDeque<Identifier> textureSlots) {
             this.font = font;
             this.id = id;
             this.image = image;
+            this.textureSlots = textureSlots;
             float scale = Math.min(16.0f / image.getHeight(), 200.0f / image.getWidth());
             width = image.getWidth() * scale;
             height = image.getHeight() * scale;
@@ -160,9 +174,17 @@ public final class FormulaGlyphs {
         }
 
         private void release() {
+            if (textureSlots != null && released) {
+                return;
+            }
             if (baked != null) {
                 Minecraft.getInstance().getTextureManager().release(id);
                 baked = null;
+            }
+            if (textureSlots != null) {
+                // Even an unbaked entry reserved a slot. Return it only at frame retirement.
+                released = true;
+                textureSlots.addLast(id);
             }
         }
 
@@ -184,6 +206,9 @@ public final class FormulaGlyphs {
         @Override
         public TextRenderable.Styled createGlyph(float x, float y, int color, int shadowColor,
                 Style style, float boldOffset, float shadowOffset) {
+            if (textureSlots != null && released) {
+                throw new IllegalStateException("Book glyph used after completed-frame retirement");
+            }
             if (baked == null) {
                 NativeImage pixels = new NativeImage(image.getWidth(), image.getHeight(), false);
                 for (int py = 0; py < image.getHeight(); py++) {
