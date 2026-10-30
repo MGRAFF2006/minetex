@@ -1,5 +1,6 @@
 package dev.minetex.smoke.production;
 
+import dev.minetex.smoke.SmokeStartup;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonElement;
@@ -31,7 +32,7 @@ public final class ProductionProbe {
         if (verified) {
             return true;
         }
-        if (!minecraft.isGameLoadFinished() || minecraft.getOverlay() != null) {
+        if (!SmokeStartup.isReady(minecraft) || minecraft.getOverlay() != null) {
             return false;
         }
         require(FMLLoader.isProduction(), "Forge must report a production runtime");

@@ -57,7 +57,7 @@ public final class SmokeHarness {
     private SmokeHarness() {}
 
     public static void tick(Minecraft minecraft) {
-        if (started || !minecraft.isGameLoadFinished() || minecraft.getOverlay() != null) {
+        if (started || !SmokeStartup.isReady(minecraft) || minecraft.getOverlay() != null) {
             return;
         }
         require(minecraft.screen == null || !minecraft.screen.getClass().getSimpleName().equals("LoadingErrorScreen"),
