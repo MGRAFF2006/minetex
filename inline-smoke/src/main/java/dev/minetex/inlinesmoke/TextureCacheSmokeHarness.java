@@ -45,7 +45,8 @@ public final class TextureCacheSmokeHarness {
         var screen = minecraft.gui.screen();
         require(screen == null || !screen.getClass().getSimpleName().equals("LoadingErrorScreen"), "no loader error screen");
         if (!(screen instanceof TitleScreen)) { return; }
-        require(minecraft.gameDirectory.toPath().toString().contains("inline-smoke-26.3"), "isolated game directory");
+        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("inline-smoke-26.3"),
+                "isolated game directory");
         require(net.minecraft.SharedConstants.getCurrentVersion().id().equals("26.3"), "exact game version");
         minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
         minecraft.options.narrator().set(NarratorStatus.OFF);
