@@ -3,7 +3,8 @@
 # MineTeX
 
 Client-side LaTeX math for Minecraft Java. The first version renders equations
-inline in chat, on **Fabric and Forge for Minecraft 26.3 / Java 25**.
+inline in chat, with **Fabric and Forge builds for Minecraft 26.3, 26.2 and 26.1.x**
+(Java 25 for these releases).
 
 Install the matching loader and put its MineTeX jar in your client's `mods`
 folder. JLaTeXMath and its fonts are bundled; Fabric API is not required.
@@ -34,6 +35,23 @@ It deliberately excludes macro definitions, file inclusion, arbitrary dimensions
 array column expansion and document preambles. The command allowlist is in
 [`FormulaRenderer`](core/src/main/java/dev/minetex/core/FormulaRenderer.java).
 
+## Verified game versions
+
+Each exact target below passed both distribution builds, the shared eight core
+tests, both isolated vanilla client smoke flows and packaged-metadata checks.
+Both screenshots per target matched byte-for-byte and were visually inspected.
+
+| Minecraft | Java | Fabric Loader | Forge | Client capture |
+| --- | --- | --- | --- | --- |
+| 26.3 | 25 | 0.20.1 | 66.1.2 | [Verified](assets/chat-preview.png) |
+| 26.2 | 25 | 0.20.1 | 65.1.5 | [Verified](assets/backports/26.2-chat.png) |
+| 26.1.2 | 25 | 0.20.1 | 64.1.5 | [Verified](assets/backports/26.1.2-chat.png) |
+| 26.1.1 | 25 | 0.20.1 | 63.0.2 | [Verified](assets/backports/26.1.1-chat.png) |
+| 26.1 | 25 | 0.20.1 | 62.0.9 | [Verified](assets/backports/26.1-chat.png) |
+
+Older API-family ports are separate changes. A target is added only after its
+own build and client verification; sharing source does not establish support.
+
 ## Current scope and limits
 
 - **Implemented:** received player, server and local system chat, including chat
@@ -41,7 +59,7 @@ array column expansion and document preambles. The command allowlist is in
 - **Next:** signs/hanging signs and book reading, including lectern screens.
   Editing fields keep source text. Tooltips, item names/lore, scoreboards,
   subtitles, titles and entity labels are later candidates.
-- Minecraft **26.3 only** is declared compatible. Older versions, snapshots,
+- Compatibility is declared only for exact catalog targets. Snapshots,
   NeoForge, Bedrock, shader mods and alternate chat renderers are not claimed.
 - Equations fit a 16-pixel text area. Chat uses at least 18-pixel rows once
   equations are present, preserving larger configured spacing; clearing chat
@@ -68,8 +86,19 @@ Gradle 9.8.2. Run from the repository root:
 ./gradlew :forge:runClient
 ```
 
-Distributable jars are `fabric/build/libs/minetex-fabric-0.1.0.jar` and
-`forge/build/libs/minetex-forge-0.1.0.jar`. Use one matching your loader.
+Select an exact Minecraft target with `-Pminecraft_version=26.2`, for example:
+
+```sh
+./gradlew build -Pminecraft_version=26.2
+./gradlew :fabric:runClient -Pminecraft_version=26.2
+```
+
+The version catalog is [`versions.json`](versions.json); older API-family ports
+can add targets in `compat/versions.json`. Each loader compiles separately for
+the selected game version and embeds that exact version in its metadata.
+Distributable jars are in `fabric/build/<minecraft>/libs/` and
+`forge/build/<minecraft>/libs/`, with both loader and game version in each filename.
+Use the jar matching your Minecraft version and loader.
 The initial Forge build downloads and prepares game development sources.
 The toolchain resolver can also download the Java 8 helper used by Forge’s
 development launcher; Minecraft and the mod still run on Java 25.
@@ -80,7 +109,8 @@ chat layout/rendering in an isolated client; it is excluded from both jars.
 `core/` owns delimiter parsing and bounded headless rasterization without
 Minecraft dependencies. `common/` converts display text to formula glyphs and
 integrates with vanilla fonts/chat. The two loader projects compile the same
-common sources. New text surfaces can call `FormulaText.render` at their display
+common sources. Ordered `source_set` overlays replace only files changed by an
+older API family; they do not widen compatibility metadata without a build. New text surfaces can call `FormulaText.render` at their display
 boundary without changing saved data or adding another math engine.
 
 Version sources: [Mojang manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json),
