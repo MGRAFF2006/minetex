@@ -1,0 +1,325 @@
+{
+  "minecraft": "1.19.1",
+  "forge": "1.19.1-42.0.9",
+  "source_commit": "9949909fa80b357a2e726fabe088c05fc1b1e632",
+  "base": "b2f175617fbdf6ba0c07ee997238f41b9d98fe30",
+  "java_source_changes": false,
+  "selected_java_counts": {
+    "production": 8,
+    "named_fixture": 15,
+    "production_fixture": 17
+  },
+  "clients": {
+    "minecraft": "1.19.1",
+    "loaders": {
+      "fabric": {
+        "artifact": "fabric/build/1.19.1/libs/minetex-fabric-1.19.1-0.1.0.jar",
+        "client_smoke": "passed"
+      },
+      "forge": {
+        "artifact": "forge/build/1.19.1/libs/minetex-forge-1.19.1-0.1.0-srg.jar",
+        "client_smoke": "passed",
+        "packaged_runtime": "passed"
+      }
+    }
+  },
+  "artifacts": {
+    "minecraft": "1.19.1",
+    "jars": {
+      "minetex-fabric-1.19.1-0.1.0.jar": "4debe044f90a0cd186fb985109e31895199a5e6be129e3397fd350e16c95df5c",
+      "minetex-forge-1.19.1-0.1.0-srg.jar": "5c18bf5910fcc30c5705abc42b66bb89c5dc47bb31f90ca9b0cfcd18a503217b",
+      "minetex-production-smoke-forge-1.19.1-0.1.0-srg.jar": "b3e499b8b0e70ff3e7842dbce856d0d161b4b7646a9fd805f468849e67968b76"
+    },
+    "screenshots": {
+      "forge-production.png": "3b69bdfea52ecbe9d1dfba437797959177cd75c76a664d07f4bf0404113add83",
+      "fabric.png": "3b69bdfea52ecbe9d1dfba437797959177cd75c76a664d07f4bf0404113add83",
+      "forge.png": "3b69bdfea52ecbe9d1dfba437797959177cd75c76a664d07f4bf0404113add83"
+    }
+  },
+  "probes": {
+    "actual_startup_wrapper_checks": 35,
+    "actual_viewport_cases": 13,
+    "core_tests": 8
+  },
+  "bytecode_audits": {
+    "vanilla-bytecode-audit": {
+      "minecraft": "1.19.1",
+      "family": "vanilla",
+      "game_jar": "/home/user/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged/1.19.1-loom.mappings.1_19_1.layered+hash.282301733-v2/minecraft-merged-1.19.1-loom.mappings.1_19_1.layered+hash.282301733-v2.jar",
+      "game_jar_sha256": "1ae0776ba769be3cda2974782744c9842a6ce7b46f6e350c32b7f9d801d914b7",
+      "initial_overlay_count": 1,
+      "later_reload_overlay_count": 1,
+      "overlay_call_sites": [
+        {
+          "method": "public net.minecraft.client.Minecraft(net.minecraft.client.main.GameConfig);",
+          "instruction": "2343: invokespecial #1424               // Method net/minecraft/client/gui/screens/LoadingOverlay.\"<init>\":(Lnet/minecraft/client/Minecraft;Lnet/minecraft/server/packs/resources/ReloadInstance;Ljava/util/function/Consumer;Z)V"
+        },
+        {
+          "method": "private java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks(boolean);",
+          "instruction": "100: invokespecial #1424               // Method net/minecraft/client/gui/screens/LoadingOverlay.\"<init>\":(Lnet/minecraft/client/Minecraft;Lnet/minecraft/server/packs/resources/ReloadInstance;Ljava/util/function/Consumer;Z)V"
+        }
+      ],
+      "observed_chat_draw_sites": [
+        {
+          "method": "public void render(com.mojang.blaze3d.vertex.PoseStack, int);",
+          "instruction": "504: invokevirtual #223                // Method net/minecraft/client/gui/Font.drawShadow:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/util/FormattedCharSequence;FFI)I",
+          "argument_context": [
+            "       479: aload_0",
+            "       480: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;",
+            "       483: getfield      #197                // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;",
+            "       486: aload_1",
+            "       487: aload         19",
+            "       489: invokevirtual #216                // Method net/minecraft/client/GuiMessage$Line.content:()Lnet/minecraft/util/FormattedCharSequence;",
+            "       492: fconst_0",
+            "       493: iload         27",
+            "       495: i2f",
+            "       496: ldc           #217                // int 16777215",
+            "       498: iload         23",
+            "       500: bipush        24",
+            "       502: ishl",
+            "       503: iadd"
+          ]
+        }
+      ],
+      "status": "PASS: constructor-only initial wrapper and exact integer-coordinate chat draw observer"
+    },
+    "vanilla-platform-bytecode-audit": {
+      "minecraft": "1.19.1",
+      "family": "vanilla",
+      "font_public_overload": "public int drawInBatch(net.minecraft.util.FormattedCharSequence, float, float, int, boolean, com.mojang.math.Matrix4f, net.minecraft.client.renderer.MultiBufferSource, boolean, int, int);",
+      "false_selects_normal": true,
+      "matrix_identity_assignments": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m03": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 0,
+        "m13": 0,
+        "m20": 0,
+        "m21": 0,
+        "m22": 1,
+        "m23": 0,
+        "m30": 0,
+        "m31": 0,
+        "m32": 0,
+        "m33": 1
+      },
+      "header_accessor": "public net.minecraft.network.chat.MessageSignature headerSignature();",
+      "header_accessor_descriptor": "()Lnet/minecraft/network/chat/MessageSignature;",
+      "header_accessor_body": "\n    descriptor: ()Lnet/minecraft/network/chat/MessageSignature;\n    Code:\n         0: aload_0\n         1: getfield      #41                 // Field headerSignature:Lnet/minecraft/network/chat/MessageSignature;\n         4: areturn\n",
+      "signature_byte_array_constructor_and_bytes_accessor": true,
+      "status": "PASS: old matrix identity, font boolean and raw header-signature ABI"
+    },
+    "vanilla-gui-caller-audit": {
+      "minecraft": "1.19.1",
+      "family": "vanilla",
+      "native_gui_context": "      1356: aload         7\n      1358: goto          1367\n      1361: aload         6\n      1363: iconst_1\n      1364: invokevirtual #583                // Method net/minecraft/world/scores/Scoreboard.getDisplayObjective:(I)Lnet/minecraft/world/scores/Objective;\n      1367: astore        9\n      1369: aload         9\n      1371: ifnull        1381\n      1374: aload_0\n      1375: aload_1\n      1376: aload         9\n      1378: invokevirtual #589                // Method displayScoreboardSidebar:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/scores/Objective;)V\n      1381: invokestatic  #217                // Method com/mojang/blaze3d/systems/RenderSystem.enableBlend:()V\n      1384: invokestatic  #241                // Method com/mojang/blaze3d/systems/RenderSystem.defaultBlendFunc:()V\n      1387: aload_1\n      1388: invokevirtual #499                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V\n      1391: aload_1\n      1392: dconst_0\n      1393: aload_0\n      1394: getfield      #208                // Field screenHeight:I\n      1397: bipush        48\n      1399: isub\n      1400: i2d\n      1401: dconst_0\n      1402: invokevirtual #503                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V\n      1405: aload_0\n      1406: getfield      #138                // Field minecraft:Lnet/minecraft/client/Minecraft;\n      1409: invokevirtual #407                // Method net/minecraft/client/Minecraft.getProfiler:()Lnet/minecraft/util/profiling/ProfilerFiller;\n      1412: ldc_w         #590                // String chat\n      1415: invokeinterface #415,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V\n      1420: aload_0\n      1421: getfield      #157                // Field chat:Lnet/minecraft/client/gui/components/ChatComponent;\n      1424: aload_1\n      1425: aload_0\n      1426: getfield      #592                // Field tickCount:I\n      1429: invokevirtual #594                // Method net/minecraft/client/gui/components/ChatComponent.render:(Lcom/mojang/blaze3d/vertex/PoseStack;I)V\n      1432: aload_0\n      1433: getfield      #138                // Field minecraft:Lnet/minecraft/client/Minecraft;\n      1436: invokevirtual #407                // Method net/minecraft/client/Minecraft.getProfiler:()Lnet/minecraft/util/profiling/ProfilerFiller;\n      1439: invokeinterface #420,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V\n      1444: aload_1\n      1445: invokevirtual #529                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V\n      1448: aload         6\n      1450: iconst_0\n      1451: invokevirtual #583                // Method net/minecraft/world/scores/Scoreboard.getDisplayObjective:(I)Lnet/minecraft/world/scores/Objective;",
+      "native_caller": "blend; push; translate(0, GUI height - 48, 0); chat; pop",
+      "status": "PASS: exact native GUI caller placement and blend context"
+    },
+    "forge-bytecode-audit": {
+      "minecraft": "1.19.1",
+      "family": "forge",
+      "game_jar": "/home/user/minetex/.gradle/mavenizer/repo/net/minecraftforge/forge/1.19.1-42.0.9/forge-1.19.1-42.0.9.jar",
+      "game_jar_sha256": "2ce663fb9ab32e571736323297a142514a3682fcf3e6f103f10e00cc02eb02be",
+      "initial_overlay_count": 1,
+      "later_reload_overlay_count": 1,
+      "overlay_call_sites": [
+        {
+          "method": "public net.minecraft.client.Minecraft(net.minecraft.client.main.GameConfig);",
+          "instruction": "2429: invokespecial #1229               // Method net/minecraft/client/gui/screens/LoadingOverlay.\"<init>\":(Lnet/minecraft/client/Minecraft;Lnet/minecraft/server/packs/resources/ReloadInstance;Ljava/util/function/Consumer;Z)V"
+        },
+        {
+          "method": "private java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks(boolean);",
+          "instruction": "100: invokespecial #1229               // Method net/minecraft/client/gui/screens/LoadingOverlay.\"<init>\":(Lnet/minecraft/client/Minecraft;Lnet/minecraft/server/packs/resources/ReloadInstance;Ljava/util/function/Consumer;Z)V"
+        }
+      ],
+      "observed_chat_draw_sites": [
+        {
+          "method": "public void render(com.mojang.blaze3d.vertex.PoseStack, int);",
+          "instruction": "488: invokevirtual #175                // Method net/minecraft/client/gui/Font.drawShadow:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/util/FormattedCharSequence;FFI)I",
+          "argument_context": [
+            "       463: aload_0",
+            "       464: getfield      #25                 // Field minecraft:Lnet/minecraft/client/Minecraft;",
+            "       467: getfield      #166                // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;",
+            "       470: aload_1",
+            "       471: aload         19",
+            "       473: invokevirtual #170                // Method net/minecraft/client/GuiMessage$Line.content:()Lnet/minecraft/util/FormattedCharSequence;",
+            "       476: fconst_0",
+            "       477: iload         27",
+            "       479: i2f",
+            "       480: ldc           #174                // int 16777215",
+            "       482: iload         23",
+            "       484: bipush        24",
+            "       486: ishl",
+            "       487: iadd"
+          ]
+        }
+      ],
+      "status": "PASS: constructor-only initial wrapper and exact integer-coordinate chat draw observer"
+    },
+    "forge-platform-bytecode-audit": {
+      "minecraft": "1.19.1",
+      "family": "forge",
+      "font_public_overload": "public int drawInBatch(net.minecraft.util.FormattedCharSequence, float, float, int, boolean, com.mojang.math.Matrix4f, net.minecraft.client.renderer.MultiBufferSource, boolean, int, int);",
+      "false_selects_normal": true,
+      "matrix_identity_assignments": {
+        "m00": 1,
+        "m01": 0,
+        "m02": 0,
+        "m03": 0,
+        "m10": 0,
+        "m11": 1,
+        "m12": 0,
+        "m13": 0,
+        "m20": 0,
+        "m21": 0,
+        "m22": 1,
+        "m23": 0,
+        "m30": 0,
+        "m31": 0,
+        "m32": 0,
+        "m33": 1
+      },
+      "header_accessor": "public net.minecraft.network.chat.MessageSignature headerSignature();",
+      "header_accessor_descriptor": "()Lnet/minecraft/network/chat/MessageSignature;",
+      "header_accessor_body": "\n    descriptor: ()Lnet/minecraft/network/chat/MessageSignature;\n    Code:\n         0: aload_0\n         1: getfield      #17                 // Field headerSignature:Lnet/minecraft/network/chat/MessageSignature;\n         4: areturn\n",
+      "signature_byte_array_constructor_and_bytes_accessor": true,
+      "status": "PASS: old matrix identity, font boolean and raw header-signature ABI"
+    },
+    "forge-gui-caller-audit": {
+      "minecraft": "1.19.1",
+      "family": "forge",
+      "native_gui_context": "      1364: aload         7\n      1366: goto          1375\n      1369: aload         6\n      1371: iconst_1\n      1372: invokevirtual #489                // Method net/minecraft/world/scores/Scoreboard.getDisplayObjective:(I)Lnet/minecraft/world/scores/Objective;\n      1375: astore        9\n      1377: aload         9\n      1379: ifnull        1389\n      1382: aload_0\n      1383: aload_1\n      1384: aload         9\n      1386: invokevirtual #493                // Method displayScoreboardSidebar:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/scores/Objective;)V\n      1389: invokestatic  #124                // Method com/mojang/blaze3d/systems/RenderSystem.enableBlend:()V\n      1392: invokestatic  #148                // Method com/mojang/blaze3d/systems/RenderSystem.defaultBlendFunc:()V\n      1395: aload_1\n      1396: invokevirtual #396                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V\n      1399: aload_1\n      1400: dconst_0\n      1401: aload_0\n      1402: getfield      #117                // Field screenHeight:I\n      1405: bipush        48\n      1407: isub\n      1408: i2d\n      1409: dconst_0\n      1410: invokevirtual #401                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V\n      1413: aload_0\n      1414: getfield      #32                 // Field minecraft:Lnet/minecraft/client/Minecraft;\n      1417: invokevirtual #301                // Method net/minecraft/client/Minecraft.getProfiler:()Lnet/minecraft/util/profiling/ProfilerFiller;\n      1420: ldc_w         #497                // String chat\n      1423: invokeinterface #307,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V\n      1428: aload_0\n      1429: getfield      #59                 // Field chat:Lnet/minecraft/client/gui/components/ChatComponent;\n      1432: aload_1\n      1433: aload_0\n      1434: getfield      #498                // Field tickCount:I\n      1437: invokevirtual #501                // Method net/minecraft/client/gui/components/ChatComponent.render:(Lcom/mojang/blaze3d/vertex/PoseStack;I)V\n      1440: aload_0\n      1441: getfield      #32                 // Field minecraft:Lnet/minecraft/client/Minecraft;\n      1444: invokevirtual #301                // Method net/minecraft/client/Minecraft.getProfiler:()Lnet/minecraft/util/profiling/ProfilerFiller;\n      1447: invokeinterface #316,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V\n      1452: aload_1\n      1453: invokevirtual #432                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V\n      1456: aload         6\n      1458: iconst_0\n      1459: invokevirtual #489                // Method net/minecraft/world/scores/Scoreboard.getDisplayObjective:(I)Lnet/minecraft/world/scores/Objective;",
+      "native_caller": "blend; push; translate(0, GUI height - 48, 0); chat; pop",
+      "resolved_blend_factors": {
+        "SRC_ALPHA": 770,
+        "ONE": 1,
+        "ONE_MINUS_SRC_ALPHA": 771,
+        "ZERO": 0
+      },
+      "forge_gui_artifact": "/home/user/minetex/.gradle/mavenizer/repo/net/minecraftforge/forge/1.19.1-42.0.9/forge-1.19.1-42.0.9.jar",
+      "forge_default_event_context": "  protected void renderChat(int, int, com.mojang.blaze3d.vertex.PoseStack);\n    descriptor: (IILcom/mojang/blaze3d/vertex/PoseStack;)V\n    Code:\n         0: aload_0\n         1: getfield      #35                 // Field minecraft:Lnet/minecraft/client/Minecraft;\n         4: invokevirtual #187                // Method net/minecraft/client/Minecraft.getProfiler:()Lnet/minecraft/util/profiling/ProfilerFiller;\n         7: ldc_w         #677                // String chat\n        10: invokeinterface #193,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V\n        15: new           #679                // class net/minecraftforge/client/event/CustomizeGuiOverlayEvent$Chat\n        18: dup\n        19: aload_0\n        20: getfield      #35                 // Field minecraft:Lnet/minecraft/client/Minecraft;\n        23: invokevirtual #87                 // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;\n        26: aload_3\n        27: aload_0\n        28: getfield      #35                 // Field minecraft:Lnet/minecraft/client/Minecraft;\n        31: invokevirtual #545                // Method net/minecraft/client/Minecraft.getFrameTime:()F\n        34: iconst_0\n        35: iload_2\n        36: bipush        48\n        38: isub\n        39: invokespecial #681                // Method net/minecraftforge/client/event/CustomizeGuiOverlayEvent$Chat.\"<init>\":(Lcom/mojang/blaze3d/platform/Window;Lcom/mojang/blaze3d/vertex/PoseStack;FII)V\n        42: astore        4\n        44: getstatic     #106                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/eventbus/api/IEventBus;\n        47: aload         4\n        49: invokeinterface #117,  2          // InterfaceMethod net/minecraftforge/eventbus/api/IEventBus.post:(Lnet/minecraftforge/eventbus/api/Event;)Z\n        54: pop\n        55: aload_3\n        56: invokevirtual #595                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V\n        59: aload_3\n        60: aload         4\n        62: invokevirtual #684                // Method net/minecraftforge/client/event/CustomizeGuiOverlayEvent$Chat.getPosX:()I\n        65: i2d\n        66: aload         4\n        68: invokevirtual #687                // Method net/minecraftforge/client/event/CustomizeGuiOverlayEvent$Chat.getPosY:()I\n        71: i2d\n        72: dconst_0\n        73: invokevirtual #602                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V\n        76: aload_0\n        77: getfield      #690                // Field chat:Lnet/minecraft/client/gui/components/ChatComponent;\n        80: aload_3\n        81: aload_0\n        82: getfield      #128                // Field tickCount:I\n        85: invokevirtual #693                // Method net/minecraft/client/gui/components/ChatComponent.render:(Lcom/mojang/blaze3d/vertex/PoseStack;I)V\n        88: aload_3\n        89: invokevirtual #639                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V\n        92: aload_0\n        93: getfield      #35                 // Field minecraft:Lnet/minecraft/client/Minecraft;\n        96: invokevirtual #187                // Method net/minecraft/client/Minecraft.getProfiler:()Lnet/minecraft/util/profiling/ProfilerFiller;\n        99: invokeinterface #206,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V\n       104: return\n",
+      "forge_overlay_blend_context": "  private static void lambda$static$24(net.minecraftforge.client.gui.overlay.ForgeGui, com.mojang.blaze3d.vertex.PoseStack, float, int, int);\n    descriptor: (Lnet/minecraftforge/client/gui/overlay/ForgeGui;Lcom/mojang/blaze3d/vertex/PoseStack;FII)V\n    Code:\n         0: invokestatic  #120                // Method com/mojang/blaze3d/systems/RenderSystem.enableBlend:()V\n         3: sipush        770\n         6: sipush        771\n         9: iconst_1\n        10: iconst_0\n        11: invokestatic  #128                // Method com/mojang/blaze3d/systems/RenderSystem.blendFuncSeparate:(IIII)V\n        14: aload_0\n        15: iload_3\n        16: iload         4\n        18: aload_1\n        19: invokevirtual #138                // Method net/minecraftforge/client/gui/overlay/ForgeGui.renderChat:(IILcom/mojang/blaze3d/vertex/PoseStack;)V\n        22: return\n",
+      "status": "PASS: exact native GUI caller placement and blend context"
+    }
+  },
+  "module_oracle": {
+    "vendor_mod_classes": "{source_roots}",
+    "configured_mod_classes": "minetex%%/home/user/minetex/forge/build/1.19.1/sourceSets/main:minetex%%/home/user/minetex/core/build/classes/java/main:minetex%%/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath/1.0.7/cf9786b1d813a64a4ad04befc0dae48b9cde8edb/jlatexmath-1.0.7.jar:minetex%%/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath-font-greek/1.0.7/63e33c6019f38bd15441410b3ab0c29a5e0dbdaa/jlatexmath-font-greek-1.0.7.jar:minetex%%/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath-font-cyrillic/1.0.7/6dac646b8ff63e90eb2b1f893068448956d247dc/jlatexmath-font-cyrillic-1.0.7.jar",
+    "inheritance_check": "PASS: exact ForgeGradle inherit(configs, main, client) keeps the composite override",
+    "mod_classes": "minetex%%/home/user/minetex/forge/build/1.19.1/sourceSets/main:minetex%%/home/user/minetex/core/build/classes/java/main:minetex%%/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath/1.0.7/cf9786b1d813a64a4ad04befc0dae48b9cde8edb/jlatexmath-1.0.7.jar:minetex%%/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath-font-greek/1.0.7/63e33c6019f38bd15441410b3ab0c29a5e0dbdaa/jlatexmath-font-greek-1.0.7.jar:minetex%%/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath-font-cyrillic/1.0.7/6dac646b8ff63e90eb2b1f893068448956d247dc/jlatexmath-font-cyrillic-1.0.7.jar",
+    "main_output": [
+      "/home/user/minetex/forge/build/1.19.1/sourceSets/main"
+    ],
+    "core_output": [
+      "/home/user/minetex/core/build/classes/java/main",
+      "/home/user/minetex/core/build/resources/main"
+    ],
+    "bundled_libraries": [
+      "/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath/1.0.7/cf9786b1d813a64a4ad04befc0dae48b9cde8edb/jlatexmath-1.0.7.jar",
+      "/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath-font-greek/1.0.7/63e33c6019f38bd15441410b3ab0c29a5e0dbdaa/jlatexmath-font-greek-1.0.7.jar",
+      "/home/user/.gradle/caches/modules-2/files-2.1/org.scilab.forge/jlatexmath-font-cyrillic/1.0.7/6dac646b8ff63e90eb2b1f893068448956d247dc/jlatexmath-font-cyrillic-1.0.7.jar"
+    ],
+    "oracle_sha256": "7fe019298159509ca01c620a0fa4005dfa2372c2744ac12350d693e22c054b99",
+    "group": "minetex",
+    "path_count": 5,
+    "oracle_entries": 317,
+    "class_entries": 200,
+    "font_ttf_entries": 46,
+    "old_main_only_missing_count": 317,
+    "new_missing_count": 0,
+    "new_different_count": 0,
+    "status": "PASS: complete core/math/font entries byte-identical to production"
+  },
+  "fixture_srg_references": {
+    "minecraft": "1.19.1",
+    "mapped_fixture_method_references": 71,
+    "critical_references": [
+      {
+        "class": "dev/minetex/smoke/SmokeAudio.class",
+        "source": [
+          "net/minecraft/client/Options",
+          "setSoundCategoryVolume",
+          "(Lnet/minecraft/sounds/SoundSource;F)V"
+        ],
+        "srg": [
+          "net/minecraft/client/Options",
+          "m_92149_",
+          "(Lnet/minecraft/sounds/SoundSource;F)V"
+        ]
+      },
+      {
+        "class": "dev/minetex/smoke/SmokeMessages.class",
+        "source": [
+          "net/minecraft/client/GuiMessage",
+          "headerSignature",
+          "()Lnet/minecraft/network/chat/MessageSignature;"
+        ],
+        "srg": [
+          "net/minecraft/client/GuiMessage",
+          "f_240905_",
+          "()Lnet/minecraft/network/chat/MessageSignature;"
+        ]
+      },
+      {
+        "class": "dev/minetex/smoke/SmokeVertexDraw.class",
+        "source": [
+          "net/minecraft/client/gui/Font",
+          "drawInBatch",
+          "(Lnet/minecraft/util/FormattedCharSequence;FFIZLcom/mojang/math/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;ZII)I"
+        ],
+        "srg": [
+          "net/minecraft/client/gui/Font",
+          "m_92733_",
+          "(Lnet/minecraft/util/FormattedCharSequence;FFIZLcom/mojang/math/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;ZII)I"
+        ]
+      },
+      {
+        "class": "dev/minetex/smoke/SmokeVertexDraw.class",
+        "source": [
+          "com/mojang/math/Matrix4f",
+          "setIdentity",
+          "()V"
+        ],
+        "srg": [
+          "com/mojang/math/Matrix4f",
+          "m_27624_",
+          "()V"
+        ]
+      }
+    ],
+    "status": "PASS: actual matrix/header/audio fixture references renamed to exact SRG mappings"
+  },
+  "preparation": {
+    "minecraft": "1.19.1",
+    "matched_logs": 1,
+    "logs": [
+      {
+        "path": "/home/user/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches/forge/.global/mcp/1.19.1-20220727.212338/forge/ad42367cca70e7099fa20da1493f03a8a57adb55/decompile/log.txt",
+        "bytes": 18015468,
+        "sha256": "07489efae6a8ea20d1284786de7e6119d44494fcd3f6ba4e5b317811eb13cd27",
+        "actual_heap_or_failed_method_entries": 0
+      }
+    ]
+  },
+  "visual_inspection": {
+    "modes": [
+      "fabric",
+      "forge",
+      "forge-production"
+    ],
+    "result": "Each capture inspected: visible equations/source/styles/wrapping, no viewport clipping; byte-identical."
+  },
+  "limits": [
+    "No online signed-chat transport, third-party renderers, signs/books or older target proof."
+  ],
+  "regression": "No newer client rerun: all selected Java and shared helpers byte-identical to frozen base.",
+  "bundled_byte_audit": {
+    "minecraft": "1.19.1",
+    "byte_identical_bundled_entries": 313,
+    "status": "PASS bundled math/font bytes across actual artifacts"
+  }
+}
