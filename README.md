@@ -3,7 +3,8 @@
 # MineTeX
 
 Client-side LaTeX math for Minecraft Java. The first version renders equations
-inline in chat, on **Fabric and Forge for Minecraft 26.3 / Java 25**.
+inline in chat, with **Fabric and Forge builds for Minecraft 26.3, 26.2 and 26.1.x**
+(Java 25 for these releases).
 
 Install the matching loader and put its MineTeX jar in your client's `mods`
 folder. JLaTeXMath and its fonts are bundled; Fabric API is not required.
@@ -34,6 +35,23 @@ It deliberately excludes macro definitions, file inclusion, arbitrary dimensions
 array column expansion and document preambles. The command allowlist is in
 [`FormulaRenderer`](core/src/main/java/dev/minetex/core/FormulaRenderer.java).
 
+## Verified game versions
+
+Each exact target below passed both distribution builds, the shared eight core
+tests, both isolated vanilla client smoke flows and packaged-metadata checks.
+Both screenshots per target matched byte-for-byte and were visually inspected.
+
+| Minecraft | Java | Fabric Loader | Forge | Client capture |
+| --- | --- | --- | --- | --- |
+| 26.3 | 25 | 0.20.1 | 66.1.2 | [Verified](assets/chat-preview.png) |
+| 26.2 | 25 | 0.20.1 | 65.1.5 | [Verified](assets/backports/26.2-chat.png) |
+| 26.1.2 | 25 | 0.20.1 | 64.1.5 | [Verified](assets/backports/26.1.2-chat.png) |
+| 26.1.1 | 25 | 0.20.1 | 63.0.2 | [Verified](assets/backports/26.1.1-chat.png) |
+| 26.1 | 25 | 0.20.1 | 62.0.9 | [Verified](assets/backports/26.1-chat.png) |
+
+Older API-family ports are separate changes. A target is added only after its
+own build and client verification; sharing source does not establish support.
+
 ## Current scope and limits
 
 - **Implemented:** received player, server and local system chat, including chat
@@ -41,7 +59,7 @@ array column expansion and document preambles. The command allowlist is in
 - **Next:** signs/hanging signs and book reading, including lectern screens.
   Editing fields keep source text. Tooltips, item names/lore, scoreboards,
   subtitles, titles and entity labels are later candidates.
-- Minecraft **26.3 only** is declared compatible. Older versions, snapshots,
+- Compatibility is declared only for exact catalog targets. Snapshots,
   NeoForge, Bedrock, shader mods and alternate chat renderers are not claimed.
 - Equations fit a 16-pixel text area. Chat uses at least 18-pixel rows once
   equations are present, preserving larger configured spacing; clearing chat
