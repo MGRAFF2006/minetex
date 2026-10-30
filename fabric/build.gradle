@@ -1,0 +1,45 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.19.3' }
+base.archivesName = 'minetex-fabric'
+sourceSets.main.java.srcDir '../common/src/main/java'
+sourceSets.main.resources.srcDir '../common/src/main/resources'
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation project(':core')
+    include 'org.scilab.forge:jlatexmath:1.0.7'
+    include 'org.scilab.forge:jlatexmath-font-greek:1.0.7'
+    include 'org.scilab.forge:jlatexmath-font-cyrillic:1.0.7'
+}
+jar {
+    from(rootProject.file('LICENSE')) { rename { 'LICENSE-MineTeX' } }
+    from project(':core').sourceSets.main.output
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+// Development-only client fixture; never included in the distributable jar.
+if (project.hasProperty('smoke')) {
+    sourceSets {
+        smoke {
+            java.srcDir '../smoke/src/main/java'
+            resources.srcDir '../smoke/src/main/resources'
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    loom {
+        mods {
+            minetex { sourceSet sourceSets.main }
+            'minetex-smoke' { sourceSet sourceSets.smoke }
+        }
+        runs {
+            client {
+                source sourceSets.smoke
+                programArgs '--width', '1280', '--height', '720'
+                vmArg "-Dminetex.smoke.screenshot=${rootProject.file('build/smoke/fabric.png')}"
+            }
+        }
+    }
+}
