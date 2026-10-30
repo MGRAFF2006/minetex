@@ -40,7 +40,8 @@ Select one exact target from [`versions.json`](versions.json):
 ./gradlew :forge:runClient -Psmoke -Pminecraft_version=1.21.11
 ```
 
-Gradle and Loom run on JDK 25. These verified legacy clients and adapters target Java 21; the listed 1.20.x targets use Java 17.
+Gradle and Loom run on JDK 25. Required client and adapter Java versions are
+listed per target in the table above.
 The shared parser/rasterizer is compiled against the Java 8 API. JLaTeXMath
 1.0.7 and the existing math restrictions are unchanged.
 
@@ -95,12 +96,13 @@ JAVA_TOOL_OPTIONS='-Xmx1G' \
 Fresh screenshots, pass markers, logs and packaged-jar checks are written under
 `build/smoke/<minecraft>/`. Inspect both screenshots for clipping and readability.
 
-The listed 1.20.x targets opt into `forge_srg`: the named development artifact is
+For Forge catalog entries with `forge_srg: true`, the named development artifact is
 `-dev.jar`, and normal consumers/CI select `-srg.jar`. Renamer 1.0.14 and the
 Mixin 0.8.7 processor are applied only for that flag. Development uses a complete
 refmap and reverse classic SRG mappings for Forge's Mixin 0.8.5. Packaging removes
 smoke refmap entries from every context and preserves core/library class bytes
 and license resources. The actual `-Psmoke` Forge artifact passed this check.
+Forge targets without that flag use the normal production jar without the `-srg` suffix.
 
 The separate [production fixture](mc1204-production-smoke/README.md) passed in an
 officially installed Forge 49.2.13 client on Java 17, with production/SRG mode,
