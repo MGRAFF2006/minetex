@@ -26,6 +26,6 @@ side="CLIENT"
 [[dependencies.minetex_production_smoke]]
 modId="minetex"
 mandatory=true
-versionRange="*"
+versionRange="[0,)"
 ordering="AFTER"
 side="CLIENT"
