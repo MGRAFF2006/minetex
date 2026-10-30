@@ -1,0 +1,26 @@
+def targets = new groovy.json.JsonSlurper().parse(new File(settingsDir, 'versions.json'))
+def legacyCatalog = new File(settingsDir, 'compat/versions.json')
+if (legacyCatalog.exists()) {
+    def legacy = new groovy.json.JsonSlurper().parse(legacyCatalog)
+    def duplicates = targets.keySet().intersect(legacy.keySet())
+    if (!duplicates.empty) {
+        throw new GradleException("Duplicate Minecraft targets: ${duplicates.join(', ')}")
+    }
+    targets.putAll(legacy)
+}
+def version = providers.gradleProperty('minecraft_version').get()
+def target = targets[version]
+if (target == null) {
+    throw new GradleException("Unsupported Minecraft version '${version}'. Choose: ${targets.keySet().join(', ')}")
+}
+def loaders = target.containsKey('loaders') ? target.loaders : ['fabric', 'forge']
+if (!(loaders instanceof List) || loaders.empty || loaders.unique(false).size() != loaders.size()
+        || !loaders.every { it in ['fabric', 'forge'] }) {
+    throw new GradleException("Invalid loader list for Minecraft ${version}")
+}
+if ('forge' in loaders && !target.forge) {
+    throw new GradleException("Minecraft ${version} selects Forge but has no pinned Forge dependency")
+}
+gradle.ext.minecraftTargets = targets
+gradle.ext.minecraftTarget = target
+gradle.ext.minecraftLoaders = loaders
