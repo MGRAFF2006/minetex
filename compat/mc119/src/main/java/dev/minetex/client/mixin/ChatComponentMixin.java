@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ChatComponent.class)
 abstract class ChatComponentMixin {
     @Shadow @Final private Minecraft minecraft;
-    @Shadow public abstract int getHeight();
 
     @Unique
     private static final OptionInstance<Double> minetex$equationSpacing = new OptionInstance<>(
@@ -37,9 +36,12 @@ abstract class ChatComponentMixin {
     @Inject(method = "getLinesPerPage", at = @At("RETURN"), cancellable = true)
     private void minetex$equationPageHeight(CallbackInfoReturnable<Integer> callback) {
         if (FormulaGlyphs.hasFormulas()) {
-            double spacing = Math.max(1.0, minecraft.options.chatLineSpacing().get());
-            int lineHeight = Math.max(18, (int) (9.0 * (spacing + 1.0)));
-            callback.setReturnValue(Math.min(callback.getReturnValue(), getHeight() / lineHeight));
+            double savedSpacing = minecraft.options.chatLineSpacing().get();
+            int nativePages = callback.getReturnValue();
+            // getHeight already accounts for the saved spacing; preserve that native pixel budget.
+            int pages = (int) Math.floor(nativePages * (savedSpacing + 1.0)
+                    / (Math.max(1.0, savedSpacing) + 1.0));
+            callback.setReturnValue(Math.min(nativePages, pages));
         }
     }
 

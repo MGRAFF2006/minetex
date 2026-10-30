@@ -13,7 +13,11 @@ their order, native raw-list snapshots, exact source strings, metadata mutation
 rejection, and copying the supplied signature/tag or integer ID rather than fresh
 fixture defaults. The header stub exposes only `headerSignature`; the default
 stub exposes only `signature`. The 1.19 stub exposes neither later signature nor
-tag attachment APIs.
+tag attachment APIs. Its ID-bearing native insertion method is private; the
+stub implements the actual accessor's invoker declaration by delegating to that
+private method. Normal source insertion and arbitrary-ID copying exercise the
+bridge's forwarding through that boundary. This does not validate Mixin's
+generated invoker or its runtime mapping.
 
 This is an offline helper contract probe. It does not prove generic game types,
 Mixin weaving, remapping, startup or client rendering. The exact target clients

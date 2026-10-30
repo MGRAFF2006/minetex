@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.minetex.smoke.SmokeHarness;
 import dev.minetex.client.FormulaGlyphs;
 import dev.minetex.smoke.SmokeViewport;
+import dev.minetex.smoke.SmokeStyleLookup;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
@@ -36,6 +37,7 @@ abstract class DrawObserverMixin {
         }
         SmokeHarness.recordDraw(font, text, (int) x, (int) y, color, true);
         SmokeViewport.checkDraw(font, text, (int) x, (int) y, color, pose);
+        SmokeStyleLookup.check(font, text, (int) x, (int) y, color, pose);
         int result = font.drawShadow(pose, text, x, y, color);
         if (option != Minecraft.getInstance().options.chatLineSpacing()
                 || Double.compare(option.get(), savedSpacing) != 0) {

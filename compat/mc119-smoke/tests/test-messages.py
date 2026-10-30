@@ -86,10 +86,11 @@ public class ChatComponent implements ChatAccessor {
     public final List<GuiMessage> messages = new ArrayList<>();
     public final List<GuiMessage> lines = new ArrayList<>();
     public int additions;
-    public void addMessage(Component text, int id) {
+    private void addMessage(Component text, int id) {
         additions++;
         messages.add(new GuiMessage(17, text, id));
     }
+    public void minetexSmoke$addMessage(Component text, int id) { addMessage(text, id); }
     public List<?> minetexSmoke$messages() { return messages; }
     public List<?> minetexSmoke$lines() { return lines; }
 }''',

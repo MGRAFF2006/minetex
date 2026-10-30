@@ -25,7 +25,7 @@ final class SmokeMessages {
     }
 
     static void addSource(ChatComponent chat) {
-        chat.addMessage(SOURCE, SOURCE_ID);
+        ((ChatAccessor) chat).minetexSmoke$addMessage(SOURCE, SOURCE_ID);
     }
 
     static boolean sourceMetadataIntact(Object message) {
@@ -35,6 +35,6 @@ final class SmokeMessages {
 
     static void copy(ChatComponent chat, Object message) {
         GuiMessage raw = (GuiMessage) message;
-        chat.addMessage(content(raw), raw.getId());
+        ((ChatAccessor) chat).minetexSmoke$addMessage(content(raw), raw.getId());
     }
 }
