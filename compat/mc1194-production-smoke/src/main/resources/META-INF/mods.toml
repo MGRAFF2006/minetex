@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[45,)"
+license="MIT"
+clientSideOnly=true
+
+[[mods]]
+modId="minetex_production_smoke"
+version="1.0.0"
+displayName="MineTeX production smoke fixture"
+description='''Isolated production-runtime verification fixture; never distribute.'''
+
+[[dependencies.minetex_production_smoke]]
+modId="forge"
+mandatory=true
+versionRange="[45.4.5]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.minetex_production_smoke]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.19.4]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.minetex_production_smoke]]
+modId="minetex"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"

@@ -2,7 +2,6 @@ package dev.minetex.smoke;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.FormattedCharSequence;
@@ -12,7 +11,7 @@ import org.joml.Matrix4f;
 final class SmokeGeometry {
     private SmokeGeometry() {}
 
-    static ScreenRectangle bounds(Font font, FormattedCharSequence text, int x, int y,
+    static SmokeBounds bounds(Font font, FormattedCharSequence text, int x, int y,
             int color, boolean shadow) {
         Bounds vertices = new Bounds();
         MultiBufferSource buffers = renderType -> vertices;
@@ -62,7 +61,7 @@ final class SmokeGeometry {
             return this;
         }
 
-        ScreenRectangle rectangle() {
+        SmokeBounds rectangle() {
             if (!Float.isFinite(minX) || !Float.isFinite(minY)
                     || !Float.isFinite(maxX) || !Float.isFinite(maxY)) {
                 throw new IllegalStateException("Native font emitted no finite vertices for a smoke row");
@@ -71,7 +70,7 @@ final class SmokeGeometry {
             int top = (int) Math.floor(minY);
             int right = (int) Math.ceil(maxX);
             int bottom = (int) Math.ceil(maxY);
-            return new ScreenRectangle(left, top, right - left, bottom - top);
+            return new SmokeBounds(left, top, right - left, bottom - top);
         }
     }
 }
