@@ -11,6 +11,7 @@ evidence_dir="build/smoke/$minecraft_version"
 mkdir -p "$evidence_dir"
 ./gradlew build -Pminecraft_version="$minecraft_version" --max-workers=1 --no-daemon \
     > "$evidence_dir/build.log" 2>&1
+python3 scripts/check-forge-preparation.py "$minecraft_version"
 
 for loader in fabric forge; do
     mkdir -p "$loader/run/smoke-$minecraft_version"

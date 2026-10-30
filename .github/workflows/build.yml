@@ -53,6 +53,7 @@ jobs:
             compat/versions.json
             .ci-target
       - run: ./gradlew build -Pminecraft_version="$MINECRAFT_VERSION" --no-daemon --max-workers=1
+      - run: python3 scripts/check-forge-preparation.py "$MINECRAFT_VERSION"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: minetex-minecraft-${{ matrix.minecraft }}
