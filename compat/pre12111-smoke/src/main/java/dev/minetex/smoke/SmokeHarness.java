@@ -22,7 +22,6 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MessageSignature;
 import net.minecraft.network.chat.Style;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FormattedCharSequence;
 
 /** Automated, isolated-client fixture. Included only in smoke runs. */
@@ -65,7 +64,7 @@ public final class SmokeHarness {
         }
         log("reached natural TitleScreen");
         started = true;
-        minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
+        SmokeAudio.mute(minecraft);
         minecraft.options.narrator().set(NarratorStatus.OFF);
         minecraft.options.guiScale().set(2);
         minecraft.resizeDisplay();
