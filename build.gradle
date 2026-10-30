@@ -15,5 +15,7 @@ subprojects {
     repositories { mavenCentral() }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 }
-tasks.named('build') { dependsOn(['core', *gradle.ext.minecraftLoaders].collect { ":${it}:build" }) }
-tasks.named('check') { dependsOn(['core', *gradle.ext.minecraftLoaders].collect { ":${it}:check" }) }
+def modules = ['core', *gradle.ext.minecraftLoaders]
+if (minecraftTarget.document_mode) { modules.add('document') }
+tasks.named('build') { dependsOn(modules.collect { ":${it}:build" }) }
+tasks.named('check') { dependsOn(modules.collect { ":${it}:check" }) }

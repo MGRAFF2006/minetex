@@ -1,0 +1,55 @@
+plugins { id 'java-library' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+tasks.withType(JavaCompile).configureEach { options.release = 8 }
+sourceSets {
+    worker {
+        compileClasspath += sourceSets.main.output.classesDirs
+    }
+}
+dependencies {
+    workerImplementation 'org.apache.pdfbox:pdfbox:3.0.8'
+    workerImplementation 'org.apache.pdfbox:fontbox:3.0.8'
+    workerImplementation 'org.apache.pdfbox:pdfbox-io:3.0.8'
+    workerImplementation 'commons-logging:commons-logging:1.4.0'
+    testImplementation 'org.apache.pdfbox:pdfbox:3.0.8'
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('compileWorkerJava') { dependsOn tasks.named('compileJava') }
+
+def workerJar = tasks.register('workerJar', Jar) {
+    archiveFileName = 'pdf-worker.jar'
+    destinationDirectory = layout.buildDirectory.dir('worker')
+    dependsOn tasks.named('workerClasses'), tasks.named('compileJava')
+    from sourceSets.worker.output
+    from(sourceSets.main.output.classesDirs) { include 'dev/minetex/document/PdfProtocol.class' }
+    from({ configurations.workerRuntimeClasspath.collect { zipTree(it) } }) {
+        exclude 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+        exclude 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES'
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+    // Keep every dependency's original notices under a distinct path.
+    configurations.workerRuntimeClasspath.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+        from(zipTree(artifact.file)) {
+            include 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES'
+            eachFile { details ->
+                details.path = "META-INF/licenses/${artifact.name}-${artifact.moduleVersion.id.version}/${details.name}"
+            }
+            includeEmptyDirs = false
+        }
+    }
+    manifest { attributes 'Main-Class': 'dev.minetex.document.PdfWorker' }
+}
+// Depend on compiled API classes, not main output/resources, to avoid a resource cycle.
+tasks.named('processResources') {
+    dependsOn workerJar
+    from(workerJar) { into 'META-INF/minetex' }
+}
+test {
+    useJUnitPlatform()
+    systemProperty 'java.awt.headless', 'true'
+    maxParallelForks = 1
+}

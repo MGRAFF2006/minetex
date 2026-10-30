@@ -31,3 +31,9 @@ ext.configureSmokeSources = { sourceSet ->
         sourceSet.java.srcDir rootProject.file("smoke/platforms/${rootProject.minecraftTarget.smoke_platform}")
     }
 }
+
+// Full document reading is an explicit latest-target feature.
+if (rootProject.minecraftTarget.document_mode) {
+    addOverlays(sourceSets.main.java, [rootProject.file('document-client/src/main/java')])
+    addOverlays(sourceSets.main.resources, [rootProject.file('document-client/src/main/resources')])
+}
