@@ -6,10 +6,12 @@
 | 1.21.10 | 21 | Build and client verified | Build and client verified |
 | 1.21.9 | 21 | Build and client verified | Build and client verified |
 | 1.21.8 | 21 | Build and client verified | Build and client verified |
+| 1.21.7 | 21 | Build and client verified | Build and client verified |
+| 1.21.6 | 21 | Build and client verified | Build and client verified |
 
 Verified on 2026-10-30 with eight passing core tests, both actual clients in
 isolated Xvfb/software OpenGL, and exact-version metadata/bundled-jar checks.
-Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png).
+Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png).
 The accepted Forge preparation had zero heap failures and failed methods.
 
 Select one exact target from [`versions.json`](versions.json):
