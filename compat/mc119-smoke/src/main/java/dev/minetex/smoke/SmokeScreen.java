@@ -3,12 +3,25 @@ package dev.minetex.smoke;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiComponent;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
 
 /** Uses Minecraft's PoseStack GUI API before GuiGraphics. */
 final class SmokeScreen extends ChatScreen {
     SmokeScreen() {
         super("");
+    }
+
+    // Keep native ChatScreen focus while omitting its server-backed editor/preview lifecycle.
+    @Override
+    protected void init() {}
+
+    @Override
+    public void tick() {}
+
+    @Override
+    public void resize(Minecraft minecraft, int width, int height) {
+        init(minecraft, width, height);
     }
 
     @Override
