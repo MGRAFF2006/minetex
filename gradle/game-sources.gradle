@@ -20,6 +20,8 @@ if (!(gameSets instanceof List)) { gameSets = [gameSets] }
 addOverlays(sourceSets.main.java, gameSets.collect { rootProject.file("${it}/src/main/java") })
 addOverlays(sourceSets.main.resources, gameSets.collect { rootProject.file("${it}/src/main/resources") })
 
+apply from: rootProject.file('gradle/resource-pack.gradle')
+
 ext.configureSmokeSources = { sourceSet ->
     def smokeSets = rootProject.minecraftTarget.smoke_set ?: ['smoke']
     if (!(smokeSets instanceof List)) { smokeSets = [smokeSets] }

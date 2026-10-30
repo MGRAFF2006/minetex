@@ -15,6 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
 import net.minecraft.client.multiplayer.chat.GuiMessageTag;
@@ -60,6 +61,13 @@ public final class SmokeHarness {
         if (started || !minecraft.isGameLoadFinished() || SmokePlatform.hasOverlay(minecraft)) {
             return;
         }
+        var screen = SmokePlatform.screen(minecraft);
+        require(screen == null || !screen.getClass().getSimpleName().equals("LoadingErrorScreen"),
+                "mod loading must not end on an error screen");
+        if (!(screen instanceof TitleScreen)) {
+            return;
+        }
+        log("reached natural TitleScreen");
         started = true;
         minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
         minecraft.options.narrator().set(NarratorStatus.OFF);

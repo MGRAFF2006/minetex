@@ -4,9 +4,14 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import dev.minetex.smoke.mixin.ChatAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.client.gui.screens.Screen;
 
 /** Version-specific client access; the assertions stay shared. */
 final class SmokePlatform {
+    static Screen screen(Minecraft minecraft) {
+        return minecraft.gui.screen();
+    }
+
     static boolean hasOverlay(Minecraft minecraft) {
         return minecraft.gui.overlay() != null;
     }
