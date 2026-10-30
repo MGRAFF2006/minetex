@@ -26,8 +26,8 @@ minecraft {
         configureEach {
             workingDir = layout.projectDirectory.dir(project.hasProperty('smoke')
                     ? "run/smoke-${rootProject.minecraft_version}" : "run/${rootProject.minecraft_version}")
-            if (rootProject.minecraft_version in ['1.20.2', '1.20.1']) {
-                // Forge 48 does not expose ordinary runtime dependencies in the GAME layer.
+            if (rootProject.minecraft_version in ['1.20.2', '1.20.1', '1.20']) {
+                // These legacy loaders do not expose ordinary runtime dependencies in the GAME layer.
                 // Match the shipped mod's module without copying dependency classes.
                 environment(project.providers.provider {
                     def roots = project.files(sourceSets.main.output,
@@ -48,7 +48,7 @@ minecraft {
     }
 }
 
-if (rootProject.minecraft_version in ['1.20.2', '1.20.1']) {
+if (rootProject.minecraft_version in ['1.20.2', '1.20.1', '1.20']) {
     tasks.matching { it.name == 'runClient' }.configureEach {
         dependsOn(project(':core').tasks.named('classes'))
     }
