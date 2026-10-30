@@ -37,7 +37,7 @@ jobs:
         minecraft: ${{ fromJSON(needs.versions.outputs.minecraft) }}
     env:
       MINECRAFT_VERSION: ${{ matrix.minecraft }}
-      JAVA_TOOL_OPTIONS: '-Xmx4G'
+      JAVA_TOOL_OPTIONS: '-Xmx1G'
       _JAVA_OPTIONS: '-Xms32m -XX:ActiveProcessorCount=2'
       GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx900m'
     steps:
