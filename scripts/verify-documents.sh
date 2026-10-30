@@ -10,10 +10,11 @@ evidence_dir="build/document-smoke/$version"
 fixture_dir="$PWD/document-smoke/fixtures"
 export MINETEX_DOCUMENT_RED_CAPTURE="$PWD/assets/documents/26.3/blank-fit-before.png"
 mkdir -p "$evidence_dir"
+# Invalidate previous success before fixture compilation or builds can fail.
+rm -f "$evidence_dir/fabric.png.passed" "$evidence_dir/forge.png.passed"
 if [[ -f "$evidence_dir/verified.json" ]]; then
     mv "$evidence_dir/verified.json" "$evidence_dir/verified.previous.json"
 fi
-rm -f "$evidence_dir/fabric.png.passed" "$evidence_dir/forge.png.passed"
 tectonic=${TECTONIC:?Set TECTONIC to an existing Tectonic 0.17.0 executable}
 [[ -x "$tectonic" ]] || { echo 'TECTONIC must name an executable file.' >&2; exit 2; }
 python3 "$fixture_dir/generate-fixtures.py"

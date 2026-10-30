@@ -1,0 +1,13 @@
+{
+  "minecraft": "26.1",
+  "loaders": {
+    "fabric": {
+      "artifact": "fabric/build/26.1/libs/minetex-fabric-26.1-0.1.0.jar",
+      "client_smoke": "passed"
+    },
+    "forge": {
+      "artifact": "forge/build/26.1/libs/minetex-forge-26.1-0.1.0.jar",
+      "client_smoke": "passed"
+    }
+  }
+}

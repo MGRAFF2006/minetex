@@ -25,6 +25,7 @@ public class DocumentReaderScreen extends Screen {
     private static long nextTexture;
     private final Screen library;
     private final Path file;
+    private final Runnable releaseDocument;
     private final ExecutorService rasterizer = Executors.newSingleThreadExecutor(task -> {
         Thread thread = new Thread(task, "MineTeX PDF requests");
         thread.setDaemon(true);
@@ -48,9 +49,14 @@ public class DocumentReaderScreen extends Screen {
     private Button next;
 
     public DocumentReaderScreen(Screen library, Path file) {
+        this(library, file, () -> {});
+    }
+
+    public DocumentReaderScreen(Screen library, Path file, Runnable releaseDocument) {
         super(Component.literal(file.getFileName().toString()));
         this.library = library;
         this.file = file.toAbsolutePath();
+        this.releaseDocument = releaseDocument;
     }
 
     @Override
@@ -311,6 +317,7 @@ public class DocumentReaderScreen extends Screen {
 
     @Override
     public void removed() {
+        if (closed) { return; }
         PdfSession active;
         synchronized (lifecycle) {
             closed = true;
@@ -323,6 +330,7 @@ public class DocumentReaderScreen extends Screen {
         rasterizer.shutdownNow();
         for (PageTexture texture : pages.values()) { minecraft.getTextureManager().release(texture.id()); }
         pages.clear();
+        releaseDocument.run();
     }
 
     @Override
