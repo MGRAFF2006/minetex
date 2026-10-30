@@ -16,7 +16,6 @@ import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.GuiMessage;
 import net.minecraft.client.GuiMessageTag;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -190,9 +189,9 @@ public final class SmokeHarness {
     private static void checkActualRowBounds(Minecraft minecraft) {
         Style formulaStyle = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
                 .map(GuiMessage.Line::content).toList()).get(0);
-        ScreenRectangle formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
+        SmokeBounds formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
                 .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true);
-        ScreenRectangle ordinary = SmokeGeometry.bounds(minecraft.font,
+        SmokeBounds ordinary = SmokeGeometry.bounds(minecraft.font,
                 Component.literal("M").getVisualOrderText(), 0, 0, 0xffffffff, true);
         double formulaCenter = (formula.top() + formula.bottom()) / 2.0;
         double ordinaryCenter = (ordinary.top() + ordinary.bottom()) / 2.0;
@@ -238,12 +237,12 @@ public final class SmokeHarness {
     public static void recordDraw(Font font, FormattedCharSequence message, int x, int y,
             int color, boolean shadow) {
         if (recordingChat) {
-            ScreenRectangle bounds = SmokeGeometry.bounds(font, message, x, y, color, shadow);
+            SmokeBounds bounds = SmokeGeometry.bounds(font, message, x, y, color, shadow);
             drawnRows.add(new RecordedLine(y, bounds, !formulaFonts(List.of(message)).isEmpty()));
         }
     }
 
-    private record RecordedLine(int y, ScreenRectangle bounds, boolean formula) {}
+    private record RecordedLine(int y, SmokeBounds bounds, boolean formula) {}
 
     private static List<FormattedCharSequence> split(Minecraft minecraft, GuiMessage message, int width) {
         ChatComponent temporary = new ChatComponent(minecraft) {

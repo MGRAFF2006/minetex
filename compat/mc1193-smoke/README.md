@@ -1,0 +1,3 @@
+# Minecraft 1.19.3 fixture preparation
+
+Private candidate; exact bytecode, AP and clients are pending. The late overlay changes only the public native font draw overload to its boolean see-through argument. It reuses the 1.19.4 PoseStack screen, exact chat draw observer, per-instance initial-loading callback wrapper and the unchanged shared harness assertions. The shared game-independent SmokeBounds value replaces the absent gui.navigation.ScreenRectangle without changing measured coordinates or assertions. Native equivalence checks on 1.19.4, 1.21.5 and 1.21.10 confirm top=y and exclusive bottom=y+height, including zero-sized and negative-coordinate cases. The direction-based native getter is separately inclusive and is not used by the harness.
