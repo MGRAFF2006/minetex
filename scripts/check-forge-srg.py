@@ -97,7 +97,8 @@ def main():
             assert after.read(entry) == compiled.read_bytes(), f'Core bytecode changed: {entry}'
         for name in names:
             old, new = before.read(name), after.read(name)
-            if name.endswith('.class') and name.startswith('dev/minetex/client/'):
+            if (name.endswith('.class') and name.startswith('dev/minetex/')
+                    and not name.startswith('dev/minetex/core/')):
                 refs = method_refs(new)
                 for source in method_refs(old):
                     target = mapped.get(source)
