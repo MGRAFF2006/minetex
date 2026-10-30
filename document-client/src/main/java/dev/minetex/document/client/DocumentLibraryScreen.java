@@ -94,12 +94,17 @@ public class DocumentLibraryScreen extends Screen {
 
     @Override
     public void onFilesDrop(List<Path> paths) {
-        if (paths.size() == 1 && paths.getFirst().getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".pdf")) {
-            select(paths.getFirst());
-        } else {
-            status = "Drop one local PDF file to read it.";
-            triggerImmediateNarration(false);
+        if (paths.size() == 1) {
+            Path file = paths.getFirst();
+            Path name = file.getFileName();
+            if (name != null && Files.isRegularFile(file)
+                    && name.toString().toLowerCase(Locale.ROOT).endsWith(".pdf")) {
+                select(file);
+                return;
+            }
         }
+        status = "Drop one local PDF file to read it.";
+        triggerImmediateNarration(false);
     }
 
     public String statusText() { return status; }
