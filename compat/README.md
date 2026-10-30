@@ -12,11 +12,12 @@
 | 1.21.4 | 21 | Build and client verified | Build and client verified |
 | 1.21.3 | 21 | Build and client verified | Build and client verified |
 | 1.21.2 | 21 | Build and client verified | No Forge release |
+| 1.21.1 | 21 | Build and client verified | Build and client verified |
 
 Verified on 2026-10-30 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
 bundled-jar checks. Targets with both loaders produced byte-identical captures.
-Verified client captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png), [1.21.2](evidence/1.21.2-chat.png).
+Verified client captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png), [1.21.2](evidence/1.21.2-chat.png), [1.21.1](evidence/1.21.1-chat.png).
 The accepted Forge preparation had zero heap failures and failed methods.
 Minecraft 1.21.2 is Fabric-only; its catalog entry excludes the Forge project.
 
