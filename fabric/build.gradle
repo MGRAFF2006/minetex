@@ -66,3 +66,42 @@ if (project.hasProperty('smoke')) {
         }
     }
 }
+
+if (rootProject.minecraftTarget.document_mode) {
+    dependencies { implementation project(':document') }
+    tasks.named('jar') { from project(':document').sourceSets.main.output }
+}
+
+if (rootProject.minecraftTarget.document_mode) {
+    processResources {
+        filesMatching('fabric.mod.json') {
+            filter { line -> line.replace('"minetex.mixins.json"', '"minetex.mixins.json", "minetex-documents.mixins.json"') }
+        }
+    }
+}
+
+// Separate document fixture so existing chat smoke continues unchanged.
+if (project.hasProperty('documentSmoke') && rootProject.minecraftTarget.document_mode) {
+    sourceSets {
+        documentSmoke {
+            java.srcDir rootProject.file('document-smoke/src/main/java')
+            resources.srcDir rootProject.file('document-smoke/src/main/resources')
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    loom {
+        mods {
+            minetex { sourceSet sourceSets.main }
+            'minetex-document-smoke' { sourceSet sourceSets.documentSmoke }
+        }
+        runs {
+            client {
+                source sourceSets.documentSmoke
+                runDir 'run/document-smoke-26.3'
+                programArgs '--width', '1280', '--height', '720'
+                vmArg "-Dminetex.documentSmoke.screenshot=${rootProject.file('build/document-smoke/26.3/fabric.png')}"
+            }
+        }
+    }
+}

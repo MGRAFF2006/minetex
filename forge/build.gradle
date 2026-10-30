@@ -45,7 +45,7 @@ dependencies {
 
 jar {
     // The -Psmoke fixture is development-only, even when assembling in smoke mode.
-    exclude 'dev/minetex/smoke/**', 'minetex-smoke.mixins.json', 'fabric.mod.json'
+    exclude 'dev/minetex/smoke/**', 'dev/minetex/documentsmoke/**', 'minetex-document-smoke.mixins.json', 'minetex-smoke.mixins.json', 'fabric.mod.json'
     from(rootProject.file('LICENSE')) { rename { 'LICENSE-MineTeX' } }
     from project(':core').sourceSets.main.output
     // The original notices for all three artifacts live in META-INF/licenses.
@@ -68,5 +68,26 @@ processResources {
     filesMatching('META-INF/mods.toml') {
         expand version: project.version, minecraft_version: rootProject.minecraft_version,
                 forge_loader: rootProject.minecraftTarget.forge_loader
+    }
+}
+
+if (rootProject.minecraftTarget.document_mode) {
+    dependencies { implementation project(':document') }
+    tasks.named('jar') { from project(':document').sourceSets.main.output }
+}
+
+if (rootProject.minecraftTarget.document_mode) {
+    minecraft.runs.configureEach { args '--mixin.config=minetex-documents.mixins.json' }
+    jar.manifest { attributes 'MixinConfigs': 'minetex.mixins.json,minetex-documents.mixins.json' }
+}
+
+if (project.hasProperty('documentSmoke') && rootProject.minecraftTarget.document_mode) {
+    sourceSets.main.java.srcDir rootProject.file('document-smoke/src/main/java')
+    sourceSets.main.resources.srcDir rootProject.file('document-smoke/src/main/resources')
+    minecraft.runs.configureEach {
+        workingDir = layout.projectDirectory.dir('run/document-smoke-26.3')
+        args '--mixin.config=minetex-document-smoke.mixins.json'
+        args '--width', '1280', '--height', '720'
+        systemProperty 'minetex.documentSmoke.screenshot', rootProject.file('build/document-smoke/26.3/forge.png').absolutePath
     }
 }

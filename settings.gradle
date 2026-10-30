@@ -11,4 +11,5 @@ plugins {
 rootProject.name = 'minetex'
 apply from: new File(settingsDir, 'gradle/targets.gradle')
 include 'core'
+if (gradle.ext.minecraftTarget.document_mode) { include 'document' }
 gradle.ext.minecraftLoaders.each { include it }

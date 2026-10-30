@@ -52,12 +52,50 @@ Both screenshots per target matched byte-for-byte and were visually inspected.
 Older API-family ports are separate changes. A target is added only after its
 own build and client verification; sharing source does not establish support.
 
+## Full documents on Minecraft 26.3
+
+Fabric and Forge builds for **26.3 only** include a local PDF library and page
+reader. Compile a LaTeX document to PDF using your preferred engine, then put it
+in `<game directory>/minetex/documents/`. Open **MineTeX documents** from the title
+screen, pause menu, or a book/lectern reading screen and select its filename.
+The empty library shows the actual local folder. **Refresh** picks up new files;
+you can also drop one local PDF onto the library. Books and servers never select
+or download files for you, and book contents remain unchanged.
+
+Use **Previous/Next** or **Page Up/Page Down** to turn pages, **Fit page** to see
+the whole page, **Fit width** to read across the screen, and **+/-** to zoom.
+Drag, scroll, or use the arrow keys to pan. **Home** fits the page. **Back** or
+**Escape** returns to the library, then to the screen you came from. Closing
+or changing a document cancels pending work and frees its page textures.
+
+The reader displays compiled pages, preserving paragraphs, user macros,
+`amsmath`, tables, TikZ figures, images, and cross-references as they appear in
+the PDF. It does not interpret LaTeX source or promise every TeX package: PDFs
+from a full TeX Live installation or other engines can be imported directly.
+The bounded inline chat dialect described above is unchanged. Older Minecraft
+targets continue to provide their existing chat feature without this reader.
+
+PDFBox 3.0.8 rasterizes pages lazily in a separate Java process with a 256 MiB
+heap and a 20-second deadline per operation. Only two page textures, each at
+most 2048 × 3072 pixels, are kept. Files are limited to 64 MiB and 2000 pages;
+page dimensions above 20,000 points are rejected. The bundled helper and its
+temporary files are removed after the process exits. The process boundary can
+stop a parser hang or excessive heap use; it is not an operating-system sandbox.
+Password-protected PDFs, interactive links/forms, selection/search, and optional
+PDFBox codecs such as JPEG 2000/JBIG2 are not supported in this first reader.
+Errors leave the original PDF untouched and let you return to the library.
+
+The separate [document client fixture](document-smoke/README.md) exercises the
+reader using a real, multi-page LaTeX PDF. Its source and test clients are excluded
+from distributable jars.
+
 ## Current scope and limits
 
 - **Implemented:** received player, server and local system chat, including chat
   history rewrapping. Original message components and signatures remain intact.
-- **Next:** signs/hanging signs and book reading, including lectern screens.
-  Editing fields keep source text. Tooltips, item names/lore, scoreboards,
+- **Next:** inline math on signs/hanging signs and ordinary book pages.
+  The 26.3 local PDF reader is available from book/lectern screens; it does not
+  replace their vanilla text. Editing fields keep source text. Tooltips, item names/lore, scoreboards,
   subtitles, titles and entity labels are later candidates.
 - Compatibility is declared only for exact catalog targets. Snapshots,
   NeoForge, Bedrock, shader mods and alternate chat renderers are not claimed.
@@ -131,3 +169,11 @@ library's license includes an independent-module linking exception. Original
 notices remain inside the nested Fabric jars and under `META-INF/licenses/` in
 the Forge jar. [Upstream source for these exact dependencies](https://github.com/opencollab/jlatexmath/tree/1.0.7)
 is available; source jars are also published on Maven Central.
+
+The 26.3 document helper bundles Apache PDFBox, FontBox and pdfbox-io 3.0.8,
+and Commons Logging 1.4.0 under the Apache License 2.0. Their original license
+and notice files remain under distinct `META-INF/licenses/` paths inside
+`META-INF/minetex/pdf-worker.jar`. PDF processing limits follow
+[PDFBox's security guidance](https://pdfbox.apache.org/security.html); the
+[dependency documentation](https://pdfbox.apache.org/3.0/dependencies.html)
+describes optional codecs that are not bundled.

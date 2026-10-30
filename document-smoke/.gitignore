@@ -1,0 +1,7 @@
+fixtures/*.pdf
+fixtures/*.png
+fixtures/*.log
+fixtures/*.aux
+fixtures/*.out
+fixtures/*.xdv
+tectonic-fixture.log

@@ -1,0 +1,74 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\energy}[1]{\mathcal{E}_{#1}}
+\title{A small field guide to waves}
+\author{MineTeX document fixture}
+\date{2026-10-30}
+\begin{document}
+\maketitle
+\section{Read a complete document}\label{sec:read}
+A document is more than a single equation. This page combines ordinary
+paragraphs with a user-defined command, a numbered section, a list and a table.
+The source is compiled by a real TeX engine before Minecraft displays the PDF.
+Line breaks, font choices and package layout are preserved by the page reader.
+
+Our three observations are deliberately straightforward:
+\begin{enumerate}
+  \item A local document stays under the player's control.
+  \item Zoom makes dense mathematics readable without changing the source.
+  \item Page navigation keeps the surrounding explanation close to the formula.
+\end{enumerate}
+The aligned calculation below uses the custom command \verb|\energy|:
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+  \energy{n} &= \frac{1}{2}m v_n^2 + mgh_n, \\
+  v_n &= A\omega\cos(\omega t_n), \\
+  \energy{n+1}-\energy{n} &= 0 \qquad \text{for an ideal oscillator.}
+\end{aligned}
+\end{equation}
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Quantity & Symbol & Example \\
+\midrule
+Amplitude & $A$ & $0.25\,\mathrm{m}$ \\
+Frequency & $f$ & $2.0\,\mathrm{Hz}$ \\
+Period & $T$ & $0.50\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\caption{A compact table with package-defined rules.}\label{tab:values}
+\end{table}
+\newpage
+\section{Figures and references}
+Equation~\ref{eq:energy} on page~\pageref{eq:energy} describes the same oscillator
+as the drawing below. Table~\ref{tab:values} supplies its example values.
+The references are resolved by the engine's compilation passes.
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.6cm]
+  \draw[->] (-0.3,0) -- (6.8,0) node[right] {$t$};
+  \draw[->] (0,-1.3) -- (0,1.4) node[above] {$x(t)$};
+  \draw[blue!70!black,very thick,domain=0:6.28,samples=100]
+    plot (\x,{sin(\x r)});
+  \draw[dashed] (0,1) -- (6.28,1);
+  \node[anchor=east] at (0,1) {$A$};
+  \node[anchor=north] at (3.14,0) {$\pi$};
+\end{tikzpicture}
+\caption{A TikZ vector figure: one complete oscillation.}\label{fig:wave}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.58\linewidth]{sample-image.png}
+\caption{An embedded PNG image with independently coloured bands.}\label{fig:image}
+\end{figure}
+\noindent Figure~\ref{fig:wave} is vector artwork and Figure~\ref{fig:image} is an
+embedded raster image. Both belong to the compiled page, alongside this text.
+A reader should show their colours, preserve their aspect ratios and let the
+player inspect them at a useful zoom level.
+\end{document}

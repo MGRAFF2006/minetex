@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "minetex-document-smoke",
+  "version": "1.0.0",
+  "name": "MineTeX document verification fixture",
+  "environment": "client",
+  "mixins": ["minetex-document-smoke.mixins.json"],
+  "depends": { "minetex": "*", "minecraft": "26.3", "java": ">=25" }
+}
