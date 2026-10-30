@@ -5,6 +5,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarratedElementType;
 
 /** Uses Minecraft's PoseStack GUI API before GuiGraphics. */
 final class SmokeScreen extends ChatScreen {
@@ -22,6 +24,11 @@ final class SmokeScreen extends ChatScreen {
     @Override
     public void resize(Minecraft minecraft, int width, int height) {
         init(minecraft, width, height);
+    }
+
+    @Override
+    protected void updateNarrationState(NarrationElementOutput output) {
+        output.add(NarratedElementType.TITLE, getTitle());
     }
 
     @Override
