@@ -44,3 +44,13 @@ and log entries are required, and normal production jars are checked for fixture
 leakage. A successful run verifies these development clients; it does not
 establish sign support, older-game support, or a separate installed-production
 launcher path. Source readiness alone is not a passing client run.
+
+`bash scripts/verify-book-texture-cache.sh` runs a separate title-screen stress
+flow on both loaders. It opens and actually renders a book 128 times, closes it
+between sessions, and traces the real texture-manager registrations. Vanilla's
+render-type caches must see at most 64 book texture keys while all 128 font
+identities remain distinct. It also fills the budget with unbaked entries,
+requires them to retain their slots until frame retirement, and checks that
+the slots become reusable afterward. Reports and fresh PASS markers go to
+`build/book-texture-cache/26.3`. The ordinary integrated-world fixture remains
+selected unless `MINETEX_INLINE_TEXTURE_STRESS=1` is explicitly set.
