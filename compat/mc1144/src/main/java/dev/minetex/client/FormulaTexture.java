@@ -1,0 +1,25 @@
+package dev.minetex.client;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import java.awt.image.BufferedImage;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.font.glyphs.BakedGlyph;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.ResourceLocation;
+
+final class FormulaTexture {
+    private FormulaTexture() {}
+
+    static BakedGlyph createTextureGlyph(ResourceLocation id, BufferedImage image, float width, float height) {
+        NativeImage pixels = new NativeImage(image.getWidth(), image.getHeight(), false);
+        for (int py = 0; py < image.getHeight(); py++) {
+            for (int px = 0; px < image.getWidth(); px++) {
+                int argb = image.getRGB(px, py);
+                int abgr = (argb & 0xff00ff00) | ((argb >>> 16) & 0xff) | ((argb & 0xff) << 16);
+                pixels.setPixelRGBA(px, py, abgr);
+            }
+        }
+        Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(pixels));
+        return new BakedGlyph(id, 0, 1, 0, 1, 0, width, -1, height - 1);
+    }
+}
