@@ -20,6 +20,7 @@
 | 1.20.3 | 17 | Build and client verified | Build, named client and packaged SRG client verified (49.0.2) |
 | 1.20.2 | 17 | Build and client verified | Build, named client and packaged SRG client verified (48.1.0) |
 | 1.20.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (47.4.28) |
+| 1.20 | 17 | Build and client verified | Build, named client and packaged SRG client verified (46.0.14) |
 
 Verified on 2026-10-30 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
@@ -29,7 +30,7 @@ The accepted Forge preparation had zero heap failures and failed methods.
 Minecraft 1.21.2 and 1.20.5 are Fabric-only; their catalog entries exclude Forge.
 Natural title-screen startup and generated resource metadata were separately
 verified for every declared loader on 1.21.11, 1.21.4, 1.21.1, 1.21, 1.20.6
-and 1.20.5, plus both loaders and the installed Forge SRG client on 1.20.4, 1.20.3, 1.20.2 and 1.20.1. The remaining
+and 1.20.5, plus both loaders and the installed Forge SRG client on 1.20.4, 1.20.3, 1.20.2, 1.20.1 and 1.20. The remaining
 captures establish chat rendering; their natural-startup refresh is pending.
 
 Select one exact target from [`versions.json`](versions.json):
@@ -129,7 +130,7 @@ Minecraft 1.20.2 also reuses these Java adapters. Its
 named Forge and installed Forge 48.1.0 clients. Forge 48's development loader
 requires main/core output and the three bundled math/font JARs in one mod group;
 the ordinary JVM classpath alone did not expose them to the game. This binding
-is enabled only for exact 1.20.2 and 1.20.1. The production launcher also honors its profile's
+is enabled only for exact 1.20.2, 1.20.1 and 1.20. The production launcher also honors its profile's
 client filename exclusion without changing client bytes or profile arguments.
 
 Minecraft 1.20.1 reuses the production adapters and adds a
@@ -141,3 +142,11 @@ captures. See the [executed recipe](mc1201-production-smoke/README.md),
 [capture](evidence/1.20.1-chat.png) and [runtime report](evidence/1.20.1-runtime.json).
 The shared helper change also passed a fresh complete 1.20.2 regression,
 including its rebuilt production fixture and both development clients.
+
+Minecraft 1.20 reuses the same production adapters and callback readiness fixture.
+Its [exact fixture and executed recipe](mc120-production-smoke/README.md),
+[capture](evidence/1.20-chat.png) and [runtime report](evidence/1.20-runtime.json)
+record passing Fabric, named Forge and installed Forge 46.0.14 clients. All three
+captures are byte-identical. Before launch, actual ForgeGradle environment
+inheritance and a complete core/math/font byte comparison verified the composite
+development module. No shared helper or production Java change was needed.
