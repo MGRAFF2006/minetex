@@ -134,5 +134,23 @@
     ],
     "remap": true,
     "smoke_platform": null
+  },
+  "1.21.2": {
+    "forge": null,
+    "java": 21,
+    "source_set": [
+      "compat/classic",
+      "compat/mc1214"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null,
+    "loaders": [
+      "fabric"
+    ]
   }
 }
