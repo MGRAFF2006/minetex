@@ -23,5 +23,7 @@
       "original_sha256": "b6eee5dd8936a14d3d67d5e75579d486ab5cc96c0fffed434d622cb0a9611cdf",
       "variant_sha256": "b6eee5dd8936a14d3d67d5e75579d486ab5cc96c0fffed434d622cb0a9611cdf"
     }
-  }
+  },
+  "status": "rejected historical diagnostic, not accepted proof",
+  "superseded_by": "compiler-original/compilation-verified.json"
 }

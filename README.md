@@ -163,6 +163,10 @@ JLaTeXMath rendering allocations are additional. The separate
 clients; its [captures, source hashes and regression status](assets/inline/26.3/checkpoint.json)
 record the tested scope. These captures use llvmpipe software Vulkan and do not
 establish OpenGL or older-target book support.
+The fresh [original reader/compiler regression](assets/inline/26.3/compiler-original/compilation-verified.json)
+also passed on both loaders using the unchanged 12 pt/booktabs fixture and
+existing cached public TeX assets. The earlier 11 pt attempt remains a rejected
+diagnostic, separate from this accepted original-input proof.
 
 Vanilla's fixed book controls can fall below the viewport at very large GUI
 scales. The forced-Unicode/requested-scale-3 capture at 1280 × 720 demonstrates

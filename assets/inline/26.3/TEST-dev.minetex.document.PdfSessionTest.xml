@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="dev.minetex.document.PdfSessionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-30T21:33:08.677Z" hostname="box-node-c83022c4421d7435" time="1.595">
+<testsuite name="dev.minetex.document.PdfSessionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-30T21:33:08.677Z" time="1.595">
   <properties/>
   <testcase name="cleanupRemovesSymlinkWithoutDeletingItsTarget()" classname="dev.minetex.document.PdfSessionTest" time="0.083"/>
   <testcase name="startupTimeoutKillsHelperAndRemovesPrivateFiles()" classname="dev.minetex.document.PdfSessionTest" time="0.276"/>
