@@ -133,11 +133,47 @@ The separate [document client fixture](document-smoke/README.md) exercises the
 reader using a real, multi-page LaTeX PDF. Its source and test clients are excluded
 from distributable jars.
 
+### Inline book and lectern pages (26.3)
+
+The 26.3 source includes display-only inline math in ordinary book and lectern
+reading screens, using the same explicit delimiters and restricted math dialect
+as chat. Plain pages keep vanilla layout. Converted pages wrap within the
+vanilla 114 × 128 pixel text area, with row positions measured from actual font
+glyph bounds. Drawing, hover areas and click actions use the same positioned text.
+
+A formula wider than the page stays as source. If the complete converted page
+does not fit, the whole page keeps its original vanilla source layout, including
+vanilla's visible-line limit. There is no scrolling or shrinking in this slice.
+Book editing, selection, copying, saving and signing continue to use raw source.
+The local PDF library and optional compiler remain separate from inline math.
+
+Book equations have a separate session budget of 64 entries / 8 MiB of raster
+images and their own 128-entry / 8 MiB renderer cache. Budget exhaustion leaves
+new equations as source. Clearing chat neither changes book glyphs nor shares
+their budget; reading formulas in a book does not increase chat row spacing.
+Closing or leaving a book retires its glyphs, with native/GPU resources released
+after the completed frame. Reopening starts a new session. Resource reloads
+retain formula textures; page layout is remeasured on every visit.
+
+The additional retained pixel storage is bounded by 16 MiB of Java raster images
+(registry plus renderer cache), 8 MiB of native image pixels and 8 MiB of GPU
+texture pixels. Shared images can reduce that total; object overhead and temporary
+JLaTeXMath rendering allocations are additional. This source description does
+not establish client verification; see the dedicated inline fixture evidence.
+
+Vanilla's fixed book controls can fall below the viewport at very large GUI
+scales. The forced-Unicode/requested-scale-3 capture at 1280 × 720 demonstrates
+this existing limit: page math stays bounded, but navigation controls are
+offscreen. This slice retains those controls and does not promise navigation
+at every GUI scale.
+
 ## Current scope and limits
 
 - **Implemented:** received player, server and local system chat, including chat
   history rewrapping. Original message components and signatures remain intact.
-- **Next:** inline math on signs/hanging signs and ordinary book pages.
+  Minecraft 26.3 also has bounded inline book/lectern reading as described above;
+  older targets retain their existing chat scope.
+- **Next:** inline math on signs/hanging signs, followed by broader text surfaces.
   The 26.3 local PDF reader is available from book/lectern screens; it does not
   replace their vanilla text. Editing fields keep source text. Tooltips, item names/lore, scoreboards,
   subtitles, titles and entity labels are later candidates.

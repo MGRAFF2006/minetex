@@ -1,0 +1,202 @@
+package dev.minetex.client;
+
+import com.mojang.blaze3d.font.GlyphInfo;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
+import dev.minetex.core.FormulaRenderer;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GlyphSource;
+import net.minecraft.client.gui.font.GlyphRenderTypes;
+import net.minecraft.client.gui.font.TextRenderable;
+import net.minecraft.client.gui.font.glyphs.BakedGlyph;
+import net.minecraft.client.gui.font.glyphs.BakedSheetGlyph;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+
+/** Separate bounded chat and book lifetimes; both use the same glyph implementation. */
+public final class FormulaGlyphs {
+    private static final Registry CHAT = new Registry("formula/", 256, 16L * 1024 * 1024);
+    private static final Registry BOOK = new Registry("book-formula/", 64, 8L * 1024 * 1024);
+    private static final List<Entry> RETIRED_BOOKS = new ArrayList<>();
+    private static long retiredBookBytes;
+    private static long nextId;
+
+    private FormulaGlyphs() {}
+
+    public static synchronized Optional<FontDescription> register(String source) {
+        return CHAT.register(source, Integer.MAX_VALUE, 0, 0);
+    }
+
+    public static synchronized Optional<FontDescription> registerBook(String source) {
+        return registerBook(source, 114);
+    }
+
+    public static synchronized Optional<FontDescription> registerBook(String source, int maxWidth) {
+        return BOOK.register(source, maxWidth, RETIRED_BOOKS.size(), retiredBookBytes);
+    }
+
+    public static synchronized GlyphSource source(FontDescription font) {
+        Entry entry = CHAT.byFont.get(font);
+        return entry != null ? entry : BOOK.byFont.get(font);
+    }
+
+    public static synchronized boolean hasFormulas() {
+        return !CHAT.bySource.isEmpty();
+    }
+
+    /** Called after vanilla clears all display lines, so no live chat glyph is invalidated. */
+    public static synchronized void clear() {
+        CHAT.bySource.values().forEach(Entry::release);
+        CHAT.reset();
+    }
+
+    /** Retire after extraction; the completed frame may still refer to these texture views. */
+    public static synchronized void clearBooks() {
+        RETIRED_BOOKS.addAll(BOOK.bySource.values());
+        retiredBookBytes += BOOK.bytes;
+        BOOK.reset();
+    }
+
+    /** Called on the render thread after a frame, or before the texture manager shuts down. */
+    public static synchronized void releaseRetiredBooks() {
+        RenderSystem.assertOnRenderThread();
+        RETIRED_BOOKS.forEach(Entry::release);
+        RETIRED_BOOKS.clear();
+        retiredBookBytes = 0;
+    }
+
+    public static synchronized int bookCount() {
+        return BOOK.bySource.size();
+    }
+
+    public static synchronized long bookBytes() {
+        return BOOK.bytes;
+    }
+
+    public static synchronized int retiredBookCount() {
+        return RETIRED_BOOKS.size();
+    }
+
+    private static final class Registry {
+        private final String prefix;
+        private final int maxEntries;
+        private final long maxBytes;
+        private final FormulaRenderer renderer = new FormulaRenderer();
+        private final Map<String, Entry> bySource = new HashMap<>();
+        private final Map<FontDescription, Entry> byFont = new HashMap<>();
+        private long bytes;
+
+        private Registry(String prefix, int maxEntries, long maxBytes) {
+            this.prefix = prefix;
+            this.maxEntries = maxEntries;
+            this.maxBytes = maxBytes;
+        }
+
+        private Optional<FontDescription> register(String source, int maxWidth, int retiredCount, long retiredBytes) {
+            Entry cached = bySource.get(source);
+            if (cached != null) {
+                return cached.info.getAdvance(false) <= maxWidth ? Optional.of(cached.font) : Optional.empty();
+            }
+            // Refuse exhausted sessions before parsing/rasterization. The renderer also bounds
+            // source length, dimensions and its own cache before a native/GPU allocation occurs.
+            if (bySource.size() + retiredCount >= maxEntries || bytes + retiredBytes >= maxBytes) {
+                return Optional.empty();
+            }
+            var rendered = renderer.render(source);
+            if (rendered.isEmpty()) {
+                return Optional.empty();
+            }
+            BufferedImage image = rendered.get().image();
+            long imageBytes = 4L * image.getWidth() * image.getHeight();
+            if (bytes + retiredBytes + imageBytes > maxBytes) {
+                return Optional.empty();
+            }
+            float scale = Math.min(16.0f / image.getHeight(), 200.0f / image.getWidth());
+            if (image.getWidth() * scale + 1 > maxWidth) {
+                return Optional.empty();
+            }
+            Identifier id = Identifier.fromNamespaceAndPath("minetex", prefix + nextId++);
+            Entry entry = new Entry(new FontDescription.Resource(id), id, image);
+            bySource.put(source, entry);
+            byFont.put(entry.font, entry);
+            bytes += imageBytes;
+            return Optional.of(entry.font);
+        }
+
+        private void reset() {
+            bySource.clear();
+            byFont.clear();
+            bytes = 0;
+            renderer.clear();
+        }
+    }
+
+    private static final class Entry implements GlyphSource, BakedGlyph {
+        private final FontDescription font;
+        private final Identifier id;
+        private final BufferedImage image;
+        private final float width;
+        private final float height;
+        private final GlyphInfo info;
+        private BakedSheetGlyph baked;
+
+        private Entry(FontDescription font, Identifier id, BufferedImage image) {
+            this.font = font;
+            this.id = id;
+            this.image = image;
+            float scale = Math.min(16.0f / image.getHeight(), 200.0f / image.getWidth());
+            width = image.getWidth() * scale;
+            height = image.getHeight() * scale;
+            info = GlyphInfo.simple(width + 1);
+        }
+
+        private void release() {
+            if (baked != null) {
+                Minecraft.getInstance().getTextureManager().release(id);
+                baked = null;
+            }
+        }
+
+        @Override
+        public BakedGlyph getGlyph(int codepoint) {
+            return this;
+        }
+
+        @Override
+        public BakedGlyph getRandomGlyph(RandomSource random, int width) {
+            return this;
+        }
+
+        @Override
+        public GlyphInfo info() {
+            return info;
+        }
+
+        @Override
+        public TextRenderable.Styled createGlyph(float x, float y, int color, int shadowColor,
+                Style style, float boldOffset, float shadowOffset) {
+            if (baked == null) {
+                NativeImage pixels = new NativeImage(image.getWidth(), image.getHeight(), false);
+                for (int py = 0; py < image.getHeight(); py++) {
+                    for (int px = 0; px < image.getWidth(); px++) {
+                        pixels.setPixel(px, py, image.getRGB(px, py));
+                    }
+                }
+                DynamicTexture texture = new DynamicTexture(() -> id.toString(), pixels);
+                Minecraft.getInstance().getTextureManager().register(id, texture);
+                baked = new BakedSheetGlyph(info, GlyphRenderTypes.createForColorTexture(id),
+                        texture.getTextureView(), 0, 1, 0, 1, 0, width, -4, height - 4);
+            }
+            return baked.createGlyph(x, y, color, shadowColor, style, 0, shadowOffset);
+        }
+    }
+}

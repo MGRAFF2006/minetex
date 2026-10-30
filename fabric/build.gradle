@@ -105,3 +105,29 @@ if (project.hasProperty('documentSmoke') && rootProject.minecraftTarget.document
         }
     }
 }
+
+// The inline book fixture has its own isolated run directory and is never shipped.
+if (project.hasProperty('inlineSmoke') && rootProject.minecraft_version == '26.3') {
+    sourceSets {
+        inlineSmoke {
+            java.srcDir rootProject.file('inline-smoke/src/main/java')
+            resources.srcDir rootProject.file('inline-smoke/src/main/resources')
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    loom {
+        mods {
+            minetex { sourceSet sourceSets.main }
+            'minetex-inline-smoke' { sourceSet sourceSets.inlineSmoke }
+        }
+        runs {
+            client {
+                source sourceSets.inlineSmoke
+                runDir 'run/inline-smoke-26.3'
+                programArgs '--width', '1280', '--height', '720'
+                vmArg "-Dminetex.inlineSmoke.screenshot=${rootProject.file('build/inline-smoke/26.3/fabric.png')}"
+            }
+        }
+    }
+}
