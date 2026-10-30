@@ -1,4 +1,8 @@
 plugins { id 'java-library' }
+// Keep the compiler/test runtime independent of the selected game's Java runtime.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+// The shared renderer also ships inside clients whose runtime is Java 8.
+tasks.named('compileJava', JavaCompile) { options.release = 8 }
 dependencies {
     api 'org.scilab.forge:jlatexmath:1.0.7'
     testImplementation platform('org.junit:junit-bom:5.13.4')

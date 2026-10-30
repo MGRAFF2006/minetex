@@ -1,6 +1,7 @@
 package dev.minetex.core;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -8,9 +9,47 @@ import java.util.Objects;
 public final class MathParser {
     private MathParser() {}
 
-    public record Segment(String text, String latex) {
+    public static final class Segment {
+        private final String text;
+        private final String latex;
+
+        public Segment(String text, String latex) {
+            this.text = text;
+            this.latex = latex;
+        }
+
+        public String text() {
+            return text;
+        }
+
+        public String latex() {
+            return latex;
+        }
+
         public boolean isMath() {
             return latex != null;
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof Segment)) {
+                return false;
+            }
+            Segment segment = (Segment) other;
+            return Objects.equals(text, segment.text) && Objects.equals(latex, segment.latex);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Objects.hashCode(text) + Objects.hashCode(latex);
+        }
+
+        @Override
+        public String toString() {
+            return "Segment[text=" + text + ", latex=" + latex + "]";
         }
     }
 
@@ -39,7 +78,7 @@ public final class MathParser {
                 break;
             }
             String latex = text.substring(cursor + 2, end);
-            if (latex.isBlank()) {
+            if (latex.codePoints().allMatch(Character::isWhitespace)) {
                 cursor = end + 2;
                 continue;
             }
@@ -53,7 +92,7 @@ public final class MathParser {
         if (plainStart < text.length() || result.isEmpty()) {
             result.add(new Segment(text.substring(plainStart), null));
         }
-        return List.copyOf(result);
+        return Collections.unmodifiableList(result);
     }
 
     private static boolean isEscaped(String text, int position) {
