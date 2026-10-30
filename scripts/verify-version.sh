@@ -13,11 +13,28 @@ if [[ -f "$evidence_dir/verified.json" ]]; then
     mv "$evidence_dir/verified.json" "$evidence_dir/verified.previous.json"
 fi
 rm -f "$evidence_dir/fabric.png.passed" "$evidence_dir/forge.png.passed"
+target_loaders=$(python3 - "$minecraft_version" <<'PY'
+import json
+from pathlib import Path
+import sys
+targets = json.loads(Path('versions.json').read_text())
+legacy = Path('compat/versions.json')
+if legacy.exists():
+    targets.update(json.loads(legacy.read_text()))
+target = targets[sys.argv[1]]
+loaders = target.get('loaders', ['fabric', 'forge'])
+assert loaders and all(loader in ('fabric', 'forge') for loader in loaders), 'Invalid loader list'
+print(' '.join(loaders))
+PY
+)
+read -r -a loaders <<< "$target_loaders"
 ./gradlew build -Pminecraft_version="$minecraft_version" --max-workers=1 --no-daemon \
     > "$evidence_dir/build.log" 2>&1
-python3 scripts/check-forge-preparation.py "$minecraft_version"
+if [[ " $target_loaders " == *" forge "* ]]; then
+    python3 scripts/check-forge-preparation.py "$minecraft_version"
+fi
 
-for loader in fabric forge; do
+for loader in "${loaders[@]}"; do
     mkdir -p "$loader/run/smoke-$minecraft_version"
     cat > "$loader/run/smoke-$minecraft_version/options.txt" <<'OPTIONS'
 soundCategory_master:0.0
@@ -39,7 +56,7 @@ assert 'MINETEX_SMOKE PASS' in (folder / f'{loader}.log').read_text(), f'{loader
 PY
 done
 
-python3 - "$minecraft_version" <<'PY'
+python3 - "$minecraft_version" "${loaders[@]}" <<'PY'
 from pathlib import Path
 from zipfile import ZipFile
 import json
@@ -49,7 +66,7 @@ version = sys.argv[1]
 mod_version = next(line.split('=', 1)[1] for line in Path('gradle.properties').read_text().splitlines()
                    if line.startswith('mod_version='))
 artifacts = {}
-for loader in ('fabric', 'forge'):
+for loader in sys.argv[2:]:
     path = Path(f'{loader}/build/{version}/libs/minetex-{loader}-{version}-{mod_version}.jar')
     with ZipFile(path) as jar:
         names = jar.namelist()
@@ -68,5 +85,5 @@ for loader in ('fabric', 'forge'):
     artifacts[loader] = {'artifact': str(path), 'client_smoke': 'passed'}
 Path(f'build/smoke/{version}/verified.json').write_text(json.dumps(
     {'minecraft': version, 'loaders': artifacts}, indent=2) + '\n')
-print(f'PASS Minecraft {version}: both loader builds, client smoke tests and packaged metadata')
+print(f'PASS Minecraft {version}: {", ".join(artifacts)} builds, client smoke tests and packaged metadata')
 PY
