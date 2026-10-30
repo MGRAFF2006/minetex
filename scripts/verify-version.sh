@@ -9,6 +9,10 @@ minecraft_version=${1:?Usage: scripts/verify-version.sh MINECRAFT_VERSION}
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 evidence_dir="build/smoke/$minecraft_version"
 mkdir -p "$evidence_dir"
+if [[ -f "$evidence_dir/verified.json" ]]; then
+    mv "$evidence_dir/verified.json" "$evidence_dir/verified.previous.json"
+fi
+rm -f "$evidence_dir/fabric.png.passed" "$evidence_dir/forge.png.passed"
 target_loaders=$(python3 - "$minecraft_version" <<'PY'
 import json
 from pathlib import Path
@@ -38,7 +42,6 @@ narrator:0
 pauseOnLostFocus:false
 maxFps:30
 OPTIONS
-    rm -f "$evidence_dir/$loader.png.passed"
     LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 300s \
         xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' \
         ./gradlew ":$loader:runClient" -Psmoke -Pminecraft_version="$minecraft_version" \
