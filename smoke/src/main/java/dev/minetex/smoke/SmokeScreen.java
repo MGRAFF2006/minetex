@@ -14,10 +14,10 @@ final class SmokeScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, width, height, 0xff17232d);
-        graphics.text(font, "MineTeX / Minecraft 26.3", 12, 12, 0xffe6f2e5);
+        graphics.text(font, "MineTeX / Minecraft " + net.minecraft.SharedConstants.getCurrentVersion().id(), 12, 12, 0xffe6f2e5);
         graphics.text(font, "Real chat rendering: formulas, wrapping, styles and raw fallback", 12, 28, 0xffa9b8c6);
-        minecraft.gui.hud.getChat().extractRenderState(graphics, font,
-                minecraft.gui.hud.getGuiTicks(), mouseX, mouseY,
+        SmokePlatform.chat(minecraft).extractRenderState(graphics, font,
+                SmokePlatform.guiTicks(minecraft), mouseX, mouseY,
                 ChatComponent.DisplayMode.FOREGROUND, false);
         graphics.text(font, "Client-only smoke fixture / no world or server", 12, height - 20, 0xffa9b8c6);
     }

@@ -1,0 +1,31 @@
+package dev.minetex.smoke;
+
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import dev.minetex.smoke.mixin.ChatAccessor;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.ChatComponent;
+
+/** Version-specific client access; the assertions stay shared. */
+final class SmokePlatform {
+    static boolean hasOverlay(Minecraft minecraft) {
+        return minecraft.getOverlay() != null;
+    }
+
+    static ChatComponent chat(Minecraft minecraft) {
+        return minecraft.gui.getChat();
+    }
+
+    static int guiTicks(Minecraft minecraft) {
+        return minecraft.gui.getGuiTicks();
+    }
+
+    static RenderTarget renderTarget(Minecraft minecraft) {
+        return minecraft.getMainRenderTarget();
+    }
+
+    static void extractChat(Minecraft minecraft, ChatComponent.ChatGraphicsAccess graphics) {
+        ((ChatAccessor) chat(minecraft)).minetexSmoke$extract(graphics,
+                minecraft.getWindow().getGuiScaledHeight(), guiTicks(minecraft),
+                ChatComponent.DisplayMode.FOREGROUND);
+    }
+}
