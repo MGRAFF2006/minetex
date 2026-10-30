@@ -191,6 +191,15 @@ public final class SmokeHarness {
 
     /** Calls the real private draw extractor, which calculates spacing separately from pagination. */
     private static void checkActualRowBounds(Minecraft minecraft) {
+        Style formulaStyle = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
+                .map(GuiMessage.Line::content).toList()).get(0);
+        ScreenRectangle formula = minecraft.font.prepareText(Component.literal("\ufffc")
+                .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true, 0).bounds();
+        ScreenRectangle ordinary = minecraft.font.prepareText("M", 0, 0, 0xffffffff, true, 0).bounds();
+        double formulaCenter = (formula.top() + formula.bottom()) / 2.0;
+        double ordinaryCenter = (ordinary.top() + ordinary.bottom()) / 2.0;
+        require(Math.abs(formulaCenter - ordinaryCenter) <= 1.0,
+                "inline equations align with ordinary capital letters: " + formula + " vs " + ordinary);
         List<RecordedLine> rows = drawnRows.stream().sorted(Comparator.comparingInt(RecordedLine::y)).toList();
         require(rows.size() >= 2 && rows.stream().anyMatch(RecordedLine::formula),
                 "draw-layout regression includes adjacent visible rows and equation glyphs");

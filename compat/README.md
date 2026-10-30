@@ -5,10 +5,11 @@
 | 1.21.11 | 21 | Build and client verified | Build and client verified |
 | 1.21.10 | 21 | Build and client verified | Build and client verified |
 | 1.21.9 | 21 | Build and client verified | Build and client verified |
+| 1.21.8 | 21 | Build and client verified | Build and client verified |
 
 Verified on 2026-10-30 with eight passing core tests, both actual clients in
 isolated Xvfb/software OpenGL, and exact-version metadata/bundled-jar checks.
-Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png).
+Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png).
 The accepted Forge preparation had zero heap failures and failed methods.
 
 Select one exact target from [`versions.json`](versions.json):
@@ -30,6 +31,11 @@ separate because older clients use different chat and GUI entry points.
 The 1.21.9/1.21.10 family uses ResourceLocation identifiers and wraps display text
 in ChatComponent; its fixture records actual GUI draw calls and prepared glyph
 bounds because the newer private chat extractor is unavailable.
+Minecraft 1.21.8 uses the earlier FontSet API with a shared CPU registry and a
+small texture adapter. Its client regression checks vertical centering against
+vanilla capital letters as well as row bounds; the new GUI pipeline places glyph
+bounds directly, so applying the older 3D baseline adjustment shifted equations
+three pixels down.
 
 A jar declares only its exact target. Compilation, a client smoke run, and visual
 inspection are separate checks; shared source does not prove another version.
@@ -46,13 +52,15 @@ A 4 GiB runner failed both with that default and with a 1.8 GiB cap; the latter
 continued after internal `OutOfMemoryError` failures and produced invalid source.
 A global 4 GiB cap on every JVM also exhausted an 8 GiB runner on 1.21.9.
 Keep the Gradle coordinator smaller while preserving decompiler headroom, and
-inspect the internal log as well as Gradle's exit code. The verified profile is:
+inspect the internal log as well as Gradle's exit code. Forge forwards
+`--decompile-memory 4G` explicitly, keeping Mavenizer at 1 GiB while the heavy
+decompiler gets 4 GiB. The verified profile is:
 
 ```sh
-JAVA_TOOL_OPTIONS='-Xmx4G' \
+JAVA_TOOL_OPTIONS='-Xmx1G' \
   _JAVA_OPTIONS='-Xms32m -XX:ActiveProcessorCount=2' \
   GRADLE_OPTS='-Dorg.gradle.jvmargs=-Xmx900m' \
-  scripts/verify-version.sh 1.21.9
+  scripts/verify-version.sh 1.21.8
 ```
 
 Fresh screenshots, pass markers, logs and packaged-jar checks are written under
