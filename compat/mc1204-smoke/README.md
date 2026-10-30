@@ -1,9 +1,10 @@
 # Minecraft 1.20.4 Java 17 smoke overlay
 
-Private verification is in progress. Java 17 builds and artifact checks passed;
-both Fabric and Forge named clients reached the natural title screen and
-reproduced the alignment failure described below. Production SRG proof remains
-pending; this source preparation is not a published support claim.
+Verified on 2026-10-30: Java 17 builds, both real loader clients, and the
+separately packaged Forge 49.2.13 SRG client passed. The unchanged native vertex,
+row-spacing, alignment, wrapping/rescale, source-preservation and cleanup checks
+all passed after the target-specific bearing correction below. Evidence is
+linked from [the compatibility record](../README.md).
 
 Apply the smoke overlays in this order:
 
@@ -17,17 +18,16 @@ Resources select `JAVA_17`, minimum Mixin `0.8.5`, and Fabric Java `>=17`. The e
 
 Official Mojang client mappings for exact 1.20.4, 1.20.3 and 1.20.2 agree on the exercised APIs: Minecraft startup/tick/frame hooks, chat message/line record accessors and backing lists, Screen rendering, int-returning GuiGraphics drawString, getId, synchronous Screenshot.takeScreenshot, NativeImage.writeToFile(Path), ResourceLocation texture lookup, and the nine-method legacy VertexConsumer used by mc1206-smoke. They can reuse this source overlay subject to real builds and clients. Mapping downloads are selected from Mojang's version_manifest_v2.json; the read-only queries used the existing Boat mapping probe.
 
-Shared Java language/library audit: records and Stream.toList require Java 16; List.of/copyOf, Path.of, Files.writeString, try-with-resources variables and the remaining calls are available by Java 17. No Java 21 API use was found in the effective shared harness/helpers. This is a source inspection, not a javac result.
+Shared Java language/library audit: records and Stream.toList require Java 16; List.of/copyOf, Path.of, Files.writeString, try-with-resources variables and the remaining calls are available by Java 17. No Java 21 API use was found in the effective shared harness/helpers. The exact 1.20.4 Java 17 fixture subsequently compiled and passed both real clients.
 
 Exact 1.20.1 has the same exercised rendering/message APIs but lacks Minecraft.isGameLoadFinished() and its gameLoadFinished field. The current shared harness therefore needs a thin startup helper integration before compiling 1.20.1. Its natural TitleScreen and empty-overlay checks must remain. One possible completion signal is the mapped onGameLoadFinished() method, recorded by an extra RETURN hook; investigate actual ordering before implementing. Do not copy or bypass the shared harness guard to claim 1.20.1 compatibility.
 
-Remaining proof: real Java 17 loader builds, actual vertex/centering/spacing checks and screenshots, startup guard, and Forge packaged SRG-runtime launch. A named development client alone does not verify the production -srg.jar.
+The named development clients and the genuine installed production SRG client were verified separately. Minecraft 1.20.3, 1.20.2 and 1.20.1 remain unverified.
 
 The inherited 1.20.6 glyph bounds (`up=-4`, `down=height-4`) produced actual
 1.20.4 vertices at y=-7/height17, while the vanilla capital glyph remained at
 y=0/height9. Both loaders reproduced these bounds through the unchanged native
 vertex collector. The family-specific texture adapter moves its vertical
-bearings down three pixels (`up=-1`, `down=height-1`), which should emit
-y=-4/height17 and align both centers at4.5. Geometry, row-spacing and alignment
-assertions are unchanged. The compute owner must rerun both clients and the
-production SRG artifact before accepting this correction.
+bearings down three pixels (`up=-1`, `down=height-1`), compensating for that
+translation. Geometry, row-spacing and alignment assertions are unchanged. Both
+clients and the production SRG artifact passed with this correction.

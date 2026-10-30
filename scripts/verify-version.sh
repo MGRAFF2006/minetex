@@ -80,6 +80,7 @@ for loader in sys.argv[2:]:
     if srg:
         import subprocess
         subprocess.run([sys.executable, 'scripts/check-forge-srg.py', version], check=True)
+        subprocess.run([sys.executable, 'scripts/check-forge-srg-fixture.py', version], check=True)
     classifier = '-srg' if srg else ''
     path = Path(f'{loader}/build/{version}/libs/minetex-{loader}-{version}-{mod_version}{classifier}.jar')
     with ZipFile(path) as jar:
