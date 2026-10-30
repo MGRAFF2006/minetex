@@ -357,16 +357,19 @@ public final class DocumentSmokeHarness {
                 }
                 case 34 -> {
                     if (compiler.isCompiling()) { return; }
+                    capture(minecraft, "compile-source-error", 134);
+                }
+                case 134 -> {
                     require(minecraft.gui.screen() == compiler, "real TeX error retains its source screen");
                     require(Files.isRegularFile(compiler.sourceFile()), "compile error retains source file");
                     require(compiler.diagnosticText().toLowerCase().contains("undefined control sequence"),
-                            "real engine diagnostic identifies the source error");
+                            "real engine diagnostic identifies the source error: " + compiler.statusText() + " " + compiler.diagnosticText());
                     require(Arrays.equals(originalErrorSource, Files.readAllBytes(compiler.sourceFile())),
                             "compile error preserves the original source bytes");
                     String failure = (compiler.statusText() + " " + compiler.diagnosticText()).toLowerCase();
                     require(failure.contains("cache") && (failure.contains("only-cached") || failure.contains("offline")),
                             "compile error explains offline package-cache preparation");
-                    capture(minecraft, "compile-source-error", 35);
+                    advance(35);
                 }
                 case 35 -> {
                     compiler.onClose();

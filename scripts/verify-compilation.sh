@@ -3,8 +3,6 @@ set -euo pipefail
 
 version=${1:-26.3}
 [[ "$version" == 26.3 ]] || { echo 'Local compilation is currently verified only on Minecraft 26.3.' >&2; exit 2; }
-: "${TECTONIC:?Set TECTONIC to an existing Tectonic 0.17.0 executable with a prepared package cache}"
-[[ -x "$TECTONIC" ]] || { echo 'TECTONIC must name an existing executable.' >&2; exit 2; }
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export MINETEX_COMPILE_SMOKE=1
 export MINETEX_COMPILE_PROJECT="$PWD/document-smoke/fixtures/full-document.tex"

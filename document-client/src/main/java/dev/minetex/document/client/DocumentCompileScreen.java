@@ -65,7 +65,7 @@ public final class DocumentCompileScreen extends Screen {
             Properties settings = new Properties();
             if (Files.isRegularFile(settingsFile())) {
                 try (InputStream input = Files.newInputStream(settingsFile())) { settings.load(input); }
-                catch (IOException exception) { status = "Cannot read saved engine path. Enter the local executable path below."; }
+                catch (IOException | IllegalArgumentException exception) { status = "Cannot read saved engine path. Enter the local executable path below."; }
             }
             enginePath = settings.getProperty("executable", "");
         }

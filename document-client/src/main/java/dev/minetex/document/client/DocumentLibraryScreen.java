@@ -89,6 +89,7 @@ public class DocumentLibraryScreen extends Screen {
     }
 
     private static boolean supportedFile(Path path) {
+        if (path.getFileName() == null) { return false; }
         String name = path.getFileName().toString().toLowerCase(Locale.ROOT);
         return name.endsWith(".pdf") || name.endsWith(".tex");
     }

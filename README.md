@@ -102,6 +102,16 @@ installs TeX, downloads packages, enables shell escape or compiles a server's
 request. A missing engine, missing cached package or source error stays visible
 with the original project retained; **Copy log** preserves the bounded diagnostic.
 
+For an uncached project, run the existing engine yourself in a terminal first:
+
+```sh
+/absolute/path/to/tectonic -X compile --untrusted /absolute/path/to/project/main.tex
+```
+
+That external setup command can fetch the project's missing packages. Once it
+succeeds, retry in Minecraft, which always stays offline. A source error such as
+an undefined command still needs a source edit; filling the cache cannot fix it.
+
 A successful compilation opens the real PDF in the same reader. **Back** returns
 to its source screen; compile again to rebuild after editing your original file.
 **Cancel**, **Back**, switching screens and normal game shutdown stop the owned

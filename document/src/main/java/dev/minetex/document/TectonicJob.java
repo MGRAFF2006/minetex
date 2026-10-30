@@ -31,7 +31,8 @@ public final class TectonicJob implements AutoCloseable {
     private static final long TIMEOUT_MILLIS = 120_000;
     private static final int LOG_LIMIT = 64 * 1024;
     private static final long OUTPUT_LIMIT = 64L * 1024 * 1024;
-    private static final String CACHE_HELP = "Prepare Tectonic's package cache locally outside Minecraft, then retry. "
+    private static final String CACHE_HELP = "Fix the source error shown in the log. For missing packages: "
+            + "Prepare Tectonic's package cache locally outside Minecraft, then retry. "
             + "MineTeX uses --only-cached and downloads nothing.";
     private final Path executable;
     private final Path source;
@@ -60,7 +61,8 @@ public final class TectonicJob implements AutoCloseable {
             throw new IOException("Tectonic is missing or not executable. Select an existing local Tectonic executable; "
                     + "MineTeX does not install it.");
         }
-        String name = this.source.getFileName().toString();
+        Path filename = this.source.getFileName();
+        String name = filename == null ? "" : filename.toString();
         if (!Files.isRegularFile(this.source) || name.length() <= 4
                 || !name.toLowerCase(Locale.ROOT).endsWith(".tex")) {
             throw new IOException("Select an existing local .tex source file.");
