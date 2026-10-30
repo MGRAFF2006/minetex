@@ -87,5 +87,20 @@
     ],
     "remap": true,
     "smoke_platform": null
+  },
+  "1.21.5": {
+    "forge": "1.21.5-55.1.18",
+    "forge_loader": 55,
+    "java": 21,
+    "source_set": [
+      "compat/classic",
+      "compat/mc1215"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null
   }
 }
