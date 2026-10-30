@@ -3,6 +3,10 @@ package dev.minetex.core;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -24,10 +28,10 @@ public final class FormulaRenderer {
     private static final long MAX_CACHE_BYTES = 8L * 1024 * 1024;
     private static final int MAX_NESTING = 16;
     private static final int MAX_COMMANDS = 64;
-    private static final Set<String> ENVIRONMENTS = Set.of(
+    private static final Set<String> ENVIRONMENTS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
-            "smallmatrix", "cases", "aligned", "gathered");
-    private static final Set<String> COMMANDS = Set.of((
+            "smallmatrix", "cases", "aligned", "gathered")));
+    private static final Set<String> COMMANDS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList((
             "frac dfrac tfrac sqrt binom dbinom tbinom "
             + "sum prod coprod int iint iiint oint lim limsup liminf sup inf max min "
             + "sin cos tan cot sec csc arcsin arccos arctan sinh cosh tanh "
@@ -53,7 +57,7 @@ public final class FormulaRenderer {
             + "text textrm textbf textit mathrm mathbf mathit mathsf mathtt mathcal "
             + "mathbb mathfrak boldsymbol operatorname "
             + "displaystyle textstyle scriptstyle scriptscriptstyle limits nolimits "
-            + "begin end").split(" "));
+            + "begin end").split(" "))));
 
     private final int fontSize;
     private final Color color;
@@ -61,7 +65,45 @@ public final class FormulaRenderer {
             new LinkedHashMap<>(16, 0.75f, true);
     private long cacheBytes;
 
-    public record RenderedFormula(BufferedImage image, int baseline) {}
+    public static final class RenderedFormula {
+        private final BufferedImage image;
+        private final int baseline;
+
+        public RenderedFormula(BufferedImage image, int baseline) {
+            this.image = image;
+            this.baseline = baseline;
+        }
+
+        public BufferedImage image() {
+            return image;
+        }
+
+        public int baseline() {
+            return baseline;
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof RenderedFormula)) {
+                return false;
+            }
+            RenderedFormula formula = (RenderedFormula) other;
+            return Objects.equals(image, formula.image) && baseline == formula.baseline;
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Objects.hashCode(image) + Integer.hashCode(baseline);
+        }
+
+        @Override
+        public String toString() {
+            return "RenderedFormula[image=" + image + ", baseline=" + baseline + "]";
+        }
+    }
 
     public FormulaRenderer() {
         this(24, 0xffffffff);
@@ -90,7 +132,7 @@ public final class FormulaRenderer {
         cache.put(source, result);
         cacheBytes += bytes(result);
         while (cache.size() > MAX_CACHE_ENTRIES || cacheBytes > MAX_CACHE_BYTES) {
-            var oldest = cache.entrySet().iterator();
+            Iterator<Map.Entry<String, Optional<RenderedFormula>>> oldest = cache.entrySet().iterator();
             cacheBytes -= bytes(oldest.next().getValue());
             oldest.remove();
         }
@@ -130,7 +172,7 @@ public final class FormulaRenderer {
     }
 
     private static boolean isSupported(String source) {
-        if (source.isBlank()) {
+        if (source.codePoints().allMatch(Character::isWhitespace)) {
             return false;
         }
         int depth = 0;

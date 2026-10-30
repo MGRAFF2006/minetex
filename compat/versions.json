@@ -1,0 +1,46 @@
+{
+  "1.21.11": {
+    "forge": "1.21.11-61.2.4",
+    "forge_loader": 61,
+    "java": 21,
+    "source_set": [
+      "common",
+      "compat/mc12111"
+    ],
+    "smoke_set": [
+      "compat/mc12111-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null
+  },
+  "1.21.10": {
+    "forge": "1.21.10-60.1.18",
+    "forge_loader": 60,
+    "java": 21,
+    "source_set": [
+      "common",
+      "compat/mc1219"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1219-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null
+  },
+  "1.21.9": {
+    "forge": "1.21.9-59.0.5",
+    "forge_loader": 59,
+    "java": 21,
+    "source_set": [
+      "common",
+      "compat/mc1219"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1219-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null
+  }
+}

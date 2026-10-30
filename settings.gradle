@@ -9,4 +9,6 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 rootProject.name = 'minetex'
-include 'core', 'fabric', 'forge'
+apply from: new File(settingsDir, 'gradle/targets.gradle')
+include 'core'
+gradle.ext.minecraftLoaders.each { include it }
