@@ -57,7 +57,7 @@ public final class SmokeHarness {
     private SmokeHarness() {}
 
     public static void tick(Minecraft minecraft) {
-        if (started || !minecraft.isGameLoadFinished() || minecraft.gui.overlay() != null) {
+        if (started || !minecraft.isGameLoadFinished() || SmokePlatform.hasOverlay(minecraft)) {
             return;
         }
         started = true;
@@ -206,8 +206,7 @@ public final class SmokeHarness {
 
     private static List<RecordedLine> recordRows(Minecraft minecraft) {
         RecordingChatGraphics graphics = new RecordingChatGraphics(minecraft);
-        access(minecraft).minetexSmoke$extract(graphics, minecraft.getWindow().getGuiScaledHeight(),
-                minecraft.gui.hud.getGuiTicks(), ChatComponent.DisplayMode.FOREGROUND);
+        SmokePlatform.extractChat(minecraft, graphics);
         graphics.rows.sort(Comparator.comparingInt(RecordedLine::y));
         return graphics.rows;
     }
@@ -258,12 +257,13 @@ public final class SmokeHarness {
         capturing = true;
         Path screenshot = Path.of(System.getProperty("minetex.smoke.screenshot", "build/smoke/chat.png"))
                 .toAbsolutePath();
-        Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
+        Screenshot.takeScreenshot(SmokePlatform.renderTarget(minecraft), image -> {
             try (image) {
                 Files.createDirectories(screenshot.getParent());
                 image.writeToFile(screenshot);
                 Files.writeString(screenshot.resolveSibling(screenshot.getFileName() + ".passed"),
-                        "PASS Minecraft 26.3: real chat rendering, raw/signature preservation, "
+                        "PASS Minecraft " + net.minecraft.SharedConstants.getCurrentVersion().id()
+                        + ": real chat rendering, raw/signature preservation, "
                         + "invalid fallback, currency, style metadata, wrapping, actual draw-row glyph bounds, "
                         + "GUI rescale, clear/repopulate and spacing reset, "
                         + "GPU texture upload. Screenshot: " + screenshot + "\n");
@@ -304,7 +304,7 @@ public final class SmokeHarness {
     }
 
     private static ChatComponent chat(Minecraft minecraft) {
-        return minecraft.gui.hud.getChat();
+        return SmokePlatform.chat(minecraft);
     }
 
     private static ChatAccessor access(Minecraft minecraft) {

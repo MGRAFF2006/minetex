@@ -68,8 +68,19 @@ Gradle 9.8.2. Run from the repository root:
 ./gradlew :forge:runClient
 ```
 
-Distributable jars are `fabric/build/libs/minetex-fabric-0.1.0.jar` and
-`forge/build/libs/minetex-forge-0.1.0.jar`. Use one matching your loader.
+Select an exact Minecraft target with `-Pminecraft_version=26.2`, for example:
+
+```sh
+./gradlew build -Pminecraft_version=26.2
+./gradlew :fabric:runClient -Pminecraft_version=26.2
+```
+
+The version catalog is [`versions.json`](versions.json); older API-family ports
+can add targets in `compat/versions.json`. Each loader compiles separately for
+the selected game version and embeds that exact version in its metadata.
+Distributable jars are in `fabric/build/<minecraft>/libs/` and
+`forge/build/<minecraft>/libs/`, with both loader and game version in each filename.
+Use the jar matching your Minecraft version and loader.
 The initial Forge build downloads and prepares game development sources.
 The toolchain resolver can also download the Java 8 helper used by Forge’s
 development launcher; Minecraft and the mod still run on Java 25.
@@ -80,7 +91,8 @@ chat layout/rendering in an isolated client; it is excluded from both jars.
 `core/` owns delimiter parsing and bounded headless rasterization without
 Minecraft dependencies. `common/` converts display text to formula glyphs and
 integrates with vanilla fonts/chat. The two loader projects compile the same
-common sources. New text surfaces can call `FormulaText.render` at their display
+common sources. Ordered `source_set` overlays replace only files changed by an
+older API family; they do not widen compatibility metadata without a build. New text surfaces can call `FormulaText.render` at their display
 boundary without changing saved data or adding another math engine.
 
 Version sources: [Mojang manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json),

@@ -1,11 +1,25 @@
 plugins { id 'base' }
+
+def targets = new groovy.json.JsonSlurper().parse(file('versions.json'))
+def legacyCatalog = file('compat/versions.json')
+if (legacyCatalog.exists()) {
+    targets.putAll(new groovy.json.JsonSlurper().parse(legacyCatalog))
+}
+ext.minecraftTarget = targets[project.minecraft_version]
+if (minecraftTarget == null) {
+    throw new GradleException("Unsupported Minecraft version '${minecraft_version}'. Choose: ${targets.keySet().join(', ')}")
+}
+
 allprojects {
     group = 'dev.minetex'
     version = rootProject.mod_version
 }
 subprojects {
     apply plugin: 'java'
-    java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+    java.toolchain.languageVersion = JavaLanguageVersion.of(rootProject.minecraftTarget.java as int)
+    if (name != 'core') {
+        layout.buildDirectory = layout.projectDirectory.dir("build/${rootProject.minecraft_version}")
+    }
     repositories { mavenCentral() }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 }

@@ -1,0 +1,31 @@
+// Later source directories replace files with the same relative path in earlier ones.
+def addOverlays = { sourceDirectorySet, List<File> directories ->
+    Map<String, File> selected = [:]
+    directories.each { directory ->
+        if (directory.exists()) {
+            fileTree(directory).files.each { source ->
+                selected[directory.toPath().relativize(source.toPath()).toString().replace('\\', '/')] = source
+            }
+        }
+    }
+    directories.each { sourceDirectorySet.srcDir(it) }
+    sourceDirectorySet.exclude { element ->
+        selected.containsKey(element.relativePath.pathString)
+                && selected[element.relativePath.pathString] != element.file
+    }
+}
+
+def gameSets = rootProject.minecraftTarget.source_set
+if (!(gameSets instanceof List)) { gameSets = [gameSets] }
+addOverlays(sourceSets.main.java, gameSets.collect { rootProject.file("${it}/src/main/java") })
+addOverlays(sourceSets.main.resources, gameSets.collect { rootProject.file("${it}/src/main/resources") })
+
+ext.configureSmokeSources = { sourceSet ->
+    def smokeSets = rootProject.minecraftTarget.smoke_set ?: ['smoke']
+    if (!(smokeSets instanceof List)) { smokeSets = [smokeSets] }
+    addOverlays(sourceSet.java, smokeSets.collect { rootProject.file("${it}/src/main/java") })
+    addOverlays(sourceSet.resources, smokeSets.collect { rootProject.file("${it}/src/main/resources") })
+    if (rootProject.minecraftTarget.smoke_platform) {
+        sourceSet.java.srcDir rootProject.file("smoke/platforms/${rootProject.minecraftTarget.smoke_platform}")
+    }
+}

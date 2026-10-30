@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+minecraft_version=${1:?Usage: scripts/verify-version.sh MINECRAFT_VERSION}
+[[ "$minecraft_version" =~ ^[0-9]+(\.[0-9]+)+$ ]] || {
+    echo 'Expected an exact stable Minecraft version.' >&2
+    exit 2
+}
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+evidence_dir="build/smoke/$minecraft_version"
+mkdir -p "$evidence_dir"
+./gradlew build -Pminecraft_version="$minecraft_version" --max-workers=1 --no-daemon \
+    > "$evidence_dir/build.log" 2>&1
+
+for loader in fabric forge; do
+    mkdir -p "$loader/run/smoke-$minecraft_version"
+    cat > "$loader/run/smoke-$minecraft_version/options.txt" <<'OPTIONS'
+soundCategory_master:0.0
+narrator:0
+pauseOnLostFocus:false
+maxFps:30
+OPTIONS
+    rm -f "$evidence_dir/$loader.png.passed"
+    LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 300s \
+        xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' \
+        ./gradlew ":$loader:runClient" -Psmoke -Pminecraft_version="$minecraft_version" \
+            --max-workers=1 --no-daemon > "$evidence_dir/$loader.log" 2>&1
+    python3 - "$evidence_dir" "$loader" <<'PY'
+from pathlib import Path
+import sys
+folder, loader = Path(sys.argv[1]), sys.argv[2]
+assert (folder / f'{loader}.png.passed').is_file(), f'{loader}: no fresh smoke marker'
+assert (folder / f'{loader}.png').is_file(), f'{loader}: no screenshot'
+assert 'MINETEX_SMOKE PASS' in (folder / f'{loader}.log').read_text(), f'{loader}: no smoke success log'
+PY
+done
+
+python3 - "$minecraft_version" <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+import json
+import sys
+import tomllib
+version = sys.argv[1]
+mod_version = next(line.split('=', 1)[1] for line in Path('gradle.properties').read_text().splitlines()
+                   if line.startswith('mod_version='))
+artifacts = {}
+for loader in ('fabric', 'forge'):
+    path = Path(f'{loader}/build/{version}/libs/minetex-{loader}-{version}-{mod_version}.jar')
+    with ZipFile(path) as jar:
+        names = jar.namelist()
+        assert len(names) == len(set(names)), f'{loader}: duplicate jar entries'
+        assert not any('smoke' in name.lower() for name in names), f'{loader}: leaked smoke fixture'
+        assert 'dev/minetex/core/FormulaRenderer.class' in names, f'{loader}: missing math engine'
+        if loader == 'fabric':
+            metadata = json.loads(jar.read('fabric.mod.json'))
+            assert metadata['depends']['minecraft'] == version
+            assert len(metadata['jars']) == 3, 'missing bundled library/font jars'
+        else:
+            metadata = tomllib.loads(jar.read('META-INF/mods.toml').decode())
+            dependency = next(item for item in metadata['dependencies']['minetex'] if item['modId'] == 'minecraft')
+            assert dependency['versionRange'] == f'[{version}]'
+            assert 'org/scilab/forge/jlatexmath/TeXFormula.class' in names
+    artifacts[loader] = {'artifact': str(path), 'client_smoke': 'passed'}
+Path(f'build/smoke/{version}/verified.json').write_text(json.dumps(
+    {'minecraft': version, 'loaders': artifacts}, indent=2) + '\n')
+print(f'PASS Minecraft {version}: both loader builds, client smoke tests and packaged metadata')
+PY
