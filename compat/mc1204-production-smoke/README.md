@@ -32,6 +32,11 @@ Launch the real Forge production client with the renamed MineTeX JAR and renamed
 
 ProductionProbe requires FMLLoader.isProduction(), naming srg, actual SharedConstants game id 1.20.4, actual ForgeVersion 49.2.13 and matching FML version metadata. It checks that Forge instantiated this fixture's @Mod entry. It then obtains MineTeX's actual ModFile through ModList, resolves its primary path, rejects classes/virtual/nonregular/non-JAR sources, opens the JAR and checks its Forge metadata entry, and streams the physical file through SHA-256. Invalid mode, versions, registration, artifact or destination throw a strict error.
 
+The expected game and full Forge dependency pin come from the fixture's own
+`minetex-production-target.json` resource, checked against the selected catalog
+when packaging. The shared Java probe can therefore serve an exact target's
+resource overlay without accepting an expected artifact hash or path.
+
 It logs the actual path/hash and writes forge-srg-runtime.json next to the screenshot, with these fields:
 
 ```json
@@ -89,6 +94,13 @@ bootstrap/JVM arguments and Linux libraries. It stages only the two built SRG
 JARs in a fresh game directory and passes only the screenshot destination to
 the probe. Neither game/Forge binaries nor fixture JARs belong in distributions.
 The fixture outputs stay under `forge/build/1.20.4/proof-fixtures/`.
+
+Both helpers accept `--minecraft-version`; omitting it retains this exact 1.20.4
+recipe. Each selected SRG catalog target must provide its exact Forge dependency
+and `forge_installer_sha1`. Use separate installation roots and the actual
+installed profile ID. This default recipe, including both development clients
+and the rebuilt production fixture, passed again after the
+[1.20.3 parameterization](../mc1203-production-smoke/README.md).
 
 The real-plugin consumer/AP contract, AP-output regeneration, default/override
 source overlays, actual smoke artifact filtering, 22 real mapped game method
