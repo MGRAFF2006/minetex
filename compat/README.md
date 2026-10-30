@@ -14,15 +14,18 @@
 | 1.21.2 | 21 | Build and client verified | No Forge release |
 | 1.21.1 | 21 | Build and client verified | Build and client verified |
 | 1.21 | 21 | Build and client verified | Build and client verified |
+| 1.20.6 | 21 | Build and client verified | Build and client verified |
+| 1.20.5 | 21 | Build and client verified | No Forge release |
 
 Verified on 2026-10-30 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
 bundled-jar checks. Targets with both loaders produced byte-identical captures.
-Verified client captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png), [1.21.2](evidence/1.21.2-chat.png), [1.21.1](evidence/1.21.1-chat.png), [1.21](evidence/1.21-chat.png).
+Verified client captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png), [1.21.2](evidence/1.21.2-chat.png), [1.21.1](evidence/1.21.1-chat.png), [1.21](evidence/1.21-chat.png), [1.20.6](evidence/1.20.6-chat.png), [1.20.5](evidence/1.20.5-chat.png).
 The accepted Forge preparation had zero heap failures and failed methods.
-Minecraft 1.21.2 is Fabric-only; its catalog entry excludes the Forge project.
+Minecraft 1.21.2 and 1.20.5 are Fabric-only; their catalog entries exclude Forge.
 Natural title-screen startup and generated resource metadata were separately
-verified for both loaders on 1.21.11, 1.21.4, 1.21.1 and 1.21. The remaining
+verified for every declared loader on 1.21.11, 1.21.4, 1.21.1, 1.21, 1.20.6
+and 1.20.5. The remaining
 captures establish chat rendering; their natural-startup refresh is pending.
 
 Select one exact target from [`versions.json`](versions.json):
@@ -33,7 +36,7 @@ Select one exact target from [`versions.json`](versions.json):
 ./gradlew :forge:runClient -Psmoke -Pminecraft_version=1.21.11
 ```
 
-Gradle and Loom run on JDK 25. The verified 1.21.x clients and adapters target Java 21;
+Gradle and Loom run on JDK 25. These verified legacy clients and adapters target Java 21;
 the shared parser/rasterizer is compiled against the Java 8 API. JLaTeXMath
 1.0.7 and the existing math restrictions are unchanged.
 
@@ -55,6 +58,9 @@ overlay also uses the earlier texture constructor and source-hover event API.
 Its smoke fixture adapts click/hover construction and synchronous screenshot
 capture while retaining the same native vertex measurements. Minecraft 1.21.1
 and 1.21 additionally convert ARGB raster pixels to the older raw ABGR setter.
+The 1.20.6/1.20.5 family also uses the older ResourceLocation constructor and
+nine-method vertex API. Forge 50 supplies Mixin 0.8.5, so this family declares
+JAVA_17 Mixin compatibility while its actual client and adapter remain Java 21.
 
 A jar declares only its exact target. Compilation, a client smoke run, and visual
 inspection are separate checks; shared source does not prove another version.
