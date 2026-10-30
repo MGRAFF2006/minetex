@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 from zipfile import ZipFile
-from forge_target import load_forge_target, validate_forge_profile
+from forge_target import load_forge_target, validate_forge_profile, validate_forge_profile_id
 
 
 def allowed(rules):
@@ -67,6 +67,9 @@ def verified_file(root, artifact):
 
 
 def profile_client_jar(client, game, profile_id, chain):
+    if (not profile_id or profile_id in ('.', '..')
+            or Path(profile_id).name != profile_id or '\\' in profile_id):
+        raise ValueError('Expected a profile basename for the private client alias')
     # Older installed profiles exclude this basename from the bootstrap module layer.
     declarations = [argument for profile in chain
                     for argument in profile.get('arguments', {}).get('jvm', [])
@@ -77,7 +80,8 @@ def profile_client_jar(client, game, profile_id, chain):
     if profile_id + '.jar' not in ignored or any(client.name.startswith(prefix) for prefix in ignored):
         return client
     staged = game / (profile_id + '.jar')
-    shutil.copyfile(client, staged)
+    with client.open('rb') as source, staged.open('xb') as output:
+        shutil.copyfileobj(source, output)
     return staged
 
 
@@ -97,9 +101,11 @@ def main():
         (evidence / name).unlink(missing_ok=True)
     target = load_forge_target(args.minecraft_version)
     version, forge = args.minecraft_version, target['forge']
+    validate_forge_profile_id(args.profile, version, forge)
     chain = profile_chain(root, args.profile)
     assert chain[0]['id'] == version, f'Expected exact Minecraft{version} base profile'
     validate_forge_profile(chain[-1], version, forge)
+    assert chain[-1]['id'] == args.profile, 'Installed profile id differs from requested name'
     # A child Maven coordinate overrides its parent at group/artifact/classifier.
     libraries = {}
     for profile in chain:
