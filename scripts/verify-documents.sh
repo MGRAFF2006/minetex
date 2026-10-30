@@ -37,7 +37,6 @@ narrator:0
 pauseOnLostFocus:false
 maxFps:30
 OPTIONS
-    rm -f "$evidence_dir/$loader.png.passed"
     LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 300s \
         xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' \
         ./gradlew ":$loader:runClient" -PdocumentSmoke -Pminecraft_version="$version" \

@@ -104,12 +104,15 @@ public class DocumentLibraryScreen extends Screen {
 
     @Override
     public void onFilesDrop(List<Path> paths) {
-        if (paths.size() == 1 && supportedFile(paths.getFirst())) {
-            select(paths.getFirst());
-        } else {
-            status = "Drop one local PDF or .tex source file.";
-            triggerImmediateNarration(false);
+        if (paths.size() == 1) {
+            Path file = paths.getFirst();
+            if (Files.isRegularFile(file) && supportedFile(file)) {
+                select(file);
+                return;
+            }
         }
+        status = "Drop one local PDF or .tex source file.";
+        triggerImmediateNarration(false);
     }
 
     public String statusText() { return status; }

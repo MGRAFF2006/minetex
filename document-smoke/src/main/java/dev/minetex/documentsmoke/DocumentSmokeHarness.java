@@ -117,6 +117,16 @@ public final class DocumentSmokeHarness {
                     capture(minecraft, "library", 2);
                 }
                 case 2 -> {
+                    library.onFilesDrop(List.of(folder.getRoot()));
+                    require(minecraft.gui.screen() == library && library.statusText().startsWith("Drop one"),
+                            "filesystem root drop is rejected without leaving the library");
+                    library.onFilesDrop(List.of(folder));
+                    require(minecraft.gui.screen() == library && library.statusText().startsWith("Drop one"),
+                            "directory drop is rejected without leaving the library");
+                    library.onFilesDrop(List.of(folder.resolve("missing.pdf")));
+                    require(minecraft.gui.screen() == library && library.statusText().startsWith("Drop one"),
+                            "missing PDF drop is rejected without leaving the library");
+                    log("invalid root, directory and missing-file drops rejected");
                     click(library, "full-document.pdf");
                     reader = requireReader(minecraft);
                     require(reader.isLoading(), "selection exposes loading state immediately");
