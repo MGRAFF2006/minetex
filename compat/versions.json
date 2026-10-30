@@ -224,5 +224,34 @@
     "loaders": [
       "fabric"
     ]
+  },
+  "1.20.4": {
+    "forge": "1.20.4-49.2.13",
+    "forge_loader": 49,
+    "java": 17,
+    "source_set": [
+      "compat/classic",
+      "compat/mc1214",
+      "compat/mc1206",
+      "compat/mc1204"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke",
+      "compat/mc1206-smoke",
+      "compat/mc1204-smoke"
+    ],
+    "production_smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke",
+      "compat/mc1206-smoke",
+      "compat/mc1204-smoke",
+      "compat/mc1204-production-smoke"
+    ],
+    "remap": true,
+    "forge_srg": true,
+    "smoke_platform": null
   }
 }
