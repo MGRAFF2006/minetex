@@ -6,13 +6,55 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  versions:
     runs-on: ubuntu-latest
+    outputs:
+      minecraft: ${{ steps.catalog.outputs.minecraft }}
     steps:
       - uses: actions/checkout@v7.0.1
+      - id: catalog
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          versions = json.loads(Path('versions.json').read_text())
+          legacy = Path('compat/versions.json')
+          if legacy.exists():
+              versions.update(json.loads(legacy.read_text()))
+          print('minecraft=' + json.dumps(list(versions)))
+          PY
+  build:
+    needs: versions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        minecraft: ${{ fromJSON(needs.versions.outputs.minecraft) }}
+    env:
+      MINECRAFT_VERSION: ${{ matrix.minecraft }}
+      _JAVA_OPTIONS: '-Xms128m -Xmx2200m -XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: echo "$MINECRAFT_VERSION" > .ci-target
       - uses: actions/setup-java@v6.1.0
         with:
           distribution: temurin
           java-version: '25'
           cache: gradle
-      - run: ./gradlew build --no-daemon
+          cache-dependency-path: |
+            **/*.gradle*
+            **/gradle-wrapper.properties
+            versions.json
+            compat/versions.json
+            .ci-target
+      - run: ./gradlew build -Pminecraft_version="$MINECRAFT_VERSION" --no-daemon --max-workers=1
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: minetex-minecraft-${{ matrix.minecraft }}
+          path: |
+            fabric/build/${{ matrix.minecraft }}/libs/*.jar
+            forge/build/${{ matrix.minecraft }}/libs/*.jar
+            !**/*-dev.jar
+            !**/*-sources.jar
+          if-no-files-found: error
