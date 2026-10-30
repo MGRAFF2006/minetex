@@ -1,0 +1,38 @@
+{
+  "1.19.4": {
+    "fabric": {
+      "status": "passed",
+      "screenshot_sha256": "06779185616332c886bc0252a5f483b445552c6545e0553ac23fbc63f9295bcf",
+      "matches_frozen_baseline": true
+    },
+    "forge": {
+      "status": "passed",
+      "screenshot_sha256": "06779185616332c886bc0252a5f483b445552c6545e0553ac23fbc63f9295bcf",
+      "matches_frozen_baseline": true
+    },
+    "forge-production": {
+      "status": "passed",
+      "screenshot_sha256": "06779185616332c886bc0252a5f483b445552c6545e0553ac23fbc63f9295bcf",
+      "matches_frozen_baseline": true
+    }
+  },
+  "1.21.5": {
+    "fabric": {
+      "status": "passed",
+      "screenshot_sha256": "4d668bc0ad7536b365d61e98b29f2814883104fff534ef3a8b75106de453f23c",
+      "matches_frozen_baseline": true
+    }
+  },
+  "1.21.10": {
+    "fabric": {
+      "status": "passed",
+      "screenshot_sha256": "394e72b7619bc2da8d6986530e1713820c155a76778aba4e738637c32390eaa1",
+      "matches_frozen_baseline": true
+    },
+    "forge": {
+      "status": "passed",
+      "screenshot_sha256": "394e72b7619bc2da8d6986530e1713820c155a76778aba4e738637c32390eaa1",
+      "matches_frozen_baseline": true
+    }
+  }
+}
