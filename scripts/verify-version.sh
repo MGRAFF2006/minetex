@@ -114,8 +114,15 @@ for loader in sys.argv[2:]:
         assert proof_path.is_file(), 'Missing separate packaged Forge SRG runtime proof'
         proof = json.loads(proof_path.read_text())
         assert proof['minecraft'] == version and proof['production'] is True and proof['naming'] == 'srg'
+        assert proof['forge'] == target['forge'], 'Packaged runtime proof used a different Forge pin'
         assert proof['artifact_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest(), \
             'Packaged Forge runtime proof refers to a different artifact'
+        folder = proof_path.parent
+        assert (folder / 'forge-production.png').is_file(), 'Missing production-client screenshot'
+        assert (folder / 'forge-production.png.passed').is_file(), 'Missing production-client smoke marker'
+        log = (folder / 'forge-production.log').read_text()
+        assert 'MINETEX_SMOKE PASS' in log and 'MINETEX_SMOKE reached natural TitleScreen' in log
+        assert 'LoadingErrorScreen' not in log and 'Missing metadata in pack mod:minetex' not in log
         artifacts[loader]['packaged_runtime'] = 'passed'
 Path(f'build/smoke/{version}/verified.json').write_text(json.dumps(
     {'minecraft': version, 'loaders': artifacts}, indent=2) + '\n')
