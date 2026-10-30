@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "minetex_smoke",
+  "version": "1.0.0",
+  "name": "MineTeX development smoke fixture",
+  "environment": "client",
+  "mixins": [
+    "minetex-smoke.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "*",
+    "minetex": "*",
+    "java": ">=17"
+  }
+}

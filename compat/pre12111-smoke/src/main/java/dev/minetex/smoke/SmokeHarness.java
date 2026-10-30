@@ -13,7 +13,6 @@ import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.NarratorStatus;
-import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.Font;
@@ -21,9 +20,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.GuiMessage;
 import net.minecraft.client.GuiMessageTag;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MessageSignature;
 import net.minecraft.network.chat.Style;
 import net.minecraft.sounds.SoundSource;
@@ -40,8 +37,8 @@ public final class SmokeHarness {
             Component.literal("Invalid stays raw: \\(\\badcommand{x}\\); unfinished \\(x+1"),
             Component.literal("Styled and clickable: \\(a^2+b^2=c^2\\)")
                     .withStyle(Style.EMPTY.withColor(ChatFormatting.AQUA)
-                            .withClickEvent(new ClickEvent.SuggestCommand("/say original"))
-                            .withHoverEvent(new HoverEvent.ShowText(Component.literal("Original hover text")))),
+                            .withClickEvent(SmokePlatform.suggestCommand("/say original"))
+                            .withHoverEvent(SmokePlatform.showText(Component.literal("Original hover text")))),
             Component.literal("Wrapping keeps this equation whole: \\(\\frac{x+1}{\\sqrt{x^2+1}}\\) "
                     + "with enough surrounding words to exercise vanilla chat wrapping.\n"
                     + "A second line: \\(\\alpha+\\beta=\\gamma\\)."));
@@ -191,6 +188,16 @@ public final class SmokeHarness {
 
     /** Calls the real private draw extractor, which calculates spacing separately from pagination. */
     private static void checkActualRowBounds(Minecraft minecraft) {
+        Style formulaStyle = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
+                .map(GuiMessage.Line::content).toList()).get(0);
+        ScreenRectangle formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
+                .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true);
+        ScreenRectangle ordinary = SmokeGeometry.bounds(minecraft.font,
+                Component.literal("M").getVisualOrderText(), 0, 0, 0xffffffff, true);
+        double formulaCenter = (formula.top() + formula.bottom()) / 2.0;
+        double ordinaryCenter = (ordinary.top() + ordinary.bottom()) / 2.0;
+        require(Math.abs(formulaCenter - ordinaryCenter) <= 1.0,
+                "inline equations align with ordinary capital letters: " + formula + " vs " + ordinary);
         List<RecordedLine> rows = drawnRows.stream().sorted(Comparator.comparingInt(RecordedLine::y)).toList();
         require(rows.size() >= 2 && rows.stream().anyMatch(RecordedLine::formula),
                 "draw-layout regression includes adjacent visible rows and equation glyphs");
@@ -201,7 +208,7 @@ public final class SmokeHarness {
             require(separation >= 17,
                     "actual chat extractor reserves equation height plus shadow; row gap=" + separation);
             require(upper.bounds().bottom() <= lower.bounds().top(),
-                    "actual prepared glyph bounds do not overlap between chat rows: "
+                    "actual native glyph bounds do not overlap between chat rows: "
                             + upper.bounds() + " vs " + lower.bounds());
         }
     }
@@ -231,7 +238,7 @@ public final class SmokeHarness {
     public static void recordDraw(Font font, FormattedCharSequence message, int x, int y,
             int color, boolean shadow) {
         if (recordingChat) {
-            ScreenRectangle bounds = font.prepareText(message, x, y, color, shadow, 0).bounds();
+            ScreenRectangle bounds = SmokeGeometry.bounds(font, message, x, y, color, shadow);
             drawnRows.add(new RecordedLine(y, bounds, !formulaFonts(List.of(message)).isEmpty()));
         }
     }
@@ -261,7 +268,7 @@ public final class SmokeHarness {
         capturing = true;
         Path screenshot = Path.of(System.getProperty("minetex.smoke.screenshot", "build/smoke/chat.png"))
                 .toAbsolutePath();
-        Screenshot.takeScreenshot(minecraft.getMainRenderTarget(), image -> {
+        SmokePlatform.takeScreenshot(minecraft.getMainRenderTarget(), image -> {
             try (image) {
                 Files.createDirectories(screenshot.getParent());
                 image.writeToFile(screenshot);
