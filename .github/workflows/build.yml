@@ -37,7 +37,9 @@ jobs:
         minecraft: ${{ fromJSON(needs.versions.outputs.minecraft) }}
     env:
       MINECRAFT_VERSION: ${{ matrix.minecraft }}
-      _JAVA_OPTIONS: '-Xms128m -Xmx4G -XX:ActiveProcessorCount=2'
+      JAVA_TOOL_OPTIONS: '-Xmx4G'
+      _JAVA_OPTIONS: '-Xms32m -XX:ActiveProcessorCount=2'
+      GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx900m'
     steps:
       - uses: actions/checkout@v7.0.1
       - run: echo "$MINECRAFT_VERSION" > .ci-target
