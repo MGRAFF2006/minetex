@@ -1,0 +1,20 @@
+{
+  "minecraft": "1.19.3",
+  "loaders": {
+    "fabric": {
+      "status": "passed",
+      "screenshot_sha256": "fd945794f46cfe1e4afb53b4fd8dd2813cd11ab7a6346c05c8b9254d2469f5a9",
+      "matches_frozen_baseline": true
+    },
+    "forge": {
+      "status": "passed",
+      "screenshot_sha256": "fd945794f46cfe1e4afb53b4fd8dd2813cd11ab7a6346c05c8b9254d2469f5a9",
+      "matches_frozen_baseline": true
+    },
+    "forge-production": {
+      "status": "passed",
+      "screenshot_sha256": "fd945794f46cfe1e4afb53b4fd8dd2813cd11ab7a6346c05c8b9254d2469f5a9",
+      "matches_frozen_baseline": true
+    }
+  }
+}

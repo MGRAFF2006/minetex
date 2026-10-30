@@ -1,0 +1,18 @@
+{
+  "minecraft": "1.19.2",
+  "rejected_fixture_source": "5b6d4921e5ad445c4e5358e91d84689a0ad76834",
+  "accepted_fixture_source": "8f437a09cd86b78468154883296ec5b38c429389",
+  "rejected_pngs": {
+    "forge-production.png": "4abb00a23531b9b823bdc848dfd42820ebf5aab41621cc8d537c72125df13f2e",
+    "fabric.png": "4abb00a23531b9b823bdc848dfd42820ebf5aab41621cc8d537c72125df13f2e",
+    "forge.png": "4abb00a23531b9b823bdc848dfd42820ebf5aab41621cc8d537c72125df13f2e"
+  },
+  "accepted_pngs": {
+    "forge-production.png": "516251f3c8e4d4d0a68abb81009107de56a33d3f4bb021d9a66b173c48c77169",
+    "fabric.png": "516251f3c8e4d4d0a68abb81009107de56a33d3f4bb021d9a66b173c48c77169",
+    "forge.png": "516251f3c8e4d4d0a68abb81009107de56a33d3f4bb021d9a66b173c48c77169"
+  },
+  "native_caller_context": "both vanilla/Forge Gui.render: blend; push; translate(0, screenHeight-48, 0); chat; pop",
+  "actual_helper_probe_cases": 13,
+  "status": "corrected visible captures plus transformed viewport guard passed"
+}
