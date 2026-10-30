@@ -12,6 +12,7 @@ PROOF_FILES = ('forge-srg-runtime.json', 'forge-production.png', 'forge-producti
 
 def main():
     subprocess.run([sys.executable, str(REPO / 'scripts/test-forge-target.py')], check=True)
+    subprocess.run([sys.executable, str(REPO / 'scripts/test-forge-client-classpath.py')], check=True)
     with tempfile.TemporaryDirectory(prefix='minetex-production-preflight-') as temporary:
         root = Path(temporary)
         profile = root / 'client/versions/proof/proof.json'

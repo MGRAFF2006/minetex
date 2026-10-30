@@ -66,6 +66,21 @@ def verified_file(root, artifact):
     return path
 
 
+def profile_client_jar(client, game, profile_id, chain):
+    # Older installed profiles exclude this basename from the bootstrap module layer.
+    declarations = [argument for profile in chain
+                    for argument in profile.get('arguments', {}).get('jvm', [])
+                    if isinstance(argument, str) and argument.startswith('-DignoreList=')]
+    if not declarations:
+        return client
+    ignored = declarations[-1].split('=', 1)[1].replace('${version_name}', profile_id).split(',')
+    if profile_id + '.jar' not in ignored or any(client.name.startswith(prefix) for prefix in ignored):
+        return client
+    staged = game / (profile_id + '.jar')
+    shutil.copyfile(client, staged)
+    return staged
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--client-root', required=True, type=Path)
@@ -133,7 +148,7 @@ def main():
         expected = chain[0].get('downloads', {}).get('client', {}).get('sha1')
         if expected:
             assert hashlib.sha1(client.read_bytes()).hexdigest() == expected, 'Vanilla client checksum mismatch'
-        classpath.append(client)
+        classpath.append(profile_client_jar(client, game, args.profile, chain))
         index = next(p['assetIndex']['id'] for p in reversed(chain) if 'assetIndex' in p)
         properties = {
             'natives_directory': str(natives), 'launcher_name': 'MineTeXProductionProof',
