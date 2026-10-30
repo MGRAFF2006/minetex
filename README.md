@@ -156,6 +156,10 @@ after the completed frame. Reopening starts a new session. Resource reloads
 retain formula textures; page layout is remeasured on every visit.
 Font identifiers remain fresh between sessions; texture identifiers reuse 64
 slots after retirement, bounding vanilla's texture-keyed render-type caches.
+The [texture-cache regression](assets/inline/26.3/texture-cache/verification.json)
+reproduced 128 distinct keys before the fix; both loaders now use 64 keys across
+128 book reopenings, with 128 fresh font identities. The book/lectern, chat and
+original reader/compiler flows also passed again after this correction.
 
 The additional retained pixel storage is bounded by 16 MiB of Java raster images
 (registry plus renderer cache), 8 MiB of native image pixels and 8 MiB of GPU
