@@ -102,5 +102,37 @@
     ],
     "remap": true,
     "smoke_platform": null
+  },
+  "1.21.4": {
+    "forge": "1.21.4-54.1.22",
+    "forge_loader": 54,
+    "java": 21,
+    "source_set": [
+      "compat/classic",
+      "compat/mc1214"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null
+  },
+  "1.21.3": {
+    "forge": "1.21.3-53.1.16",
+    "forge_loader": 53,
+    "java": 21,
+    "source_set": [
+      "compat/classic",
+      "compat/mc1214"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null
   }
 }

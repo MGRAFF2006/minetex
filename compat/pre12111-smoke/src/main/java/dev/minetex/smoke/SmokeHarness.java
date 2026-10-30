@@ -13,16 +13,13 @@ import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.NarratorStatus;
-import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.GuiMessage;
 import net.minecraft.client.GuiMessageTag;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MessageSignature;
 import net.minecraft.network.chat.Style;
 import net.minecraft.sounds.SoundSource;
@@ -39,8 +36,8 @@ public final class SmokeHarness {
             Component.literal("Invalid stays raw: \\(\\badcommand{x}\\); unfinished \\(x+1"),
             Component.literal("Styled and clickable: \\(a^2+b^2=c^2\\)")
                     .withStyle(Style.EMPTY.withColor(ChatFormatting.AQUA)
-                            .withClickEvent(new ClickEvent.SuggestCommand("/say original"))
-                            .withHoverEvent(new HoverEvent.ShowText(Component.literal("Original hover text")))),
+                            .withClickEvent(SmokePlatform.suggestCommand("/say original"))
+                            .withHoverEvent(SmokePlatform.showText(Component.literal("Original hover text")))),
             Component.literal("Wrapping keeps this equation whole: \\(\\frac{x+1}{\\sqrt{x^2+1}}\\) "
                     + "with enough surrounding words to exercise vanilla chat wrapping.\n"
                     + "A second line: \\(\\alpha+\\beta=\\gamma\\)."));
@@ -264,7 +261,7 @@ public final class SmokeHarness {
         capturing = true;
         Path screenshot = Path.of(System.getProperty("minetex.smoke.screenshot", "build/smoke/chat.png"))
                 .toAbsolutePath();
-        Screenshot.takeScreenshot(minecraft.getMainRenderTarget(), image -> {
+        SmokePlatform.takeScreenshot(minecraft.getMainRenderTarget(), image -> {
             try (image) {
                 Files.createDirectories(screenshot.getParent());
                 image.writeToFile(screenshot);
