@@ -1,6 +1,9 @@
 # Minecraft 1.20.4 Java 17 smoke overlay
 
-Source preparation only: not compiled or client-tested. No target catalog entries are added here.
+Private verification is in progress. Java 17 builds and artifact checks passed;
+both Fabric and Forge named clients reached the natural title screen and
+reproduced the alignment failure described below. Production SRG proof remains
+pending; this source preparation is not a published support claim.
 
 Apply the smoke overlays in this order:
 
@@ -19,3 +22,12 @@ Shared Java language/library audit: records and Stream.toList require Java 16; L
 Exact 1.20.1 has the same exercised rendering/message APIs but lacks Minecraft.isGameLoadFinished() and its gameLoadFinished field. The current shared harness therefore needs a thin startup helper integration before compiling 1.20.1. Its natural TitleScreen and empty-overlay checks must remain. One possible completion signal is the mapped onGameLoadFinished() method, recorded by an extra RETURN hook; investigate actual ordering before implementing. Do not copy or bypass the shared harness guard to claim 1.20.1 compatibility.
 
 Remaining proof: real Java 17 loader builds, actual vertex/centering/spacing checks and screenshots, startup guard, and Forge packaged SRG-runtime launch. A named development client alone does not verify the production -srg.jar.
+
+The inherited 1.20.6 glyph bounds (`up=-4`, `down=height-4`) produced actual
+1.20.4 vertices at y=-7/height17, while the vanilla capital glyph remained at
+y=0/height9. Both loaders reproduced these bounds through the unchanged native
+vertex collector. The family-specific texture adapter moves its vertical
+bearings down three pixels (`up=-1`, `down=height-1`), which should emit
+y=-4/height17 and align both centers at4.5. Geometry, row-spacing and alignment
+assertions are unchanged. The compute owner must rerun both clients and the
+production SRG artifact before accepting this correction.
