@@ -1,0 +1,79 @@
+// Public FG7/Renamer 1.0.14 API, as in Forge's mixins-obfuscation/fg7 MDK.
+// Keep this Forge-only: Fabric owns its own remapping and metadata processing.
+dependencies { annotationProcessor 'org.spongepowered:mixin:0.8.7:processor' }
+renamer.mappings(minecraft.dependency.toSrg)
+renamer.enableMixinRefmaps {
+    config 'minetex.mixins.json'
+    // Explicit registration disables 1.0.14's automatic jar/run wiring. Its run
+    // mapping is forward TSRG; Mixin's development refmap parser needs reverse SRG.
+    source(sourceSets.main) {
+        refMap = 'minetex.refmap.json'
+        defaultObfuscationEnv = 'searge'
+    }
+}
+def compile = tasks.named('compileJava', JavaCompile)
+def refmap = sourceSets.main.extensions.extraProperties.get('refMapFile')
+compile.configure {
+    // 1.0.14 supplies AP paths but does not declare these generated outputs.
+    outputs.file(refmap).withPropertyName('mixinRefmap')
+    outputs.file(extensions.extraProperties.get('outTsrgFile')).withPropertyName('mixinMappings')
+}
+renamer.mixin.generatedMappings.configure { dependsOn(compile) }
+def namedJar = tasks.named('jar', Jar)
+namedJar.configure { archiveClassifier = 'dev' }
+// ART rewrites every class, even without a changed name. Only game-facing
+// MineTeX classes need remapping; preserve the Java 8 core and bundled libraries.
+def gameClass = { String name ->
+    name.endsWith('.class') && name.startsWith('dev/minetex/')
+            && !name.startsWith('dev/minetex/core/') && !name.startsWith('dev/minetex/smoke/')
+}
+def remapInput = tasks.register('prepareMinetexSrgClasses', Jar) {
+    dependsOn(namedJar)
+    destinationDirectory = layout.buildDirectory.dir('intermediates/srg')
+    archiveFileName = 'minetex-game-named.jar'
+    from(namedJar.flatMap { it.archiveFile }.map { zipTree(it) }) {
+        include { gameClass(it.path) }
+    }
+}
+def remappedClasses = renamer.classes('renameMinetexSrgClasses', remapInput) {
+    archiveClassifier = 'srg'
+    output = layout.buildDirectory.file('intermediates/srg/minetex-game-srg.jar')
+    mappings renamer.mixin.generatedMappings
+}
+def srgJar = tasks.register('renameJar', Jar) {
+    dependsOn(namedJar, remappedClasses)
+    archiveClassifier = 'srg'
+    from(namedJar.flatMap { it.archiveFile }.map { zipTree(it) }) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude { gameClass(it.path) }
+    }
+    from(remappedClasses.flatMap { it.output }.map { zipTree(it) }) {
+        include { gameClass(it.path) }
+    }
+    manifest.from(namedJar.get().manifest)
+}
+tasks.named('assemble') { dependsOn(srgJar) }
+def developmentMappings = renamer.convert(
+        'formatMinetexDevRefmapMappings', renamer.mixin.generatedMappings, 'srg') {
+    reverse = true
+}
+minecraft.runs.configureEach {
+    systemProperties(developmentMappings.flatMap { it.output }.map { mapping ->
+        ['mixin.env.remapRefMap': 'true',
+         'mixin.env.refMapRemappingFile': mapping.asFile.absolutePath]
+    })
+}
+
+apply from: rootProject.file('gradle/forge-refmap.gradle')
+
+// Gradle's normal consumer variant and assemble must select the obfuscated jar.
+configurations.apiElements.outgoing.artifacts.clear()
+configurations.runtimeElements.outgoing.artifacts.clear()
+artifacts {
+    apiElements(srgJar)
+    runtimeElements(srgJar)
+}
+
+if (project.hasProperty('productionSmoke')) {
+    apply from: rootProject.file('gradle/forge-production-smoke.gradle')
+}

@@ -21,6 +21,12 @@ if (!(loaders instanceof List) || loaders.empty || loaders.unique(false).size() 
 if ('forge' in loaders && !target.forge) {
     throw new GradleException("Minecraft ${version} selects Forge but has no pinned Forge dependency")
 }
+if (target.containsKey('forge_srg') && !(target.forge_srg instanceof Boolean)) {
+    throw new GradleException("forge_srg must be a boolean for Minecraft ${version}")
+}
+if (target.get('forge_srg', false) && (!('forge' in loaders) || !target.remap)) {
+    throw new GradleException("forge_srg requires a mapped Forge target for Minecraft ${version}")
+}
 gradle.ext.minecraftTargets = targets
 gradle.ext.minecraftTarget = target
 gradle.ext.minecraftLoaders = loaders

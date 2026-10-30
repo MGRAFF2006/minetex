@@ -1,3 +1,10 @@
+buildscript {
+    // Do not resolve the legacy remapper for targets with a named production runtime.
+    if (gradle.ext.minecraftTarget.get('forge_srg', false)) {
+        repositories { gradlePluginPortal(); maven { url = 'https://maven.minecraftforge.net/' } }
+        dependencies { classpath 'net.minecraftforge:renamer-gradle:1.0.14' }
+    }
+}
 plugins { id 'net.minecraftforge.gradle' version '7.0.29' }
 
 apply from: rootProject.file('gradle/game-sources.gradle')
@@ -47,6 +54,11 @@ dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${rootProject.minecraftTarget.forge}")
     implementation project(':core')
     bundledLibraries 'org.scilab.forge:jlatexmath:1.0.7'
+}
+
+if (rootProject.minecraftTarget.get('forge_srg', false)) {
+    apply plugin: 'net.minecraftforge.renamer'
+    apply from: rootProject.file('gradle/forge-srg.gradle')
 }
 
 jar {

@@ -1,0 +1,56 @@
+// The AP's full refmap is required by Forge's development smoke fixtures.
+def refmap = sourceSets.main.extensions.extraProperties.get('refMapFile')
+def refmapName = 'minetex.refmap.json'
+tasks.named('processResources') {
+    dependsOn(tasks.named('compileJava'))
+    from(refmap) { rename { refmapName } }
+    inputs.property('minetexRefmap', refmapName)
+    doLast {
+        ['minetex.mixins.json', 'minetex-smoke.mixins.json'].each { name ->
+            def config = new File(destinationDir, name)
+            if (config.exists()) {
+                def json = new groovy.json.JsonSlurper().parse(config, 'UTF-8')
+                json.refmap = refmapName
+                config.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)) + '\n', 'UTF-8')
+            }
+        }
+    }
+}
+
+// Forge compiles fixtures in main; their AP entries must stay out of the artifact.
+def packagedRefmap = layout.buildDirectory.file('generated/minetex-production-refmap/minetex.refmap.json')
+def productionRefmap = tasks.register('generateMineTexProductionRefmap') {
+    dependsOn(tasks.named('compileJava'))
+    inputs.file(refmap).withPropertyName('annotationProcessorRefmap')
+    outputs.file(packagedRefmap)
+    doLast {
+        def json = new groovy.json.JsonSlurper().parse(refmap.get(), 'UTF-8')
+        if (!(json instanceof Map) || !(json.mappings instanceof Map) || !(json.data instanceof Map)
+                || !json.data.values().every { it instanceof Map }) {
+            throw new GradleException('Invalid Mixin refmap: expected mappings and data context maps')
+        }
+        def productionEntries = { entries ->
+            if (!entries.values().every { it instanceof Map && it.values().every { value -> value instanceof String } }) {
+                throw new GradleException('Invalid Mixin refmap: expected mixin member mapping maps')
+            }
+            entries.findAll { name, value ->
+                !name.replace('.', '/').startsWith('dev/minetex/smoke/')
+            }
+        }
+        json.mappings = productionEntries(json.mappings)
+        json.data = json.data.collectEntries { environment, entries ->
+            [(environment): productionEntries(entries)]
+        }
+        def output = packagedRefmap.get().asFile
+        output.parentFile.mkdirs()
+        output.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)) + '\n', 'UTF-8')
+    }
+}
+tasks.named('jar', Jar) {
+    from(productionRefmap)
+    eachFile { entry ->
+        if (entry.path == refmapName && entry.file != packagedRefmap.get().asFile) {
+            entry.exclude()
+        }
+    }
+}

@@ -16,16 +16,17 @@
 | 1.21 | 21 | Build and client verified | Build and client verified |
 | 1.20.6 | 21 | Build and client verified | Build and client verified |
 | 1.20.5 | 21 | Build and client verified | No Forge release |
+| 1.20.4 | 17 | Build and client verified | Build, named client and packaged SRG client verified (49.2.13) |
 
 Verified on 2026-10-30 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
 bundled-jar checks. Targets with both loaders produced byte-identical captures.
-Verified client captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png), [1.21.2](evidence/1.21.2-chat.png), [1.21.1](evidence/1.21.1-chat.png), [1.21](evidence/1.21-chat.png), [1.20.6](evidence/1.20.6-chat.png), [1.20.5](evidence/1.20.5-chat.png).
+Verified client captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png), [1.21.2](evidence/1.21.2-chat.png), [1.21.1](evidence/1.21.1-chat.png), [1.21](evidence/1.21-chat.png), [1.20.6](evidence/1.20.6-chat.png), [1.20.5](evidence/1.20.5-chat.png), [1.20.4 production Forge](evidence/1.20.4-chat.png).
 The accepted Forge preparation had zero heap failures and failed methods.
 Minecraft 1.21.2 and 1.20.5 are Fabric-only; their catalog entries exclude Forge.
 Natural title-screen startup and generated resource metadata were separately
 verified for every declared loader on 1.21.11, 1.21.4, 1.21.1, 1.21, 1.20.6
-and 1.20.5. The remaining
+and 1.20.5, plus both loaders and the installed Forge SRG client on 1.20.4. The remaining
 captures establish chat rendering; their natural-startup refresh is pending.
 
 Select one exact target from [`versions.json`](versions.json):
@@ -36,7 +37,7 @@ Select one exact target from [`versions.json`](versions.json):
 ./gradlew :forge:runClient -Psmoke -Pminecraft_version=1.21.11
 ```
 
-Gradle and Loom run on JDK 25. These verified legacy clients and adapters target Java 21;
+Gradle and Loom run on JDK 25. These verified legacy clients and adapters target Java 21, except 1.20.4 targets Java 17;
 the shared parser/rasterizer is compiled against the Java 8 API. JLaTeXMath
 1.0.7 and the existing math restrictions are unchanged.
 
@@ -90,3 +91,19 @@ JAVA_TOOL_OPTIONS='-Xmx1G' \
 
 Fresh screenshots, pass markers, logs and packaged-jar checks are written under
 `build/smoke/<minecraft>/`. Inspect both screenshots for clipping and readability.
+
+Minecraft 1.20.4 opts into `forge_srg`: the named development artifact is
+`-dev.jar`, and normal consumers/CI select `-srg.jar`. Renamer 1.0.14 and the
+Mixin 0.8.7 processor are applied only for that flag. Development uses a complete
+refmap and reverse classic SRG mappings for Forge's Mixin 0.8.5. Packaging removes
+smoke refmap entries from every context and preserves core/library class bytes
+and license resources. The actual `-Psmoke` Forge artifact passed this check.
+
+The separate [production fixture](mc1204-production-smoke/README.md) passed in an
+officially installed Forge 49.2.13 client on Java 17, with production/SRG mode,
+loaded-JAR hash, natural title startup and the full rendering regression checks.
+The [runtime report](evidence/1.20.4-runtime.json) identifies the tested binary;
+its temporary loaded path was checked before the isolated game directory was
+removed. This establishes exact 1.20.4 proof, not compatibility with other SRG
+versions. The [fixture README](mc1204-production-smoke/README.md#reproduce-the-verified-production-client)
+contains the executed installation, packaging and launch recipe.

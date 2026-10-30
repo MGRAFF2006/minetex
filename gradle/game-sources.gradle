@@ -22,8 +22,8 @@ addOverlays(sourceSets.main.resources, gameSets.collect { rootProject.file("${it
 
 apply from: rootProject.file('gradle/resource-pack.gradle')
 
-ext.configureSmokeSources = { sourceSet ->
-    def smokeSets = rootProject.minecraftTarget.smoke_set ?: ['smoke']
+ext.configureSmokeSources = { sourceSet, List overrides = null ->
+    def smokeSets = overrides ?: rootProject.minecraftTarget.smoke_set ?: ['smoke']
     if (!(smokeSets instanceof List)) { smokeSets = [smokeSets] }
     addOverlays(sourceSet.java, smokeSets.collect { rootProject.file("${it}/src/main/java") })
     addOverlays(sourceSet.resources, smokeSets.collect { rootProject.file("${it}/src/main/resources") })
