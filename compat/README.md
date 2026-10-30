@@ -17,6 +17,7 @@
 | 1.20.6 | 21 | Build and client verified | Build and client verified |
 | 1.20.5 | 21 | Build and client verified | No Forge release |
 | 1.20.4 | 17 | Build and client verified | Build, named client and packaged SRG client verified (49.2.13) |
+| 1.20.3 | 17 | Build and client verified | Build, named client and packaged SRG client verified (49.0.2) |
 
 Verified on 2026-10-30 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
@@ -26,7 +27,7 @@ The accepted Forge preparation had zero heap failures and failed methods.
 Minecraft 1.21.2 and 1.20.5 are Fabric-only; their catalog entries exclude Forge.
 Natural title-screen startup and generated resource metadata were separately
 verified for every declared loader on 1.21.11, 1.21.4, 1.21.1, 1.21, 1.20.6
-and 1.20.5, plus both loaders and the installed Forge SRG client on 1.20.4. The remaining
+and 1.20.5, plus both loaders and the installed Forge SRG client on 1.20.4 and 1.20.3. The remaining
 captures establish chat rendering; their natural-startup refresh is pending.
 
 Select one exact target from [`versions.json`](versions.json):
@@ -37,7 +38,7 @@ Select one exact target from [`versions.json`](versions.json):
 ./gradlew :forge:runClient -Psmoke -Pminecraft_version=1.21.11
 ```
 
-Gradle and Loom run on JDK 25. These verified legacy clients and adapters target Java 21, except 1.20.4 targets Java 17;
+Gradle and Loom run on JDK 25. These verified legacy clients and adapters target Java 21, except 1.20.4 and 1.20.3 target Java 17;
 the shared parser/rasterizer is compiled against the Java 8 API. JLaTeXMath
 1.0.7 and the existing math restrictions are unchanged.
 
@@ -92,7 +93,7 @@ JAVA_TOOL_OPTIONS='-Xmx1G' \
 Fresh screenshots, pass markers, logs and packaged-jar checks are written under
 `build/smoke/<minecraft>/`. Inspect both screenshots for clipping and readability.
 
-Minecraft 1.20.4 opts into `forge_srg`: the named development artifact is
+Minecraft 1.20.4 and 1.20.3 opt into `forge_srg`: the named development artifact is
 `-dev.jar`, and normal consumers/CI select `-srg.jar`. Renamer 1.0.14 and the
 Mixin 0.8.7 processor are applied only for that flag. Development uses a complete
 refmap and reverse classic SRG mappings for Forge's Mixin 0.8.5. Packaging removes
@@ -107,3 +108,12 @@ its temporary loaded path was checked before the isolated game directory was
 removed. This establishes exact 1.20.4 proof, not compatibility with other SRG
 versions. The [fixture README](mc1204-production-smoke/README.md#reproduce-the-verified-production-client)
 contains the executed installation, packaging and launch recipe.
+
+Minecraft 1.20.3 reuses the 1.20.4 Java adapters and unchanged rendering checks.
+Its [production fixture overlay](mc1203-production-smoke/README.md) supplies exact
+game/Forge metadata. Both development clients and the installed Forge 49.0.2
+production client passed; their captures are byte-identical. The
+[production capture](evidence/1.20.3-chat.png) and
+[loaded-artifact report](evidence/1.20.3-runtime.json) record this exact target.
+The parameterized installer and launcher retain 1.20.4 as their default;
+that invocation also passed a fresh complete 1.20.4 regression.
