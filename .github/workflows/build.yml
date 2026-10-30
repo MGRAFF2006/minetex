@@ -5,6 +5,9 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: minetex-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   versions:
     runs-on: ubuntu-latest
@@ -26,6 +29,7 @@ jobs:
   build:
     needs: versions
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -33,7 +37,7 @@ jobs:
         minecraft: ${{ fromJSON(needs.versions.outputs.minecraft) }}
     env:
       MINECRAFT_VERSION: ${{ matrix.minecraft }}
-      _JAVA_OPTIONS: '-Xms128m -Xmx2200m -XX:ActiveProcessorCount=2'
+      _JAVA_OPTIONS: '-Xms128m -Xmx4G -XX:ActiveProcessorCount=2'
     steps:
       - uses: actions/checkout@v7.0.1
       - run: echo "$MINECRAFT_VERSION" > .ci-target
@@ -49,6 +53,7 @@ jobs:
             compat/versions.json
             .ci-target
       - run: ./gradlew build -Pminecraft_version="$MINECRAFT_VERSION" --no-daemon --max-workers=1
+      - run: python3 scripts/check-forge-preparation.py "$MINECRAFT_VERSION"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: minetex-minecraft-${{ matrix.minecraft }}
