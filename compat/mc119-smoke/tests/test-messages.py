@@ -25,8 +25,19 @@ public final class Component {
     public String getString() { return text; }
     public void append(String suffix) { text += suffix; }
 }''',
+    'net/minecraft/network/chat/Style.java': '''package net.minecraft.network.chat;
+public final class Style {}''',
+    'net/minecraft/util/FormattedCharSink.java': '''package net.minecraft.util;
+import net.minecraft.network.chat.Style;
+@FunctionalInterface public interface FormattedCharSink {
+    boolean accept(int index, Style style, int codepoint);
+}''',
     'net/minecraft/util/FormattedCharSequence.java': '''package net.minecraft.util;
-public interface FormattedCharSequence {}''',
+public interface FormattedCharSequence {
+    default boolean accept(FormattedCharSink sink) {
+        throw new UnsupportedOperationException("Native ID-refresh display is not exercised offline");
+    }
+}''',
     'org/spongepowered/asm/mixin/Mixin.java': '''package org.spongepowered.asm.mixin;
 public @interface Mixin { Class<?>[] value(); }''',
     'org/spongepowered/asm/mixin/gen/Accessor.java': '''package org.spongepowered.asm.mixin.gen;
@@ -65,6 +76,8 @@ public class ChatComponent implements ChatAccessor {
 }''',
 }
 OLD = {
+    'net/minecraft/client/Minecraft.java': '''package net.minecraft.client;
+public final class Minecraft {}''',
     'net/minecraft/client/GuiMessage.java': '''package net.minecraft.client;
 public final class GuiMessage {
     private final int time;
@@ -81,11 +94,19 @@ public final class GuiMessage {
 import java.util.*;
 import dev.minetex.smoke.mixin.ChatAccessor;
 import net.minecraft.client.GuiMessage;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 public class ChatComponent implements ChatAccessor {
     public final List<GuiMessage> messages = new ArrayList<>();
     public final List<GuiMessage> lines = new ArrayList<>();
     public int additions;
+    public ChatComponent() {}
+    public ChatComponent(Minecraft minecraft) {
+        throw new UnsupportedOperationException("Native ID refresh requires an actual client");
+    }
+    public void rescaleChat() {
+        throw new UnsupportedOperationException("Native ID refresh requires an actual client");
+    }
     private void addMessage(Component text, int id) {
         additions++;
         messages.add(new GuiMessage(17, text, id));

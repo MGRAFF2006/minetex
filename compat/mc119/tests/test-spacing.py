@@ -18,6 +18,8 @@ assert shutil.disk_usage(repo).free >= 10 * 1024**3, 'Preserve 10 GiB on the hos
 subject = repo / 'compat/mc119/src/main/java/dev/minetex/client/mixin/ChatComponentMixin.java'
 
 stubs = {
+    'net/minecraft/network/chat/Component.java': '''package net.minecraft.network.chat;
+public final class Component {}''',
     'dev/minetex/client/FormulaGlyphs.java': '''package dev.minetex.client;
 public final class FormulaGlyphs {
     public static boolean formulas;

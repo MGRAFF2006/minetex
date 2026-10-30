@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Shadow;
@@ -18,6 +19,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ChatComponent.class)
 abstract class ChatComponentMixin {
     @Shadow @Final private Minecraft minecraft;
+
+    @Shadow
+    private void removeById(int id) {
+        throw new AssertionError("Mixin shadow must be replaced by the native method");
+    }
+
+    @Redirect(method = "addMessage(Lnet/minecraft/network/chat/Component;IIZ)V",
+            at = @At(value = "INVOKE", target =
+                    "Lnet/minecraft/client/gui/components/ChatComponent;removeById(I)V"), require = 1, allow = 1)
+    private void minetex$preserveRawIdsOnRefresh(ChatComponent receiver, int id,
+            Component component, int sourceId, int addedTime, boolean refresh) {
+        // Both exact game jars load `this` as the original receiver at this single call site.
+        // Refresh rebuilds only trimmed lines; fresh insertion retains native ID replacement.
+        if (!refresh) {
+            removeById(id);
+        }
+    }
 
     @Unique
     private static final OptionInstance<Double> minetex$equationSpacing = new OptionInstance<>(

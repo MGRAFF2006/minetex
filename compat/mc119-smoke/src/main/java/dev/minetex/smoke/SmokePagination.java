@@ -56,7 +56,10 @@ final class SmokePagination {
             throw new IllegalStateException("Pagination fixture did not restore its spacing setup");
         }
         if (stage.equals("plain")) plainChecked = true;
-        if (stage.equals("formula")) formulaChecked = true;
+        if (stage.equals("formula")) {
+            SmokeMessages.checkNativeIdRefresh(minecraft);
+            formulaChecked = true;
+        }
         if (stage.equals("clear")) clearChecked = true;
         System.out.println("MINETEX_SMOKE actual pagination " + stage
                 + " cases 0/0.5/1.0 passed; original OptionInstance/value restored");

@@ -21,3 +21,7 @@ leaving the native height getter untouched.
 The stubs do not prove Mixin weaving, mapped invocation counts, actual game
 pagination, hit testing or rendered geometry. Those remain separate exact-target
 bytecode and client gates.
+
+The production ID-preservation redirect and its private native shadow are
+compiled as part of the actual mixin but not invoked here. This probe makes no
+claim about native same-ID replacement or rescale behavior.

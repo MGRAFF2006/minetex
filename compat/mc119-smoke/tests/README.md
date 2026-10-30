@@ -19,6 +19,11 @@ private method. Normal source insertion and arbitrary-ID copying exercise the
 bridge's forwarding through that boundary. This does not validate Mixin's
 generated invoker or its runtime mapping.
 
+The additional `checkNativeIdRefresh` runtime fixture method is compiled but
+never called by this probe. Its constructor, rescale and display API stubs throw
+if accidentally exercised; no offline result claims native fresh-ID replacement
+or refresh correctness. Those checks run in the actual game clients.
+
 This is an offline helper contract probe. It does not prove generic game types,
 Mixin weaving, remapping, startup or client rendering. The exact target clients
 and affected-family regressions remain separate acceptance gates.
