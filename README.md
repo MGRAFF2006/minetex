@@ -154,6 +154,8 @@ their budget; reading formulas in a book does not increase chat row spacing.
 Closing or leaving a book retires its glyphs, with native/GPU resources released
 after the completed frame. Reopening starts a new session. Resource reloads
 retain formula textures; page layout is remeasured on every visit.
+Font identifiers remain fresh between sessions; texture identifiers reuse 64
+slots after retirement, bounding vanilla's texture-keyed render-type caches.
 
 The additional retained pixel storage is bounded by 16 MiB of Java raster images
 (registry plus renderer cache), 8 MiB of native image pixels and 8 MiB of GPU
