@@ -2,6 +2,7 @@ package dev.minetex.smoke.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.minetex.smoke.SmokeHarness;
+import dev.minetex.smoke.SmokeViewport;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -21,6 +22,7 @@ abstract class DrawObserverMixin {
             throw new IllegalStateException("Expected native chat row coordinates on the pixel grid");
         }
         SmokeHarness.recordDraw(font, text, (int) x, (int) y, color, true);
+        SmokeViewport.checkDraw(font, text, (int) x, (int) y, color, pose);
         return font.drawShadow(pose, text, x, y, color);
     }
 }
