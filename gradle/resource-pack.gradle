@@ -1,0 +1,60 @@
+// Read the resource format from the same exact game dependency used by javac.
+// Forge keeps version.json in client-extra; Loom keeps it in its mapped game jar.
+def packDirectory = layout.buildDirectory.dir('generated/minetex-resource-pack')
+def packTask = tasks.register('generateMineTexResourceMetadata') {
+    inputs.files(configurations.compileClasspath).withPropertyName('gameClasspath')
+    inputs.property('minecraftVersion', rootProject.minecraft_version)
+    outputs.dir(packDirectory)
+
+    doLast {
+        def packs = []
+        configurations.compileClasspath.files.findAll {
+            it.isFile() && it.name.endsWith('.jar')
+        }.each { dependency ->
+            new java.util.zip.ZipFile(dependency).withCloseable { archive ->
+                def entry = archive.getEntry('version.json')
+                if (entry == null) return
+                def game
+                archive.getInputStream(entry).withCloseable { stream ->
+                    game = new groovy.json.JsonSlurper().parse(stream, 'UTF-8')
+                }
+                if (!(game instanceof Map) || game.id != rootProject.minecraft_version) return
+
+                def version = game.pack_version
+                def integer = { value, name ->
+                    if (!(value instanceof Number) || value < 0 || value.intValue() != value) {
+                        throw new GradleException("Invalid ${name} in ${dependency}: ${value}")
+                    }
+                    value.intValue()
+                }
+                def pack = [description: 'MineTeX resources']
+                if (version instanceof Map && version.containsKey('resource_major')) {
+                    def major = integer(version.resource_major, 'resource_major')
+                    def minor = integer(version.resource_minor, 'resource_minor')
+                    if (major < 1) throw new GradleException("Invalid resource format in ${dependency}")
+                    pack.min_format = [major, minor]
+                    pack.max_format = [major, minor]
+                } else if (version instanceof Map && version.containsKey('resource')) {
+                    def format = integer(version.resource, 'resource')
+                    if (format < 1) throw new GradleException("Invalid resource format in ${dependency}")
+                    pack.pack_format = format
+                } else {
+                    throw new GradleException("Missing resource pack version in ${dependency}")
+                }
+                packs.add(pack)
+            }
+        }
+        packs = packs.unique()
+        if (packs.size() != 1) {
+            throw new GradleException("Expected one resource pack format for Minecraft "
+                    + "${rootProject.minecraft_version}, found ${packs.size()} in the game classpath")
+        }
+        def directory = packDirectory.get().asFile
+        directory.mkdirs()
+        new File(directory, 'pack.mcmeta').setText(
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([pack: packs[0]])) + '\n',
+                'UTF-8')
+    }
+}
+sourceSets.main.resources.srcDir(packDirectory)
+tasks.named('processResources') { dependsOn(packTask) }

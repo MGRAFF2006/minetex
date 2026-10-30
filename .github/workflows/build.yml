@@ -9,6 +9,17 @@ concurrency:
   group: minetex-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  resource-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.1.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: python3 scripts/test-resource-pack.py
+
   versions:
     runs-on: ubuntu-latest
     outputs:

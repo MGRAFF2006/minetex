@@ -52,7 +52,11 @@ import sys
 folder, loader = Path(sys.argv[1]), sys.argv[2]
 assert (folder / f'{loader}.png.passed').is_file(), f'{loader}: no fresh smoke marker'
 assert (folder / f'{loader}.png').is_file(), f'{loader}: no screenshot'
-assert 'MINETEX_SMOKE PASS' in (folder / f'{loader}.log').read_text(), f'{loader}: no smoke success log'
+log = (folder / f'{loader}.log').read_text()
+assert 'MINETEX_SMOKE PASS' in log, f'{loader}: no smoke success log'
+assert 'MINETEX_SMOKE reached natural TitleScreen' in log, f'{loader}: normal startup not verified'
+assert 'Missing metadata in pack mod:minetex' not in log, f'{loader}: broken MineTeX resources'
+assert 'LoadingErrorScreen' not in log, f'{loader}: mod loading error screen'
 PY
 done
 
@@ -70,6 +74,9 @@ for loader in sys.argv[2:]:
     path = Path(f'{loader}/build/{version}/libs/minetex-{loader}-{version}-{mod_version}.jar')
     with ZipFile(path) as jar:
         names = jar.namelist()
+        generated = Path(f'{loader}/build/{version}/generated/minetex-resource-pack/pack.mcmeta')
+        assert json.loads(jar.read('pack.mcmeta')) == json.loads(generated.read_text()), \
+            f'{loader}: packaged resource format differs from the selected game dependency'
         assert len(names) == len(set(names)), f'{loader}: duplicate jar entries'
         assert not any('smoke' in name.lower() for name in names), f'{loader}: leaked smoke fixture'
         assert 'dev/minetex/core/FormulaRenderer.class' in names, f'{loader}: missing math engine'
