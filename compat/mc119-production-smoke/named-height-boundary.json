@@ -1,0 +1,42 @@
+{
+  "minecraft": "1.19",
+  "forge": "1.19-41.1.0",
+  "status": "unaccepted private checkpoint",
+  "runtime_source_commit": "2c4bc93cbe5d53b1eaaa29d872e503d60a671fdc",
+  "named_game_jar_sha256": "a62732c43d515068b973e3544cd6281e8cde9d26ca223d2a10405b3d845a8a09",
+  "getHeight_control_flow": [
+    {
+      "runtime": "vanilla",
+      "focused_branch_join_pc": 42,
+      "spacing_getter_pc": 52,
+      "focused_branch_divides_by_spacing": true
+    },
+    {
+      "runtime": "forge-named",
+      "focused_branch_join_pc": 70,
+      "spacing_getter_pc": 55,
+      "focused_branch_divides_by_spacing": false
+    },
+    {
+      "runtime": "forge-production",
+      "focused_branch_join_pc": 42,
+      "spacing_getter_pc": 52,
+      "focused_branch_divides_by_spacing": true
+    }
+  ],
+  "failed_case": {
+    "named_forge": "focused plain chat, saved spacing0.5: expected14 pages, actual20"
+  },
+  "actual_failed_option_identity_value": "Not captured by the exited process; no runtime-state claim.",
+  "verified_individual_clients": [
+    "installed Forge production/SRG",
+    "Fabric named"
+  ],
+  "remaining": [
+    "Forge named/full verifier",
+    "1.19.1 both named+installed production regression",
+    "1.19.3 Fabric regression"
+  ],
+  "production_height_workaround": false,
+  "sandbox": "stopped after audited exports; cache preserved"
+}
