@@ -59,6 +59,11 @@ processResources {
     inputs.property 'version', project.version
     inputs.property 'minecraft_version', rootProject.minecraft_version
     inputs.property 'forge_loader', rootProject.minecraftTarget.forge_loader
+    inputs.property 'java_version', rootProject.minecraftTarget.java
+    filesMatching('fabric.mod.json') {
+        expand minecraft_version: rootProject.minecraft_version,
+                java_version: rootProject.minecraftTarget.java
+    }
     filesMatching('META-INF/mods.toml') {
         expand version: project.version, minecraft_version: rootProject.minecraft_version,
                 forge_loader: rootProject.minecraftTarget.forge_loader

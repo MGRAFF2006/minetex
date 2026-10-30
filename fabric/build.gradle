@@ -44,6 +44,14 @@ if (project.hasProperty('smoke')) {
         }
     }
     configureSmokeSources(sourceSets.smoke)
+    tasks.named('processSmokeResources') {
+        inputs.property 'minecraft_version', rootProject.minecraft_version
+        inputs.property 'java_version', rootProject.minecraftTarget.java
+        filesMatching('fabric.mod.json') {
+            expand minecraft_version: rootProject.minecraft_version,
+                    java_version: rootProject.minecraftTarget.java
+        }
+    }
     loom {
         mods {
             minetex { sourceSet sourceSets.main }
