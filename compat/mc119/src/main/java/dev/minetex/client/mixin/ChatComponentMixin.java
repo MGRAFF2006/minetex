@@ -1,0 +1,50 @@
+package dev.minetex.client.mixin;
+
+import dev.minetex.client.FormulaGlyphs;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.OptionInstance;
+import net.minecraft.client.Options;
+import net.minecraft.client.gui.components.ChatComponent;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(ChatComponent.class)
+abstract class ChatComponentMixin {
+    @Shadow @Final private Minecraft minecraft;
+    @Shadow public abstract int getHeight();
+
+    @Unique
+    private static final OptionInstance<Double> minetex$equationSpacing = new OptionInstance<>(
+            "options.chat.lineSpacing", OptionInstance.noTooltip(), (caption, value) -> caption,
+            OptionInstance.UnitDouble.INSTANCE, 1.0, value -> {});
+
+    // Restrict the alternate option to chat's reads; the player's saved option is untouched.
+    @Redirect(method = {"render(Lcom/mojang/blaze3d/vertex/PoseStack;I)V",
+            "getClickedComponentStyleAt(DD)Lnet/minecraft/network/chat/Style;"}, at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/client/Options;chatLineSpacing()Lnet/minecraft/client/OptionInstance;"))
+    private OptionInstance<Double> minetex$equationSpacing(Options options) {
+        OptionInstance<Double> spacing = options.chatLineSpacing();
+        return FormulaGlyphs.hasFormulas() && spacing.get() < 1.0 ? minetex$equationSpacing : spacing;
+    }
+
+    @Inject(method = "getLinesPerPage", at = @At("RETURN"), cancellable = true)
+    private void minetex$equationPageHeight(CallbackInfoReturnable<Integer> callback) {
+        if (FormulaGlyphs.hasFormulas()) {
+            double spacing = Math.max(1.0, minecraft.options.chatLineSpacing().get());
+            int lineHeight = Math.max(18, (int) (9.0 * (spacing + 1.0)));
+            callback.setReturnValue(Math.min(callback.getReturnValue(), getHeight() / lineHeight));
+        }
+    }
+
+    @Inject(method = "clearMessages", at = @At("RETURN"))
+    private void minetex$clearFormulaTextures(boolean clearHistory, CallbackInfo callback) {
+        FormulaGlyphs.clear();
+    }
+}
