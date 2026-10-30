@@ -9,10 +9,12 @@
 | 1.21.7 | 21 | Build and client verified | Build and client verified |
 | 1.21.6 | 21 | Build and client verified | Build and client verified |
 | 1.21.5 | 21 | Build and client verified | Build and client verified |
+| 1.21.4 | 21 | Build and client verified | Build and client verified |
+| 1.21.3 | 21 | Build and client verified | Build and client verified |
 
 Verified on 2026-10-30 with eight passing core tests, both actual clients in
 isolated Xvfb/software OpenGL, and exact-version metadata/bundled-jar checks.
-Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png).
+Each target produced byte-identical Fabric and Forge captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png).
 The accepted Forge preparation had zero heap failures and failed methods.
 
 Select one exact target from [`versions.json`](versions.json):
@@ -40,7 +42,10 @@ vanilla capital letters as well as row bounds; the new GUI pipeline places glyph
 bounds directly, so applying the older 3D baseline adjustment shifted equations
 three pixels down. Minecraft 1.21.5 shares the registry but adapts the older
 texture and glyph constructors. Its fixture measures native `Font.drawInBatch`
-vertices because that version predates prepared-text geometry.
+vertices because that version predates prepared-text geometry. The 1.21.4/1.21.3
+overlay also uses the earlier texture constructor and source-hover event API.
+Its smoke fixture adapts click/hover construction and synchronous screenshot
+capture while retaining the same native vertex measurements.
 
 A jar declares only its exact target. Compilation, a client smoke run, and visual
 inspection are separate checks; shared source does not prove another version.
