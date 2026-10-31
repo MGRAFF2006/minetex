@@ -1,10 +1,10 @@
-# Private Minecraft 1.17.1 chat proof
+# Minecraft 1.17.1 chat proof
 
 Exact Forge **37.1.1**, real compiler/client **Temurin16.0.2+7**, Gson **2.8.0**:
 normal build, genuine installed production/SRG, Fabric named, Forge named and the
 full version verifier passed. All three 1280×720 captures were individually
-inspected and are byte-identical. This is a private handoff pending the parent's
-acceptance, independent final review, CI and publication; it grants no new compute.
+inspected and are byte-identical. Independent final review and CI remain separate merge gates.
+The recorded runtime proof does not authorize another compute window.
 
 See the [capture](../evidence/1.17.1-chat.png),
 [verification record](../evidence/1.17.1-verification.json),
@@ -34,7 +34,8 @@ not presented as a post-fix production run. That Fabric resource is absent from 
 production JAR. Named/full-verifier source is `1bd443d`, tree
 `af36366d960d234db6e66fd7a98b1fce19e40911`. This README and evidence are a later
 documentation-only change: no client run is claimed for the later documentation
-HEAD. Of the 110 executed repository inputs, only this README changes afterward.
+HEAD. Of the 110 executed repository inputs, only this README changes afterward; the public compatibility overview and new
+evidence are outside that executed input selection.
 
 ## Scope and actual gates
 

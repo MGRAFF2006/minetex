@@ -29,6 +29,7 @@
 | 1.18.2 | 17 | Build and client verified | Build, named client and packaged SRG client verified (40.3.12) |
 | 1.18.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (39.1.2) |
 | 1.18 | 17 | Build and client verified | Build, named client and packaged SRG client verified (38.0.17) |
+| 1.17.1 | 16 | Build and client verified | Build, named client and packaged SRG client verified (37.1.1) |
 
 Verified on 2026-10-30 and 2026-10-31 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
@@ -246,3 +247,18 @@ passed on 16 GiB with the original JVM heaps after an 8 GiB kernel OOM.
 The final full remote inventory file was not exported; actual prebuild hashes,
 postexecution attestations and separately labeled local expected bindings remain
 available. This evidence limit is retained explicitly for final review and CI.
+
+
+Minecraft 1.17.1 reuses the selected rendering and named-fixture Java on an actual
+Java 16 runtime. Exact resources declare Mixin 0.8.4/JAVA_16; its Fabric development
+fixture also declares Java 16. The shared production fixture uses streaming SHA256
+formatting and the older public Gson reader API supported by Gson 2.8.0.
+Both named clients and installed Forge 37.1.1 passed with identical visible
+[captures](evidence/1.17.1-chat.png); see the [runtime hash](evidence/1.17.1-runtime.json),
+[verification](evidence/1.17.1-verification.json) and [recipe](mc1171-production-smoke/README.md).
+The original production run is bound to unchanged main and fixture hashes after
+the development-only metadata repair. A fresh rebuilt 1.18 production fixture
+passed with the original main and capture hashes. Complete actual preclient and
+postexecution input vectors are published with the evidence. The older GUI record
+and chat-only capability limits remain unchanged; this establishes exact 1.17.1,
+not an earlier Minecraft compatibility floor.

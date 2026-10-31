@@ -1,5 +1,5 @@
 {
-  "status": "RUNTIME_VERIFIED_PRIVATE_PENDING_PARENT_ACCEPTANCE_FINAL_REVIEW_AND_CI",
+  "status": "RUNTIME_VERIFIED_PENDING_INDEPENDENT_FINAL_REVIEW_AND_CI",
   "minecraft": "1.17.1",
   "forge": "1.17.1-37.1.1",
   "forge_installer_sha1": "356db842e0f316d37f566dfa8e0742230c36b094",
@@ -15,7 +15,7 @@
     "named_tree": "af36366d960d234db6e66fd7a98b1fce19e40911",
     "production_reused_by_exact_unchanged_main_and_fixture_SHA256": true,
     "production_reuse_boundary": "Only target named Fabric fixture java>=17 to >=16 metadata repair plus checker/README; no post-repair production run is claimed. ProductionProbe/production JSONs/artifacts unchanged; fabric.mod.json excluded from production fixture.",
-    "documentation_boundary": "This later private docs/evidence commit was not run. Executed actual110-path inventories below are unchanged exported bytes; only the selected private README is edited afterward, no runtime Java/resource/build/script input changes."
+    "documentation_boundary": "This later docs/evidence commit was not run. Executed actual110-path inventories below are unchanged exported bytes; only the selected README is edited afterward, no runtime Java/resource/build/script input changes."
   },
   "selected_Java_counts": {
     "production": 8,
@@ -240,5 +240,5 @@
     "Native GUIComponent/list/ID/time/source/style proof; no GUI-attached signature/tag or transport preservation claim",
     "No client run claimed for later documentation/main integration HEAD; parent final review/CI/publication pending"
   ],
-  "publication": "Private implementation checkpoint only; no push/PR/watch/support promotion"
+  "publication": "Prepared for exact-version chat review; required CI and independent final reviews remain merge gates."
 }
