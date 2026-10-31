@@ -204,6 +204,9 @@ def contract = tasks.register('verifyForgeNativeChatContract') {
     }
 }
 deriveGame.configure { dependsOn(contract) }
+// Inspect declared provider dependencies before producer input finalization.
+requirePrepared.configure { dependsOn(contract) }
+compileTool.configure { dependsOn(contract) }
 
 def hasGameClass = { File root ->
     if (root.isDirectory()) { return new File(root, 'net/minecraft/client/gui/components/ChatComponent.class').isFile() }
@@ -229,6 +232,19 @@ def binding = tasks.register('verifyForgeNativeChatRunBinding') {
     doLast {
         def run = tasks.named('runClient').get()
         checkRunContract(run)
+        def describe = { FileCollection collection ->
+            def roots = collection.files.toList()
+            [from: collection instanceof ConfigurableFileCollection
+                    ? collection.from.collect { [type: it.class.name, value: it.toString()] } : [],
+             paths: roots*.canonicalPath,
+             game_matches: roots.count { it.canonicalFile == originalGame.get().canonicalFile },
+             chat_owners: roots.findAll { hasGameClass(it) }*.canonicalPath]
+        }
+        def diagnostic = parityDir.get().file('run-snapshot-diagnostic.json').asFile
+        diagnostic.parentFile.mkdirs()
+        diagnostic.text = JsonOutput.prettyPrint(JsonOutput.toJson([
+            original_minecraft: describe(originalMinecraft), original_runtime: describe(originalRuntime),
+            configured_minecraft: describe(run.getMinecraftClasspath()), configured_runtime: describe(run.getRuntimeClasspath())])) + '\n'
         def expectedMinecraft = replaceGame(originalMinecraft)
         def expectedRuntime = replaceGame(originalRuntime)
         if (run.getMinecraftClasspath().files.toList() != expectedMinecraft
