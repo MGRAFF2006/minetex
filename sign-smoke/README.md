@@ -1,8 +1,10 @@
 # Latest sign implementation checkpoint
 
 This is development verification for Minecraft 26.3 only. Both real Fabric and
-Forge clients compiled and passed the local runtime assertions below. Parent
-integration, independent final review and CI remain pending; this checkpoint
+Forge clients compiled and passed the local runtime assertions below. Main
+source integration is complete; independent final review and CI remain pending.
+The [integration binding](../assets/signs/26.3/integration/README.md) distinguishes
+static source identity from actual client execution. This checkpoint
 does not establish released support or general world readability. The single
 full compute window and the authorized narrow reload follow-up both ended with
 their sandbox stopped.

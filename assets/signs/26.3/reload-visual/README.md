@@ -3,7 +3,9 @@
 Both real 26.3 clients now visibly show fitting sign math after the native
 forced-Unicode/`de_de` resource reload. The two old sky/ground images remain
 rejected controls with their original hashes. Parent integration, independent
-final review and CI are still pending; no release/backport claim is added.
+final review and CI were still pending at this runtime checkpoint; no
+release/backport claim is added. The later [source-only main integration](../integration/README.md)
+preserves the tested inputs and is recorded separately.
 
 Runtime source: `cdca08557a02d4dacad499614f0b8ed6b030503e`, a normal descendant
 of preserved `e7d4735e493b271d79109169852e94aaf25c2714`. Changes are confined to

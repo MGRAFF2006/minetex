@@ -180,12 +180,14 @@ this existing limit: page math stays bounded, but navigation controls are
 offscreen. This slice retains those controls and does not promise navigation
 at every GUI scale.
 
-### Sign implementation checkpoint (26.3, pending integration and review)
+### Sign implementation checkpoint (26.3, pending review and CI)
 
 The latest-only source now renders bounded inline math on both faces of
 standing, wall, ceiling-hanging and wall-hanging signs. This remains an
-implementation checkpoint pending parent integration, independent final review
-and CI. [The fixture contract and local evidence](sign-smoke/README.md) describe
+implementation checkpoint pending independent final review and CI.
+[Source-only main integration](assets/signs/26.3/integration/README.md) preserves
+the exact runtime-tested latest inputs; it adds no merged-head runtime claim.
+[The fixture contract and local evidence](sign-smoke/README.md) describe
 the tested behavior and follow-up visual proof; it is not a new release claim.
 
 Math retains its 16-pixel profile. Only exactly empty selected source rows donate

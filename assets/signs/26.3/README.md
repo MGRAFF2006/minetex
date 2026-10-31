@@ -1,7 +1,10 @@
 # 26.3 sign implementation evidence
 
-This checkpoint records local implementation verification, with parent main
-integration, independent final review and CI still pending. It makes no released
+This checkpoint records local implementation verification. Main source
+integration is now complete; independent final review and CI remain pending.
+The [static integration record](integration/README.md) binds unchanged selected
+inputs to the earlier runtime proofs without claiming another client run.
+This makes no released
 support or backport claim. [Display/lifetime contracts and recipes](../../../sign-smoke/README.md)
 describe the exact scope. The original post-reload visual gap below was closed
 by a separate [targeted fixture follow-up](reload-visual/README.md); the original
