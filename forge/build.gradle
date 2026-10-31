@@ -39,6 +39,10 @@ minecraft {
             args '--mixin.config=minetex.mixins.json'
         }
         register('client') {
+            if (rootProject.minecraft_version == '1.18.2') {
+                // BootstrapLauncher 1.0.0 has public main in a non-exported package.
+                jvmArgs '--add-exports=cpw.mods.bootstraplauncher/cpw.mods.bootstraplauncher=ALL-UNNAMED'
+            }
             if (project.hasProperty('smoke')) {
                 args '--mixin.config=minetex-smoke.mixins.json'
                 args '--width', '1280', '--height', '720'
