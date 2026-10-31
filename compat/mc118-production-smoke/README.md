@@ -1,11 +1,11 @@
-# Private Minecraft 1.18 chat proof
+# Minecraft 1.18 chat proof
 
 Exact Forge 38.0.17 / Java 17, Fabric named, Forge named and genuine installed
 Forge production/SRG clients passed, including the full version verifier. All
 three 1280×720 captures were individually inspected and are byte-identical.
 The [capture](../evidence/1.18-chat.png), [verification record](../evidence/1.18-verification.json)
-and [actual loaded-ModFile report](../evidence/1.18-runtime.json) describe this
-private result. Parent acceptance, final independent review and CI remain pending.
+and [actual loaded-ModFile report](../evidence/1.18-runtime.json) describe the recorded
+runtime result. Final independent review and CI remain separate merge gates.
 
 Executed code: `d0217abb44179929f21816d0063b1c074addcc7e`, tree
 `70c1a0fa03854610a6f2e9526973b9914d8dcd1d`. This documentation is a later

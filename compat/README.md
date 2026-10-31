@@ -28,6 +28,7 @@
 | 1.19 | 17 | Build and client verified | Build, repaired named client and packaged SRG client verified (41.1.0) |
 | 1.18.2 | 17 | Build and client verified | Build, named client and packaged SRG client verified (40.3.12) |
 | 1.18.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (39.1.2) |
+| 1.18 | 17 | Build and client verified | Build, named client and packaged SRG client verified (38.0.17) |
 
 Verified on 2026-10-30 and 2026-10-31 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
@@ -233,3 +234,15 @@ vendor arguments and seven-module path. [Resolved height parity](evidence/1.18.1
 passes without the 1.19 repair. The older native record/Options capability limits
 are the same as 1.18.2. Main integration is [statically bound](evidence/1.18.1-integration.json)
 to the tested inputs; it is not a fresh merged-head client run.
+
+Minecraft 1.18 reuses the same selected Java and adds exact metadata. Both named
+clients and installed Forge 38.0.17 passed with identical visible
+[captures](evidence/1.18-chat.png); see the [runtime hash](evidence/1.18-runtime.json),
+[verification](evidence/1.18-verification.json) and [recipe](mc118-production-smoke/README.md).
+The exact client-only Bootstrap export is independently proved for its older
+0.1.17 launcher. A corrected preparation guard rejects kernel-kill footers and
+missing/invalid configured source archives. The single corrective preparation
+passed on 16 GiB with the original JVM heaps after an 8 GiB kernel OOM.
+The final full remote inventory file was not exported; actual prebuild hashes,
+postexecution attestations and separately labeled local expected bindings remain
+available. This evidence limit is retained explicitly for final review and CI.

@@ -1,5 +1,5 @@
 {
-  "status": "PRIVATE_RUNTIME_VERIFIED_WITH_EXPLICIT_FINAL_INVENTORY_EXPORT_GAP; parent final acceptance/review/CI/publication pending",
+  "status": "RUNTIME_VERIFIED_PENDING_FINAL_REVIEW_AND_CI",
   "minecraft": "1.18",
   "forge": "1.18-38.0.17",
   "forge_installer_sha1": "7dadd12a1654d801fe1d3ad810b3a9f8228a7e57",
@@ -216,5 +216,6 @@
   ],
   "final_independent_review": "Parent-owned pending exactdocumentationHEAD",
   "CI": "Not run for private1.18 target",
-  "publication": "No push/PR/watch/support promotion by implementation child"
+  "publication": "No push/PR/watch/support promotion by implementation child",
+  "publication_scope": "Exact 1.18 chat layer, stacked on verified 1.18.1; full final remote inventory export gap remains explicit. No older floor, GUI-signature/tag, transport, legacy book/sign or merged-main runtime claim."
 }
