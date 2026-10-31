@@ -262,8 +262,8 @@ filesystem-identity checks before validate/extract/derive cleanup, and a Gradle
 installation/output namespace guard before the earliest contract report or
 stale-report cleanup. It rejects input aliases inside the generated tree too.
 
-The real helper CLI now preserves every input across ten additional extract/
-validate overlap cases. Five cases execute the actual production Gradle guard
+The real helper CLI now preserves every input across twelve additional extract/
+validate overlap cases. Six cases execute the actual production Gradle guard
 closure, including nested roots, symlinks and a hardlinked report; disjoint
 roots pass. Existing stale-output cleanup, 96 vectors, preservation, four
 derive alias cases and the published getter/syntax checks pass unchanged.
@@ -271,3 +271,8 @@ These are fresh local JDK17/cache-only checks. The seven game runs above were
 not repeated after this fail-closed safety guard; production/fixture Java and
 method-graft behavior are unchanged. Independent final review and CI must cover
 the descendant that contains this correction.
+
+A follow-up review reproduced a symlink-plus-`..` bypass in the initial guard.
+The helper now resolves the existing original path before interpreting parent
+segments; an unresolved tail containing `..` fails before cleanup. CLI and
+Gradle guard cases explicitly retain both prepared inputs across this path.

@@ -47,10 +47,16 @@ public final class ForgeNativeChatParity {
     static String sha256(byte[] bytes) throws Exception { return digest(bytes, "SHA-256"); }
 
     static Path canonicalPath(Path path) throws IOException {
-        Path absolute = path.toAbsolutePath().normalize();
+        // Resolve existing symlinks before interpreting '..': lexical normalization
+        // first can point the guard somewhere other than recursive cleanup.
+        Path absolute = path.toAbsolutePath();
         Path existing = absolute;
         while (!Files.exists(existing, LinkOption.NOFOLLOW_LINKS)) existing = existing.getParent();
-        return existing.toRealPath().resolve(existing.relativize(absolute)).normalize();
+        Path resolved = existing.toRealPath();
+        if (existing.equals(absolute)) return resolved;
+        Path tail = absolute.subpath(existing.getNameCount(), absolute.getNameCount());
+        for (Path part : tail) require(!part.toString().equals(".."), "Unresolved parent traversal in parity path");
+        return resolved.resolve(tail).normalize();
     }
 
     static void protectInputs(List<Path> inputs, List<Path> generated) throws IOException {

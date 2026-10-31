@@ -205,11 +205,16 @@ public class PublishedGetterContract {
   Files.delete(hardlink); Path childAlias = output.resolve("donor-classes"); Files.createSymbolicLink(childAlias, installation);
   try { guard.call(installation.toFile(), output.toFile()); throw new AssertionError("Nested alias accepted"); }
   catch (org.gradle.api.GradleException expected) { rejected++; }
-  if (!Files.readString(version).equals("preserve version") || rejected != 5) throw new AssertionError("Guard changed input");
+  Files.delete(childAlias);
+  Path nested = installation.resolve("nested"); Files.createDirectories(nested);
+  Files.createSymbolicLink(childAlias, nested);
+  try { guard.call(installation.toFile(), childAlias.resolve("..").toFile()); throw new AssertionError("Symlink dotdot accepted"); }
+  catch (org.gradle.api.GradleException expected) { rejected++; }
+  if (!Files.readString(version).equals("preserve version") || rejected != 6) throw new AssertionError("Guard changed input");
   try (var paths = Files.walk(temporary)) {
    for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList()) Files.delete(path);
   }
-  System.out.println("PASS: actual production Gradle namespace closure rejects five overlaps; disjoint input accepted");
+  System.out.println("PASS: actual production Gradle namespace closure rejects six overlaps; disjoint input accepted");
   System.out.println("PASS: published FG7.0.29 getter signatures and parity Gradle syntax (not a loaded FG task)");
  }
 }
@@ -320,10 +325,17 @@ public class AccessMutation { public static void main(String[] a) throws Excepti
         # Recursive class cleanup and report cleanup must never encompass inputs.
         overlap_cases = 0
         for kind in ('nested-install', 'classes-alias', 'mapping-in-classes',
-                     'mapping-input-in-classes', 'report-is-version', 'hash-is-mapping'):
+                     'mapping-input-in-classes', 'report-is-version', 'hash-is-mapping',
+                     'symlink-dotdot-classes'):
             case = root / ('overlap-' + kind)
             classes = case / 'classes'
             installation = classes / 'official' if kind == 'nested-install' else case / 'official'
+            if kind == 'symlink-dotdot-classes':
+                installation = case / 'real/official'
+                (case / 'real/nested').mkdir(parents=True)
+                (case / 'aliases').mkdir()
+                (case / 'aliases/link').symlink_to(case / 'real/nested', target_is_directory=True)
+                classes = case / 'aliases/link/..'
             version = write(installation, 'versions/1.19/1.19.json', 'preserve version')
             client = write(installation, 'versions/1.19/1.19.jar', 'preserve client')
             mapping = write(case, 'mapping.srg', 'preserve converted mapping')
@@ -347,7 +359,7 @@ public class AccessMutation { public static void main(String[] a) throws Excepti
             for path, before in protected_inputs.items():
                 assert path.is_file() and path.read_bytes() == before, ('Extraction deleted input', kind, path)
             overlap_cases += 1
-        for kind in ('direct', 'parent-alias', 'hardlink', 'input-symlink'):
+        for kind in ('direct', 'parent-alias', 'hardlink', 'input-symlink', 'symlink-dotdot-report'):
             case = root / ('validate-overlap-' + kind)
             version = write(case, 'official/versions/1.19/1.19.json', 'preserve version')
             client = write(case, 'official/versions/1.19/1.19.jar', 'preserve client')
@@ -363,6 +375,11 @@ public class AccessMutation { public static void main(String[] a) throws Excepti
                 proof = write(case, 'external-version.json', version.read_text())
                 version.unlink()
                 version.symlink_to(proof)
+            elif kind == 'symlink-dotdot-report':
+                (version.parent / 'nested').mkdir()
+                (case / 'aliases').mkdir()
+                (case / 'aliases/link').symlink_to(version.parent / 'nested', target_is_directory=True)
+                proof = case / 'aliases/link/..' / version.name
             protected_inputs = {path: path.read_bytes() for path in (version, client, proof)}
             failure = subprocess.run([*command, 'ForgeNativeChatParity', 'validate', str(case / 'official'), str(proof)],
                                      capture_output=True, text=True)

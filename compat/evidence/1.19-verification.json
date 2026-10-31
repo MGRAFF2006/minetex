@@ -134,8 +134,8 @@
   "post_runtime_safety_correction": {
     "scope": "Reject overlapping prepared inputs and generated paths before all cleanup/report writes. Production/fixture Java and method-graft behavior unchanged.",
     "fresh_local_checks": {
-      "extract_validate_input_overlap_cases": 10,
-      "actual_production_gradle_namespace_cases": 5,
+      "extract_validate_input_overlap_cases": 12,
+      "actual_production_gradle_namespace_cases": 6,
       "synthetic_vectors": 96,
       "derive_alias_cases": 4,
       "untouched_raw_methods": 4,
