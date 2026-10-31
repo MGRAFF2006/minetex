@@ -72,3 +72,14 @@ installed SRG input and prepared named getter, including 11 member occurrences
 (seven unique identities). The record pins both input JAR/class hashes, mapping
 hash and selected mapping rows. This is not a post-Mixin runtime class dump or a
 new client run; genuine installed-client proof is recorded separately above.
+
+## Accepted-main integration
+
+The layer normally merged accepted main `d7a6718` after the sign and 1.19 PRs
+landed. [Source bindings](../evidence/1.18.2-integration.json) recheck every
+selected Java/resource input and the complete frozen input inventory. Only the
+Fabric/Forge build files differ from the tested input bytes: latest26.3-only
+sign fixture branches and exclusions were added; the 1.18.2 branches remain
+unchanged. Current main's sign/book/common/core/document/helper trees are
+retained exactly. This static integration check is separate from the recorded
+client runs; no merged-head build or game run is claimed.

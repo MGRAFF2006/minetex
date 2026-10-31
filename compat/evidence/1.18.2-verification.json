@@ -150,7 +150,7 @@
     "frozen_input_inventory_sha256": "dfb7ce199ad73056d7a14ebe85f5c9d557c3cf78e0f9c608a318c3e0ea94c456",
     "runtime_input_paths": 64,
     "frozen_owner_checkpoint": "fb1c1d201764d7fc4af418e6b9ba7c0f6e858cf2",
-    "after_runtime_delta": "Documentation/evidence and one test EOF trim; actual34case hook probe rerun. All executed Java/resources/core/loader/root inputs identical."
+    "after_runtime_delta": "Through2879499: docs/evidence and one test EOF trim only. Later main integration is classified separately: selected Java/resources unchanged, loader build files gain inactive latest-only sign wiring."
   },
   "post_runtime_read_only_height_followup": {
     "record": "1.18.2-height-parity.json",
@@ -164,5 +164,17 @@
     "earlier_report_limit": "The original installed-height comparator stripped constant-pool references/comments, proving shape only. Its report and bundle are retained unchanged.",
     "game_or_artifact_rewrites": false,
     "extra_client_runs": false
+  },
+  "source_only_integration": {
+    "record": "1.18.2-integration.json",
+    "main": "d7a6718f2fca8f375f3803e3aad06024083b163b",
+    "source_merge_head": "dcfe357ecd9d967b4860d0301a07c7c9e29d84c6",
+    "selected_java_resources_unchanged": true,
+    "different_full_input_files": [
+      "fabric/build.gradle",
+      "forge/build.gradle"
+    ],
+    "difference_scope": "Inactive latest26.3 signSmoke wiring and exclusions; no1182 branch/output change inferred from inspected guards",
+    "new_merged_head_build_or_clients": false
   }
 }

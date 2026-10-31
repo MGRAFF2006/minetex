@@ -1,0 +1,11 @@
+case=wall-hanging-fit-unlit-front-2m
+camera=(4.5, 8.30499988079071, 8.573)
+proseSize=native
+face=0 row=0 x=-14.0 y=-18.0 bounds=ScreenRectangle[position=ScreenPosition[x=-14, y=-18], width=32, height=8] formulas=[] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true
+face=0 row=1 x=-12.0 y=-5.0 bounds=ScreenRectangle[position=ScreenPosition[x=-12, y=-9], width=23, height=16] formulas=[Glyph[left=-12.0, top=-9.0, right=10.303032, bottom=7.0]] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true
+face=0 row=2 x=0.0 y=7.0 bounds=null formulas=[] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true
+face=0 row=3 x=0.0 y=13.0 bounds=null formulas=[] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true
+face=1 row=0 x=-11.0 y=-18.0 bounds=ScreenRectangle[position=ScreenPosition[x=-11, y=-18], width=26, height=8] formulas=[] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true
+face=1 row=1 x=-12.0 y=-5.0 bounds=ScreenRectangle[position=ScreenPosition[x=-12, y=-9], width=23, height=16] formulas=[Glyph[left=-12.0, top=-9.0, right=10.303032, bottom=7.0]] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true
+face=1 row=2 x=0.0 y=7.0 bounds=null formulas=[] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true
+face=1 row=3 x=0.0 y=13.0 bounds=null formulas=[] color=-10066330 light=15728640 outline=0 nativeLight=15728640 nativeOutline=true

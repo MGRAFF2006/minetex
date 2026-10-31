@@ -1,0 +1,23 @@
+{
+  "scope": "actual-runtime-lifetime",
+  "cycles": 129,
+  "native_texture_ids": 128,
+  "byte_refusal_before_count": 64,
+  "byte_refusal_before_bytes": 8328256,
+  "byte_refusal_candidate_bytes": 132620,
+  "gates": [
+    "actual-native-world-font-warmed",
+    "queued-FCS-retired-before-native-preparation-same-view-then-real-frame-drain",
+    "128-entry-admission-cap-retired-font-lookup-pending-gate-and-real-frame-drain",
+    "8MiB-byte-cap-refusal-before128-count-and-actual-frame-drain",
+    "129-real-world-render-retire-cycles-one-world-finite-native-texture-slots",
+    "active-font-language-reload-native-render-same-font-view-bounded-glyphs",
+    "actual-successful-six-face-panorama-retains-until-next-completed-frame",
+    "caught-native-panorama-failure-retains-queued-font-and-view-across-title-forced-frame",
+    "poisoned-font-and-view-retained-through-actual-resource-reload",
+    "poisoned-font-and-view-retained-through-actual-disconnect",
+    "poison-and-admission-block-survive-actual-world-replacement",
+    "awaiting-actual-renderer-and-texture-manager-shutdown-no-PASS-yet",
+    "actual-shutdown-after-both-renderers-released-all-poisoned-fonts-and-views"
+  ]
+}

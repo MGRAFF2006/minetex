@@ -22,6 +22,10 @@ public final class FormulaText {
         return render(original, source -> FormulaGlyphs.registerBook(source, maxFormulaWidth));
     }
 
+    public static FormattedText renderSign(FormattedText original, int maxFormulaWidth) {
+        return render(original, source -> FormulaGlyphs.registerSign(source, maxFormulaWidth));
+    }
+
     private static FormattedText render(FormattedText original,
             Function<String, Optional<FontDescription>> register) {
         MutableComponent result = Component.empty();

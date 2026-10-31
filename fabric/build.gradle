@@ -131,3 +131,29 @@ if (project.hasProperty('inlineSmoke') && rootProject.minecraft_version == '26.3
         }
     }
 }
+
+// Separate latest-only world-sign fixture; production metadata remains unchanged.
+if (project.hasProperty('signSmoke') && rootProject.minecraft_version == '26.3') {
+    sourceSets {
+        signSmoke {
+            java.srcDir rootProject.file('sign-smoke/src/main/java')
+            resources.srcDir rootProject.file('sign-smoke/src/main/resources')
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    loom {
+        mods {
+            minetex { sourceSet sourceSets.main }
+            'minetex-sign-smoke' { sourceSet sourceSets.signSmoke }
+        }
+        runs {
+            client {
+                source sourceSets.signSmoke
+                runDir 'run/sign-smoke-26.3'
+                programArgs '--width', '1280', '--height', '720'
+                vmArg "-Dminetex.signSmoke.screenshot=${rootProject.file('build/sign-smoke/26.3/fabric.png')}"
+            }
+        }
+    }
+}
