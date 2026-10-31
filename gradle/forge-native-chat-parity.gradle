@@ -215,7 +215,7 @@ def replaceGame = { FileCollection original ->
     def game = originalGame.get().canonicalFile
     if (roots.count { it.canonicalFile == game } != 1
             || roots.findAll { hasGameClass(it) }.collect { it.canonicalFile } != [game]) {
-        throw new GradleException('Expected the one proven Forge game root in each original run collection')
+        throw new GradleException("Expected the one proven Forge game root in each original run collection; expected=${game}; roots=${roots*.canonicalPath}")
     }
     roots.collect { it.canonicalFile == game ? derivedGame.get().asFile : it }
 }
