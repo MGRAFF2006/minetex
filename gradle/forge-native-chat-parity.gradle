@@ -106,7 +106,8 @@ def donorJar = tasks.register('prepareForgeNativeChatDonor', Jar) {
 }
 // The public extension's classes(...) automatically adds its task to assemble.
 // Register the public pinned task directly so a normal build never needs input.
-def remappedDonor = tasks.register('renameForgeNativeChatDonor', renameJarType, renamer) {
+def remappedDonor = tasks.register('renameForgeNativeChatDonor', renameJarType, renamer)
+remappedDonor.configure {
     from(donorJar)
     reverse = true
     mappings minecraft.dependency.toObf
