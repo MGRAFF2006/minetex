@@ -1,0 +1,26 @@
+{
+  "scope": "DOC_EVIDENCE_ONLY_DESCENDANT_NOT_EXECUTED",
+  "executed_named_head": "1bd443d6d88ba9a63cc3d42bba87c73a6c5ae70e",
+  "executed_production_head": "289b64c49d9389b8eeae696f67496b31500873e7",
+  "actual_remote_inventory": "1.17.1-input-inventory.json",
+  "actual_remote_inventory_sha256": "9fb1643eadd81f3971acf7baa06bbb312e1f5ab9dd7f9b5161126fde3da98624",
+  "actual_postexecution_vector": "1.17.1-postexecution-inputs.json",
+  "actual_postexecution_vector_sha256": "7067ef890ab7d79570674a41f3fbb3a2f26e3abbceb78d4424818008a2f3d9f2",
+  "repository_inputs": 110,
+  "unchanged_executed_inputs": 109,
+  "doc_only_changes": {
+    "compat/mc1171-production-smoke/README.md": {
+      "executed": {
+        "bytes": 9058,
+        "sha256": "1cd77a2b87918b75799e574d6e6d52d6fedacb85a216990c0dae3e916638c187"
+      },
+      "local_documentation": {
+        "bytes": 8911,
+        "sha256": "356819212b8394236fec8ffff49aa7ee01deeb88cb83e098d957550e3150ec2b"
+      }
+    }
+  },
+  "new_evidence_files": "New targetPNG/runtime/verification/actualinventory copies and this attestation; outside runtime input selection",
+  "local_docs_vector_sha256": "622c6f1edc9ae5096381d83c5c743dce9de264e7ad4851cd76599ed6f6bdf904",
+  "local_docs_vector_scope": "Local source checker output, not a replacement for actual executed remote inventory"
+}

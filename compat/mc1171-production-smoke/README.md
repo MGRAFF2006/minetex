@@ -1,43 +1,144 @@
-# Private Minecraft 1.17.1 source candidate
+# Private Minecraft 1.17.1 chat proof
 
-**Private target; full named/runtime acceptance remains pending.** Normal build/native/AP gates and genuine installed production passed at `289b64c49d9389b8eeae696f67496b31500873e7`. Fabric rejected the inherited development fixture Java>=17 metadata before Minecraft startup; the target-only resource repair below awaits its authorized warm named proof. No post-repair production run is claimed. This private layer descends from audit `a8359aef593ce8fff3185631b796b1596816c0e5` / published1.18 base936c808. No published/frozen head, untracked prototype, backing symlink or accepted image is changed. The separate parent-authorized compute window is recorded by its own receipts; this document grants no new compute, push, PR or watch.
+Exact Forge **37.1.1**, real compiler/client **Temurin16.0.2+7**, Gson **2.8.0**:
+normal build, genuine installed production/SRG, Fabric named, Forge named and the
+full version verifier passed. All three 1280×720 captures were individually
+inspected and are byte-identical. This is a private handoff pending the parent's
+acceptance, independent final review, CI and publication; it grants no new compute.
 
-Exact provisional target is Minecraft **1.17.1**, Forge **1.17.1-37.1.1**, client/compiler **Java16**. Installer SHA1 **356db842e0f316d37f566dfa8e0742230c36b094** agrees between the official page and independent sidecar; [source audit](../audits/1.17.1/README.md) records provenance. Declared MCP1.17.1-20210706.113038 uses FF1.5.498.12 and Vignette0.2.0.10. No tools, installer, JDK or game binaries were downloaded here.
+See the [capture](../evidence/1.17.1-chat.png),
+[verification record](../evidence/1.17.1-verification.json),
+[actual loaded-ModFile report](../evidence/1.17.1-runtime.json),
+[actual preclient inventory](../evidence/1.17.1-input-inventory.json) and
+[actual postexecution inventory](../evidence/1.17.1-postexecution-inputs.json).
 
-The fresh resource-only roots `mc1171-config`, `mc1171-smoke` and `mc1171-production-smoke` override three Mixin JSONs (JAVA_16/minVersion0.8.4), exact fixture TOML, expected-target JSON, and development Fabric metadata with ONLY depends.java changed from >=17 to >=16. Minecraft remains the original wildcard and every other development metadata value is preserved. This development fixture is excluded from distributed artifacts and is not a Minecraft support-range declaration. Every other Mixin value, client list, required/defaultRequire and refmap is preserved. The catalog is a private provisional entry. Two existing Forge composite-module predicates append exact1.17.1. After the independently verified actual Java16 launcher probe and parent commit289b, the Bootstrap client export allowlist is exact1.18.2/1.18.1/1.18/1.17.1; the native1.19 development repair remains exact1.19. Resource-pack format remains derived by the existing helper from the actual resolved target's version.json, not guessed here.
+## Executed source and the metadata failure
 
-Production8 and named19 selected Java files are byte-identical to the audit base. Production-fixture21 differs in just the existing shared `ProductionProbe`: remove Java17 HexFormat and encode each actual SHA256 digest byte as two lowercase nibbles; replace static JsonParser.parseReader with the old public instance parse(Reader). Streaming, actual physical ModFile lookup/hash, expected schema/type checks, exceptions and all native assertions remain unchanged. No new Java overlay, copied Probe, helper framework, renderer/core/common/Harness/Bounds/collector edit, global classpath/dependency force or GameVersion workaround.
+Normal preparation used `41accfa2056ee880dff3ac95e9e3efd380d4161d`.
+Genuine installed production passed at root launcher commit
+`289b64c49d9389b8eeae696f67496b31500873e7`. The first Fabric loader then rejected
+its development fixture's inherited Java>=17 requirement before Minecraft startup.
+The production result and the entire loader RED, commands and processed metadata
+were retained before the next attempt.
 
-## Offline proof and reproducible recipes
+Parent-approved commit `1bd443d6d88ba9a63cc3d42bba87c73a6c5ae70e` adds a target-only
+Fabric fixture metadata copy with **only depends.java >=17 changed to >=16**.
+Minecraft remains the original wildcard; every other field is identical. The
+source check verifies the complete clone and selected path. This fixture is not
+shipped and its wildcard is not a Minecraft compatibility-range declaration.
+One warm resource/AP refresh and one named/full-verifier attempt passed.
+All three JAR hashes and completed MCP/FF hashes remained unchanged.
 
-Run only with an existing local JDK17 and cached Gson; all generated classes, stubs and files live under `/tmp`:
+The earlier production PASS is reused by exact main/production-fixture byte hashes,
+not presented as a post-fix production run. That Fabric resource is absent from the
+production JAR. Named/full-verifier source is `1bd443d`, tree
+`af36366d960d234db6e66fd7a98b1fce19e40911`. This README and evidence are a later
+documentation-only change: no client run is claimed for the later documentation
+HEAD. Of the 110 executed repository inputs, only this README changes afterward.
+
+## Scope and actual gates
+
+Production8 and named19 selected Java files remain byte-identical to the accepted
+1.18 family. Production-fixture21 changes only the existing ProductionProbe:
+replace Java17 HexFormat inside its streaming physical-file SHA256 method with
+two lowercase nibbles per byte, and use the legacy public JsonParser.parse(Reader).
+There is no renderer, parser, core, Harness, Bounds, collector or common API edit.
+Exact target resources select JAVA_16/minVersion0.8.4 and real resolved pack format7;
+selected resource counts remain1/2/5. Two existing grouped-module predicates and
+the separately proved public client Bootstrap package export select exact1.17.1.
+The native1.19 development repair remains exact1.19.
+
+Actual JDK16/Gson2.8.0 tests exercised the whole changed Probe's private hash/parser
+methods: five physical-file cases, two I/O errors and19 parser/resource cases.
+External native calls are fail-on-call stubs in that focused test; the real
+GameVersion.getId ABI, native compilation and installed production were separately
+verified. Earlier host JDK17/Gson2.14 old/new comparisons are source-preparation
+proof, not substituted for the old-runtime checks.
+
+ONE cold normal build passed in7m30s, with clean complete FF1.5.498.12 internal log,
+valid nested source ZIP, positive completion guard and seven guard tests. Main and
+fixture AP/refmaps/SRG/critical references, metadata, exact core/math/fonts, notices
+and fixture exclusion passed. Core tests were UP-TO-DATE, not freshly rerun.
+
+Native vanilla, prepared named Forge and genuine installed SRG are distinct stages.
+The retained height proof compares complete resolved owner/name/descriptor,
+opcodes/non-CP operands/constants/canonical branches using actual selected mapping
+rows. Genuine per-class origin follows the actual changed FML handler and pinned
+SecureJar/UnionFS ordered path/filter resolution, not a base-first assumption.
+Initial versus reload Consumer wiring, Util success/error branches, original-first
+exactly-once/noCatch semantics and later reload exclusion passed static review.
+The independent review had one missing BootstrapMethods filter binding; the parent
+closed it with a separate actual class/JAR/hash supplement. Wrapper35 is an actual
+source/stub probe, not proof of native weaving by itself.
+
+Actual three-mode clients subsequently passed natural TitleScreen/loading-error
+and native weaving guards; raw native-list equality, original Component/source/
+style/ID73/time, fresh replacement and rescale; original Options identity/values;
+plain/formula/clear pagination at0/.5/1; focused style lookup; native draw geometry,
+viewport, wrapping/GUI rescale and clear/font cleanup. This GUI record has no stored
+signature/tag attachment: there is no GUI-attachment or network transport claim.
+Chat only; legacy books/signs/documents were not exercised.
+
+The launcher probe used actual Java16/Slime0.2.1/Bootstrap0.1.17 topology. Ordinary
+lookup failed for an unexported BOOT module and passed with only the narrow package
+export while IMPL_LOOKUP stayed inaccessible. Bootstrap.main and the returned
+handle were never invoked. Final smoke/normal captures retained the target's ten
+vendor arguments/seven modules;1.18/1.18.1/1.18.2 positive and1.19 negative captures
+also passed. The temporary capture provider was absent from real clients.
+
+## Required affected regression
+
+The shared Probe was rebuilt and run in **fresh1.18 genuine installed production
+only**, on Java17 with default JAVA_17 resources. Main SHA256 remained
+`7179e1a1eb7fdcac256a4111b8c54854e23a19251c4d60245518b08fb35bf2ed`;
+new fixture SHA256 is
+`f6dc9ad9e898000c688f11d67980dcec31c4da4536e69b9b9b577cc15959262a`.
+Its individually inspected PNG matches the frozen1.18 baseline
+`993e7b276e9146f1b96d9b05c5e762f6fd20fac2453903a5c0b14dd87f9f9854`.
+No1.18 named or unrelated newer game suite was run.
+
+## Recipes and complete export
+
+The immutable owned bundle is
+`/tmp/minetex-1171-execution/1171-final-export.tgz`, SHA256
+`5581cacc24a7a7311c4496085c7d030f4f41691a51f8d5b528be44d87dcbde8a`.
+Its241 payloads plus manifest were all retrieved and independently size/hash checked
+before sandbox stop. Manifest SHA256:
+`a76921f058f8190d54141f5faa65932ae87ec38660d6b692fab0f023d65d2358`.
+Extracted owned files are under `/tmp/minetex-1171-execution/final-export/`.
+
+This export includes the **actual full remote inventory bytes**, not local
+reconstruction: `final-input-inventory.json` contains110 repository inputs and45
+owned recipes; `postexecution-input-attestation.json` contains the same110 input
+hashes and46 final recipes. All110 matched actual local executed source before
+these docs edits. Postclient recipe changes are only exporter required-receipt
+checks and a new artifact/guard/inventory collector; no runtime input changed.
+All final recipe bytes, helper outputs and93 explicitly required nonempty files
+are present. A successful completion guard emits no output, so its unchanged empty
+log is accompanied by an actual exit/script-hash receipt. The old1.18 missing398f
+inventory remains explicitly unresolved; this target does not reconstruct it.
+
+Reproduction commands and their exact recipe bytes are in that bundle:
 
 ```sh
-python3 compat/mc1171-production-smoke/tests/test-production-probe.py \
-  --repo . --java-home /path/to/existing/jdk17 \
-  --gson /path/to/cached/gson-2.14.0.jar \
-  --out /tmp/minetex-1171-prep/production-probe.json
+# Actual local scope/overlay check; this is not a remote execution claim.
 python3 compat/mc1171-production-smoke/tests/check-source.py \
-  --repo . --expect-bootstrap-export --out /tmp/minetex-1171-prep/source-inventory.json
+  --repo . --expect-bootstrap-export --out /tmp/minetex-1171-local-inputs.json
+# On the authorized isolated target, with recorded JDK25 build / actual JDK16 toolchain:
+./gradlew build -Pminecraft_version=1.17.1 --max-workers=1 --no-daemon
+# Canonical retained recipes, executed serially after all closed gates:
+bash /home/user/artifacts/1171-execution/client-proof.sh  # original prodPASS + retained Fabric metadataRED
+bash /home/user/artifacts/1171-execution/metadata-warm-refresh.sh
+bash /home/user/artifacts/1171-execution/named-retry.sh   # verify-version.sh1.17.1; reuses bound production
+bash /home/user/artifacts/1171-execution/regression-118-production.sh
 ```
 
-The first test compiles and invokes the **actual whole old/new Probe's private methods**, with fail-on-call external game/Forge stubs. Old actual source rejects `--release16` because HexFormat is unavailable; old `--release17` and new `--release16` compile. Five physical-file hash cases include empty, abc, a leading-zero digest, all byte values and data across the8192-byte streaming boundary; missing-file and directory errors retain behavior. Nineteen parser/resource cases compare old/new results and exception classes/messages: valid/reordered input, missing/extra fields, wrong primitive/compound/null/root types, malformed/trailing JSON, absent resource, duplicate keys and schema-valid different/empty version strings. These last cases intentionally retain the existing parser/schema behavior; exact running target equality remains in the unchanged `verify` caller.
+The original900MiB Gradle/1GiB Mavenizer/4GiB FF heaps, CPU2/worker1 profile was
+measured from actual processes.227 samples retained scope/ancestor memory events,
+with observed job-scope peak6,621,253,632B and three post-child-exit samples; all
+observed scope events were zero. These measurements are not a capacity guarantee
+for other targets. No retry of the cold preparation or heap tuning occurred.
 
-Observed **PASS** under Temurin17.0.20.1+1 and cached Gson2.14.0. New class major60 proves Java16 API targeting, **not actual JDK16 execution**. Gson2.8.0 runtime and real game/Forge ABI were not exercised; external stubs are not native API proof. Those offline probes did not exercise native clients/weaving/AP/SRG or run core tests; later exact build/production receipts are separately scoped above. The normalized whole-Probe check permits only the two approved localized changes; the source test binds the exact catalog/resource/root diff and actual selected counts **8/19/21 Java +1/2/5 resources**.
-
-`check-source.py` writes the complete current **actual local** path/size/SHA vector for selected source/resources, core/tests, both loaders, root/Gradle/scripts, inherited probes and these owned tests. Its count is discovered, never assumed65. This is local preparation evidence, not an executed remote/final inventory. Regenerate after final files change and retain the actual output bytes.
-
-## Closed future gates and direct regression
-
-A separate parent execution checkpoint is required. No current native API or semantic assumption is accepted from source similarity:
-
-- Use actual JDK16 compiler/client and actual target Gson2.8.0 after recording declared/effective resolution; do not force Java17 or newer Gson. Verify external GameVersion.getId ABI. Actual Slime0.2.1 classfile minimum/Java16 execution is a gate, not assumed from its prior Java17 runs.
-- Normal public preparation/build zero, complete clean actual FF.12 log/archive and strengthened completion guard; main/fixture AP/refmaps/SRG/private critical references; package metadata, exact generated resource format, core/library/font bytes, notices and no fixture leaks. Do not generalize1.19 repair or compensate shipping code for incorrect prepared game data.
-- Positively establish genuine installed per-class JAR/class identity through actual path/filter/SecureJar/UnionFS resolution. Compare native vanilla, prepared named Forge and installed SRG complete getHeight owners/names/descriptors/opcodes/non-CP operands/constants/branches with actual mapping rows. No base-unique or constant-pool-shape shortcut.
-- Both actual native variants must prove initial-vs-later constructor/Consumer wiring and original-first per-instance/noCatch behavior, drawShadow arguments/return, old font boolean mode/matrix identity and native GUI caller pose. Natural Title/no LoadingErrorScreen remain authoritative runtime gates.
-- Positively match spacing3render+1style/untouchedheight, page0/.5/1 budgets and the same native nonzero-ID refresh deletion bug before reusing inherited correction. Preserve raw list equality, actual Component/ID73/time/source/style/fresh replacement/rescale, original Options values, focused style, viewport/wrapping/clear. GUI signature/tag attachment is absent from this fixture's native record; no transport claim or fabricated metadata.
-- Actual inherited five-path main/core/three-library group and complete317-entry byte oracle, wrapper35/viewport13/options/hooks receipts. Capture actual Java16 smoke/normal topology and probe packaged Bootstrap0.1.17/Slime ordinary lookup without invoking Bootstrap.main/handle. Baseline success needs no flag; a real narrowly repaired export failure routes root for a separate public run-only commit. Preserve the target's ten vendor tokens/seven modules/program args/properties; no private-JDK opening.
-- After every closed gate, exact1.17.1 genuine installed production/SRG plus both named/full verifier, actual loaded physical JAR hash and all unchanged visible/native assertions; individually inspect all three captures.
-- **Approved direct regression is rebuilt1.18 genuine installed production only**, with known unchanged main SHA256 `7179e1a1eb7fdcac256a4111b8c54854e23a19251c4d60245518b08fb35bf2ed` and newly measured fixture hash. Do not substitute1.18.1 or rerun named/newer suites merely by ceremony. Any additional shared change needs a new scoped decision.
-
-Future export must require the **actual complete final remote inventory file** and every helper receipt as existing nonempty files, plus final selected-source readback, commands/logs, stage identities, physical hashes and individual captures. Enumerate the actual owned recipe folder separately from monitor output, create/validate the complete manifest before stop, and verify host copies against it; do not silently omit a folder or reconstruct a missing file under an old hash. The accepted1.18 inventory gap remains explicit and unchanged. Export to separate host `/tmp` after root>=10GiB check; never overwrite accepted read-only PNGs or symlinks. Parent owns compute authorization, acceptance, final review, CI and publication. Hold after this source checkpoint; no next target.
+The same LARGE16GiB sandbox was explicitly stopped at **06:16:39.171Z** after
+zero owned Java/Xvfb processes and complete audited export. Snapshot/cache remained
+available; no extension, new VM, push, PR, watch or next target was started.
