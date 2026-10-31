@@ -88,7 +88,7 @@
     "limitation": "GuiMessage has no stored signature/tag attachment; this proves no GUI-attached signature preservation and makes no claim about other transport APIs",
     "options": "actual Options identity and saved direct field values; no OptionInstance in this target"
   },
-  "intentional_native_correction": "Both exact native variants delete nonzero IDs before skipping raw reinsertion on refresh; skip only that deletion during refresh, fresh removal forwards original this/ID exactly once with uncaught original exceptions",
+  "intentional_native_correction": "Vanilla and prepared-named Forge bytecode show nonzero-ID deletion before refresh skips raw reinsertion; skip only that deletion during refresh, preserving original this/ID once and original exceptions. Genuine installed runtime separately verifies fresh replacement and retained raw identity through rescale.",
   "launcher_proof": {
     "actual_bootstrap_layer": "boot",
     "ordinary_lookup_red_without_export": true,
