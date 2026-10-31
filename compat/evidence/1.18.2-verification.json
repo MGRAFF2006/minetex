@@ -68,8 +68,6 @@
     "minetex-fabric-1.18.2-0.1.0.jar": "ace3faf923f954868c74d45beeacd6e444ffa58aff6b6b0b903dea890095768c"
   },
   "preclient_proof": {
-    "dual_vanilla_forge_audits": 10,
-    "genuine_installed_vs_named_complete_height_parity": true,
     "internal_decompiler_errors": 0,
     "full_module_paths": 5,
     "byte_oracle_entries": 317,
@@ -79,7 +77,10 @@
     "default_helper_checks": 88,
     "old_helper_checks": 86,
     "spacing_hook_checks": 34,
-    "main_fixture_AP_SRG_package_core_notices_fixture_exclusion": true
+    "main_fixture_AP_SRG_package_core_notices_fixture_exclusion": true,
+    "vanilla_and_prepared_named_forge_audits": 10,
+    "installed_srg_vs_prepared_named_resolved_height_parity": true,
+    "bytecode_stage_scope": "Five vanilla and five prepared-named Forge audits. Separate installed-SRG getHeight follow-up resolves all member identities/control flow; not a post-Mixin class dump."
   },
   "capabilities": {
     "raw_source": "real native Component/list/record/ID73/addedTime retained, copied and rescaled",
@@ -150,5 +151,18 @@
     "runtime_input_paths": 64,
     "frozen_owner_checkpoint": "fb1c1d201764d7fc4af418e6b9ba7c0f6e858cf2",
     "after_runtime_delta": "Documentation/evidence and one test EOF trim; actual34case hook probe rerun. All executed Java/resources/core/loader/root inputs identical."
+  },
+  "post_runtime_read_only_height_followup": {
+    "record": "1.18.2-height-parity.json",
+    "report_sha256": "5276d85d67a2b04bf67f17337d6342aa5bd070921964cdb685123cc480889215",
+    "normalizer_source_sha256": "35a5a6ba2fa99b3dc99f34046438684e2be9ab09c5a52374aa93a1453da2800d",
+    "mapping_sha256": "a0e33ac4b8bf3e3cd935639f96ae0a8c268c95858990f41b90f32ede5b39b5a1",
+    "opcode_count": 21,
+    "resolved_member_occurrences": 11,
+    "unique_resolved_members": 7,
+    "result": "PASS complete resolved member identities, operands/constants and branch targets equal",
+    "earlier_report_limit": "The original installed-height comparator stripped constant-pool references/comments, proving shape only. Its report and bundle are retained unchanged.",
+    "game_or_artifact_rewrites": false,
+    "extra_client_runs": false
   }
 }

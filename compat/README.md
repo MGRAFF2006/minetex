@@ -217,7 +217,8 @@ options remain intact. Both named clients and installed Forge 40.3.12 passed:
 [verification](evidence/1.18.2-verification.json), [recipe](mc1182-production-smoke/README.md).
 The exact client-only [Bootstrap package export](evidence/1.18.2-launcher.json)
 fixes development launch access while leaving production and Fabric launchers
-unchanged. Complete native/named height control flow matches on this version;
+unchanged. A separate [resolved-member/control-flow comparison](evidence/1.18.2-height-parity.json)
+matches installed SRG and prepared named height code on this version;
 the 1.19 development-game repair is not applied. Fresh 1.19 all-three-mode and
 1.19.3 Fabric regressions cover the shared literal/options fixture delegates.
 The older GUI record stores component/ID/time, with no signature/tag attachment.
