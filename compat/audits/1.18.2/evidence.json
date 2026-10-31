@@ -1,0 +1,188 @@
+{
+  "status": "SOURCE_AUDIT_ONLY_NOT_SUPPORTED",
+  "minecraft": "1.18.2",
+  "base": "cba494d1eb0550daf058e2c1af000ed4a5030279",
+  "preserved_private_checkpoint": "1b919998341ba5b037ad45824f145a48a054a788",
+  "candidate_not_catalog_entry": {
+    "forge": "1.18.2-40.3.12",
+    "forge_loader": 40,
+    "java": 17,
+    "installer_sha1": "d7f759dec5b52ddb342c3e12511da1674d0401bf",
+    "recommended_distinct": "1.18.2-40.3.0"
+  },
+  "release_url": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.18.2.html",
+  "installer_checksum_url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.2-40.3.12/forge-1.18.2-40.3.12-installer.jar.sha1",
+  "mapping": {
+    "url": "https://piston-data.mojang.com/v1/objects/a661c6a55a0600bd391bdbbd6827654c05b2109c/client.txt",
+    "actual_sha1": "a661c6a55a0600bd391bdbbd6827654c05b2109c",
+    "sha256": "a2aa6ee1030bfef79e9b2e08e79de1637fdd7ecb5bf8891cf2e9a4b186042543"
+  },
+  "exact_artifacts": {
+    "userdev": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.2-40.3.12/forge-1.18.2-40.3.12-userdev.jar",
+    "fmlloader_sources": "https://maven.minecraftforge.net/net/minecraftforge/fmlloader/1.18.2-40.3.12/fmlloader-1.18.2-40.3.12-sources.jar",
+    "forge_sources": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.2-40.3.12/forge-1.18.2-40.3.12-sources.jar",
+    "mcp_config": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.18.2-20220404.173914/mcp_config-1.18.2-20220404.173914.zip"
+  },
+  "text_entry_hashes": [
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/userdev-config.json",
+      "bytes": 9203,
+      "sha256": "ea9eae5ebd7fb9fdd3f568c2021c05632df0340540771b3f8de12b6479962c15"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/CommonLaunchHandler.java",
+      "bytes": 2681,
+      "sha256": "ed5ef89743353794bc90ece0f0b9e70d318ddd28c05d9564df668a724dee8830"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/CommonDevLaunchHandler.java",
+      "bytes": 5423,
+      "sha256": "56633192c96009953e60a128ad99014ac7441606bdc1c83f48fba226b8150586"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/CommonUserdevLaunchHandler.java",
+      "bytes": 2100,
+      "sha256": "401c73e2713f1ca724c6f6e0a2277080081b6c8a60c4d4a5ceb81aa5e0a39ccf"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/ModValidator.java",
+      "bytes": 4477,
+      "sha256": "ba3622a921687cd122d03b9372084d3c7155f62ffc1bd77db0bef10383adb4d7"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/FMLLoader.java",
+      "bytes": 13019,
+      "sha256": "e534359db54da5afaef524547d534b7881489aa246fd81de933729f73ad7fd0a"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/Minecraft.java.patch",
+      "bytes": 29365,
+      "sha256": "b8cffa1177bd10e649e41edbe50e49bd034d315e2460ffc286f5f36233e4422b"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/LoadingOverlay.java.patch",
+      "bytes": 1240,
+      "sha256": "5ed58386a301b303dda475bebba2788b0531a09ba7c832a6fa89aa22268efa9d"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/Gui.java.patch",
+      "bytes": 3986,
+      "sha256": "0d7288182f994bdd25994eb4583a302b4115da5e77a9f5dfffef529a5b67f1b8"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/Options.java.patch",
+      "bytes": 2666,
+      "sha256": "8cc816b6cc623c4897aaeab4971fbaed66d82293167c448cefe4e3c3aa5f9fe3"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/ForgeIngameGui.java",
+      "bytes": 33057,
+      "sha256": "c0a614876cba198219f0064bbac631963c7bbbf503fe88745040e5ecdf6fe402"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/ClientModLoader.java",
+      "bytes": 10410,
+      "sha256": "7b9747981e1f4c7230b2c9a1e3a026947d0162da7e1015dde5c4a87660910bfc"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/config.json",
+      "bytes": 8309,
+      "sha256": "a1c013990990b4d08df360e5bafba165b89289944b5fa7aea03801c83fb4b416"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/userdev-entries.txt",
+      "bytes": 47901,
+      "sha256": "29f67337e7cd780e7683fc5ead74f071df4a9739157cc9a335506d73c56fc37e"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/mcp_config-1_18_2-20220404_173914_zip-entries.txt",
+      "bytes": 44210,
+      "sha256": "068910acaa386eaed4206edcae712001f7a9f05ef4d205edbc47eec44a4e12b3"
+    }
+  ],
+  "archive_transfer_policy": "userdev/Forge sources/MCP config: HTTP range central-directory and selected text only; FML loader sources: source-only archive, selected Java text retained; no game/JDK/plugin binaries",
+  "fetch_manifests": [
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/fetch-manifest.json",
+      "sha256": "cee84a20797b7e39a98d4eeb23a782fa093b7e3c37cfb0fc6c0c0eb76c9bd706"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/forge-1_18_2-40_3_12-sources_jar-fetch.json",
+      "sha256": "e610529e559050d61f9a9544164de2ecb7dc1acb73988a1e6cdcd1234016a120"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/mcp_config-1_18_2-20220404_173914_zip-fetch.json",
+      "sha256": "a026f388844db41a3db964bfbb03ab59da749f8766df1782abe9fc99c9e9d3de"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1182-audit/patch-fetch-manifest.json",
+      "sha256": "4c967cb087377ad9256e05fe56847f27165cc7ad2f6110dbb74ad7c0b14a3f4d"
+    }
+  ],
+  "module_contract": {
+    "client_env_MOD_CLASSES": "{source_roots}",
+    "group_separator": "%%",
+    "paths_separator": "File.pathSeparator",
+    "native_userdev_handler": "CommonUserdevLaunchHandler.getMinecraftPaths adds every grouped path-list to modstream",
+    "layer": "ModValidator.stage2Validation -> Resource(Layer.GAME, candidateMods SecureJar list)",
+    "modlauncher": "9.1.3",
+    "bootstraplauncher": "1.0.0",
+    "securejarhandler": "1.0.8",
+    "mixin": "0.8.5",
+    "effective_gradle_inheritance": "NOT_RUN"
+  },
+  "mcp": {
+    "coordinate": "de.oceanlabs.mcp:mcp_config:1.18.2-20220404.173914@zip",
+    "java_target": 17,
+    "decompiler": "net.minecraftforge:forgeflower:1.5.498.29",
+    "jvmargs": [
+      "-Xmx4G"
+    ],
+    "ChatComponent_Font_GuiMessage_patch_entries": {
+      "userdev": [],
+      "mcp": []
+    },
+    "native_named_parity": "NOT_AUDITED; no binaries permitted; existing1.19 repair must not be generalized"
+  },
+  "capabilities": {
+    "native_gui_source": "real Component identity/source text plus nonzero ID and addedTime",
+    "native_gui_signature_tag_attachment": "absent from mapped GuiMessage; no GUI attachment preservation proof; no statement about other transport APIs",
+    "option_instance": "absent; actual Options identity/direct saved field checks proposed"
+  },
+  "shared_harness_proposed_diff": {
+    "literal_expressions": 12,
+    "option_setter_expressions": 12,
+    "new_helpers": [
+      "SmokeText.literal(String):MutableComponent",
+      "SmokeOptions: eight direct named setters"
+    ],
+    "assertion_changes": 0
+  },
+  "required_future_regressions_proposed": [
+    "1.19 Fabric named",
+    "1.19 Forge named with existing exact parity contract",
+    "1.19 installed Forge production",
+    "1.19.3 Fabric named"
+  ],
+  "executed": {
+    "host_builds": false,
+    "clients": false,
+    "boat_calls": false,
+    "source_implementation": false,
+    "catalog_change": false,
+    "push_pr_watch": false
+  },
+  "leaf": {
+    "agent": "minetex-1182-lifecycle-audit",
+    "context": "/root/audit1182_lifecycle",
+    "report": "/tmp/minetex-1182-lifecycle-report.md",
+    "sha256": "4abb561dfba096a54c9d7b0941f1499c40dc407aef7b16e2c058795d6b9f562f"
+  },
+  "owner": {
+    "agent": "minetex-legacy-backport",
+    "context": "thread:delegated-task:command%3Amcp%3Ae0d26241-8747-443e-9d63-4a491d88d566%3Adelegate-task%3Aac1d64f7-97f6-4f7b-8192-fb352d7835b0",
+    "runtime": "T3 Code / Codex / OpenAI",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  }
+}

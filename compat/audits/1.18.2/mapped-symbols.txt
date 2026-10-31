@@ -1,0 +1,52 @@
+# Selected official1.18.2 mapping lines; types/names only, no call-count/accessflag claim.
+com.mojang.blaze3d.font.GlyphInfo -> drq:
+    float getAdvance() -> getAdvance
+com.mojang.blaze3d.font.RawGlyph -> drs:
+net.minecraft.client.gui.font.FontSet -> ebr:
+    net.minecraft.client.gui.font.glyphs.BakedGlyph missingGlyph -> h
+    net.minecraft.client.gui.font.glyphs.BakedGlyph whiteGlyph -> i
+    40:49:void <init>(net.minecraft.client.renderer.texture.TextureManager,net.minecraft.resources.ResourceLocation) -> <init>
+    117:117:com.mojang.blaze3d.font.GlyphInfo getGlyphInfo(int) -> a
+    135:135:net.minecraft.client.gui.font.glyphs.BakedGlyph getGlyph(int) -> b
+    142:154:net.minecraft.client.gui.font.glyphs.BakedGlyph stitch(com.mojang.blaze3d.font.RawGlyph) -> a
+    158:162:net.minecraft.client.gui.font.glyphs.BakedGlyph getRandomGlyph(com.mojang.blaze3d.font.GlyphInfo) -> a
+    166:166:net.minecraft.client.gui.font.glyphs.BakedGlyph whiteGlyph() -> a
+    135:137:net.minecraft.client.gui.font.glyphs.BakedGlyph lambda$getGlyph$5(int) -> e
+net.minecraft.client.gui.font.glyphs.BakedGlyph -> ebu:
+    21:34:void <init>(net.minecraft.client.renderer.RenderType,net.minecraft.client.renderer.RenderType,net.minecraft.client.renderer.RenderType,float,float,float,float,float,float,float,float) -> <init>
+    37:55:void render(boolean,float,float,com.mojang.math.Matrix4f,com.mojang.blaze3d.vertex.VertexConsumer,float,float,float,float,int) -> a
+    58:62:void renderEffect(net.minecraft.client.gui.font.glyphs.BakedGlyph$Effect,com.mojang.math.Matrix4f,com.mojang.blaze3d.vertex.VertexConsumer,int) -> a
+net.minecraft.client.gui.Font -> dzp:
+    46:56:void <init>(java.util.function.Function) -> <init>
+    59:59:net.minecraft.client.gui.font.FontSet getFontSet(net.minecraft.resources.ResourceLocation) -> a
+    75:75:int drawShadow(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.util.FormattedCharSequence,float,float,int) -> a
+    132:132:int drawInBatch(net.minecraft.util.FormattedCharSequence,float,float,int,boolean,com.mojang.math.Matrix4f,net.minecraft.client.renderer.MultiBufferSource,boolean,int,int) -> a
+    355:359:void renderChar(net.minecraft.client.gui.font.glyphs.BakedGlyph,boolean,boolean,float,float,float,com.mojang.math.Matrix4f,com.mojang.blaze3d.vertex.VertexConsumer,float,float,float,float,int) -> a
+net.minecraft.client.gui.components.ChatComponent -> eaf:
+    29:39:void <init>(net.minecraft.client.Minecraft) -> <init>
+    42:137:void render(com.mojang.blaze3d.vertex.PoseStack,int) -> a
+    162:163:void addMessage(net.minecraft.network.chat.Component) -> a
+    166:168:void addMessage(net.minecraft.network.chat.Component,int) -> a
+    171:199:void addMessage(net.minecraft.network.chat.Component,int,int,boolean) -> a
+    202:209:void rescaleChat() -> a
+    259:282:net.minecraft.network.chat.Style getClickedComponentStyleAt(double,double) -> b
+    290:292:void removeById(int) -> c
+    299:299:int getHeight() -> e
+    313:315:int getHeight(double) -> b
+    319:319:int getLinesPerPage() -> g
+net.minecraft.client.gui.components.ComponentRenderUtils -> eai:
+    16:16:void <init>() -> <init>
+    24:42:java.util.List wrapComponents(net.minecraft.network.chat.FormattedText,int,net.minecraft.client.gui.Font) -> a
+net.minecraft.network.chat.Component -> qk:
+    77:91:java.util.Optional visit(net.minecraft.network.chat.FormattedText$StyledContentConsumer,net.minecraft.network.chat.Style) -> a
+    96:108:java.util.Optional visit(net.minecraft.network.chat.FormattedText$ContentConsumer) -> a
+net.minecraft.network.chat.TextComponent -> qx:
+    8:10:void <init>(java.lang.String) -> <init>
+net.minecraft.network.chat.MutableComponent -> qq:
+    17:18:net.minecraft.network.chat.MutableComponent withStyle(java.util.function.UnaryOperator) -> a
+    22:23:net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.network.chat.Style) -> c
+    27:28:net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.ChatFormatting[]) -> a
+    32:33:net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.ChatFormatting) -> a
+net.minecraft.network.chat.Style -> qu:
+    46:57:void <init>(net.minecraft.network.chat.TextColor,java.lang.Boolean,java.lang.Boolean,java.lang.Boolean,java.lang.Boolean,java.lang.Boolean,net.minecraft.network.chat.ClickEvent,net.minecraft.network.chat.HoverEvent,java.lang.String,net.minecraft.resources.ResourceLocation) -> <init>
+    152:152:net.minecraft.network.chat.Style withFont(net.minecraft.resources.ResourceLocation) -> a
