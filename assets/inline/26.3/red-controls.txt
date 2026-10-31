@@ -1,0 +1,20 @@
+First fixture RED (incorrect assertion on unchanged vanilla Unicode rows; production unchanged):
+java.lang.IllegalStateException: MINETEX_INLINE_SMOKE FAIL: adjacent prepared glyph bounds never overlap
+	at knot//dev.minetex.inlinesmoke.InlineBookSmokeHarness.require(InlineBookSmokeHarness.java:804)
+	at knot//dev.minetex.inlinesmoke.InlineBookSmokeHarness.checkBounds(InlineBookSmokeHarness.java:544)
+	at knot//dev.minetex.inlinesmoke.InlineBookSmokeHarness.checkPlain(InlineBookSmokeHarness.java:506)
+	at knot//dev.minetex.inlinesmoke.InlineBookSmokeHarness.step(InlineBookSmokeHarness.java:175)
+	at knot//dev.minetex.inlinesmoke.InlineBookSmokeHarness.frame(InlineBookSmokeHarness.java:141)
+	at knot//net.minecraft.client.Minecraft.handler$zzh000$minetex-inline-smoke$minetexInlineSmoke$frame(Minecraft.java:3689)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1434)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1274)
+	... 6 more
+---- Minecraft Crash Report ----
+
+Case-based correction: plain/raw/overflow text and positions match vanilla; fitting math positively requires custom glyphs, measured bounds and visible ink.
+
+Native overhang that correctly requires fallback:
+fitting-case diagnostic line=Editable ￼ source; advance=102; prepared=ScreenRectangle[position=ScreenPosition[x=0, y=-4], width=104, height=16]
+fitting-case diagnostic line=Second raw line edited; advance=113; prepared=ScreenRectangle[position=ScreenPosition[x=0, y=0], width=115, height=8]
+
+Blank formula ink negative control is rejected on both loaders.

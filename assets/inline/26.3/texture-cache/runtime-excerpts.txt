@@ -1,0 +1,18 @@
+RED old production
+[23:25:45] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_TEXTURE_CACHE reached natural TitleScreen
+[23:26:24] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_TEXTURE_CACHE sessions=128; unique-texture-keys=128
+Caused by: java.lang.IllegalStateException: MINETEX_TEXTURE_CACHE FAIL: 128 close/reopen sessions use at most 64 native render-type texture keys; actual=128
+java.lang.IllegalStateException: MINETEX_TEXTURE_CACHE FAIL: 128 close/reopen sessions use at most 64 native render-type texture keys; actual=128
+
+GREEN Fabric
+[23:27:29] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_TEXTURE_CACHE reached natural TitleScreen
+[23:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_TEXTURE_CACHE sessions=128; unique-texture-keys=64
+[23:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_TEXTURE_CACHE PASS /home/user/minetex/build/inline-smoke/26.3/fabric.png.texture-cache.json
+
+GREEN Forge
+MINETEX_TEXTURE_CACHE reached natural TitleScreen
+MINETEX_TEXTURE_CACHE sessions=128; unique-texture-keys=64
+MINETEX_TEXTURE_CACHE PASS /home/user/minetex/build/inline-smoke/26.3/forge.png.texture-cache.json
+
+Rejected Forge relative-path fixture
+java.lang.IllegalStateException: MINETEX_TEXTURE_CACHE FAIL: isolated game directory

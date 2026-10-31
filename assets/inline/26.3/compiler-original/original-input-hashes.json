@@ -1,0 +1,7 @@
+{
+  "document-smoke/fixtures/full-document.tex": "c188393fb7a85c250d6196d0cd9fc0de4c377414793eb1ff2cdf631ffd70f8e7",
+  "document-smoke/fixtures/compile-error.tex": "d48d29c35d0adf4299d395ca43c82153425d9c424b7a6eb5c332dcca075e54e0",
+  "document-smoke/fixtures/compile-loop.tex": "b9fef7523adcff05e7ac6c9d1e3ba500a85cc8f0d477b1075a9bbbad31d188fd",
+  "scripts/verify-compilation.sh": "93fd52006a693c578f123712456104891457bac74d7ed87061f0f407ed945593",
+  "scripts/verify-documents.sh": "98201b5e287fd1d9fedb24e918ca404eb43256fd8dd7b659c756f41748763ed6"
+}

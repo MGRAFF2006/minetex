@@ -1,0 +1,10 @@
+{
+  "fabric": {
+    "sha256": "b5ad9faff077ea842902a5a1862127e9a57627302bfb8c38198dd24e99a47b3e",
+    "book_overlay": "absent"
+  },
+  "forge": {
+    "sha256": "e4bf6380d02603a4e2d36db280044be4c061ff086ca69c696639c6f8007e5a63",
+    "book_overlay": "absent"
+  }
+}

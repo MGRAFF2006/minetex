@@ -1,0 +1,132 @@
+{
+  "scope": "book texture-cache correction only; no sign implementation",
+  "final_source_head": "1a67d0f5d6fd72116988ed2f951a3a3a8289ac2e",
+  "production_fix": "06fc854d0c82484961064193a24d28f89ed803a9",
+  "source_files_verified": 376,
+  "red": {
+    "source": "7fe27b02c5a9c072817fb8dcee38b7e09bcf435f",
+    "production": "7b323a92dc55f05ec0d86fb6c69992b5007faf0a",
+    "loader": "fabric",
+    "sessions": 128,
+    "unique_texture_keys": 128,
+    "intended_failure": true
+  },
+  "green": {
+    "fabric_texture_source": "020f0da488cab5aa8e24c7bdcd6eb74a83819e86",
+    "forge_texture_source": "1a67d0f5d6fd72116988ed2f951a3a3a8289ac2e",
+    "both_texture_results": {
+      "sessions": 128,
+      "fresh_fonts": 128,
+      "texture_keys": 64,
+      "unbaked_retirement": "passed"
+    },
+    "book_28_states_both_source": "020f0da488cab5aa8e24c7bdcd6eb74a83819e86",
+    "chat_263_both_source": "1a67d0f5d6fd72116988ed2f951a3a3a8289ac2e",
+    "original_reader_compiler_both_source": "1a67d0f5d6fd72116988ed2f951a3a3a8289ac2e",
+    "all_passed": true,
+    "head_difference": "fixture-only stress gameDirectory absolute-path normalization"
+  },
+  "tests": {
+    "counts": {
+      "core": {
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "document": {
+        "tests": 17,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    "execution": "unchanged test tasks UP-TO-DATE in successful builds; XML retained"
+  },
+  "artifacts": {
+    "fabric": {
+      "sha256": "8e34c22d7a479f418f84606d3546433bcdb112bf5dde2db007d6a4acbbdeef98",
+      "unchanged_document_classes": 22,
+      "worker_byte_identical": true,
+      "worker_sha256": "16a932fa21685f2113963b8620a2d6fafaa19532338b3cec5469c8060eb26318",
+      "fixtures_excluded": true,
+      "class_majors": {
+        "dev/minetex/core/FormulaRenderer.class": 52,
+        "dev/minetex/document/TectonicJob.class": 52,
+        "dev/minetex/client/FormulaGlyphs.class": 69
+      },
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    },
+    "forge": {
+      "sha256": "cfb47bba3a944cf8406f30c878a063d6c050acb9bae2b924d18632208143afb8",
+      "unchanged_document_classes": 22,
+      "worker_byte_identical": true,
+      "worker_sha256": "16a932fa21685f2113963b8620a2d6fafaa19532338b3cec5469c8060eb26318",
+      "fixtures_excluded": true,
+      "class_majors": {
+        "dev/minetex/core/FormulaRenderer.class": 52,
+        "dev/minetex/document/TectonicJob.class": 52,
+        "dev/minetex/client/FormulaGlyphs.class": 69
+      },
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    }
+  },
+  "commands": [
+    "MINETEX_INLINE_TEXTURE_STRESS=1 LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 260s xvfb-run -a -s \"-screen 0 1280x720x24 -nolisten tcp\" ./gradlew :fabric:runClient -PinlineSmoke -Pminecraft_version=26.3 --max-workers=1 --no-daemon --offline",
+    "bash scripts/verify-book-texture-cache.sh",
+    "bash scripts/verify-inline-books.sh 26.3",
+    "MINETEX_INLINE_LOADERS=forge bash scripts/verify-book-texture-cache.sh",
+    "bash scripts/verify-version.sh 26.3",
+    "bash scripts/verify-compilation.sh 26.3"
+  ],
+  "limits": [
+    "software Vulkan; no OpenGL claim",
+    "preexisting forced-Unicode large-GUI navigation limit unchanged"
+  ],
+  "compiler": {
+    "recipe": "unmodified bash scripts/verify-compilation.sh 26.3",
+    "input": "original tracked 12pt/booktabs; no variant",
+    "engine": "existing Tectonic 0.17.0",
+    "restoration": "same 417 existing cache files and 78 previously approved public assets; no installs/downloads",
+    "inputs": {
+      "document-smoke/fixtures/full-document.tex": "c188393fb7a85c250d6196d0cd9fc0de4c377414793eb1ff2cdf631ffd70f8e7",
+      "document-smoke/fixtures/compile-error.tex": "d48d29c35d0adf4299d395ca43c82153425d9c424b7a6eb5c332dcca075e54e0",
+      "document-smoke/fixtures/compile-loop.tex": "b9fef7523adcff05e7ac6c9d1e3ba500a85cc8f0d477b1075a9bbbad31d188fd"
+    }
+  },
+  "export": {
+    "files": 152,
+    "manifest_sha256": "a37241f9d1a9755c78983c8aa47014db7832ac327ba78f7487d3a0fa4db3889c",
+    "checksums_sha256": "4e00bf9e06ab39de43f0cba286fff6b17b01467d5436661fd3bfd575deb450fb",
+    "checksum_verification": "all151matched",
+    "contains": "owned mod jars, logs, screenshots, test XML and reports; no game/installer artifacts",
+    "checksummed_files": 151,
+    "total_bytes": 28819987
+  },
+  "earlier_evidence": "Parent assets retain the original implementation proof. This report and captures cover the later texture-cache correction; subsequent evidence commits change no runtime source.",
+  "document_capture_comparison": {
+    "byte_identical_to_prior": 34,
+    "different": 2,
+    "total": 36,
+    "different_states": [
+      "fabric-compile-source-error.png",
+      "forge-compile-source-error.png"
+    ],
+    "note": "Both source-error captures were viewed separately: the unique compile-job directory differs; actual undefined-command and source-retention assertions passed. Other34captures are byte-identical to prior evidence."
+  },
+  "attribution": {
+    "agent": "/root",
+    "role": "integration owner",
+    "runtime": "T3 Code / Codex harness",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  }
+}
