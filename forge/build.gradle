@@ -75,6 +75,9 @@ dependencies {
 if (rootProject.minecraftTarget.get('forge_srg', false)) {
     apply plugin: 'net.minecraftforge.renamer'
     apply from: rootProject.file('gradle/forge-srg.gradle')
+    if (rootProject.minecraft_version == '1.19') {
+        apply from: rootProject.file('gradle/forge-native-chat-parity.gradle')
+    }
 }
 
 jar {
