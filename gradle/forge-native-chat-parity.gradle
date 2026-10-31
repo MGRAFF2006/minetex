@@ -1,6 +1,4 @@
 import groovy.json.JsonOutput
-import net.minecraftforge.gradle.internal.SlimeLauncherRunTask
-import net.minecraftforge.renamer.gradle.RenameJar
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.FileCollection
@@ -8,6 +6,12 @@ import org.gradle.process.CommandLineArgumentProvider
 import java.util.zip.ZipFile
 
 // Exact 1.19 run-only repair. Never attach these tasks/inputs to compilation or publication.
+// Applied scripts have a separate compilation classloader. Obtain the exact
+// public task/interface types from their loaded plugin, without private access.
+def slimeRunType = plugins.getPlugin('net.minecraftforge.gradle').class.classLoader
+        .loadClass('net.minecraftforge.gradle.internal.SlimeLauncherRunTask')
+def renameJarType = extensions.getByName('renamer').class.classLoader
+        .loadClass('net.minecraftforge.renamer.gradle.RenameJar')
 def parityDir = layout.buildDirectory.dir('native-chat-parity')
 def preparedRoot = providers.gradleProperty('forgeNativeClientRoot').map { file(it) }
 def preparedClient = preparedRoot.map { new File(it, 'versions/1.19/1.19.jar') }
@@ -102,7 +106,7 @@ def donorJar = tasks.register('prepareForgeNativeChatDonor', Jar) {
 }
 // The public extension's classes(...) automatically adds its task to assemble.
 // Register the public pinned task directly so a normal build never needs input.
-def remappedDonor = tasks.register('renameForgeNativeChatDonor', RenameJar, renamer) {
+def remappedDonor = tasks.register('renameForgeNativeChatDonor', renameJarType, renamer) {
     from(donorJar)
     reverse = true
     mappings minecraft.dependency.toObf
@@ -136,14 +140,14 @@ def checkRunContract = { run ->
         id instanceof ModuleComponentIdentifier && id.group == 'net.minecraftforge' && id.module == 'forgegradle'
     }
     if (components.size() != 1 || components[0].id.version != '7.0.29'
-            || !(run instanceof SlimeLauncherRunTask)
+            || !slimeRunType.isInstance(run)
             || run.class.superclass.name != 'net.minecraftforge.gradle.internal.SlimeLauncherExec'
             || !(run.getMinecraftClasspath() instanceof ConfigurableFileCollection)
             || !(run.getRuntimeClasspath() instanceof ConfigurableFileCollection)) {
         throw new GradleException('Native chat parity requires the exact ForgeGradle7.0.29 SlimeLauncherExec task contract')
     }
     ['getMinecraftClasspath', 'getRuntimeClasspath'].each { name ->
-        def getter = SlimeLauncherRunTask.getMethod(name)
+        def getter = slimeRunType.getMethod(name)
         if (getter.parameterCount != 0 || getter.returnType != ConfigurableFileCollection
                 || !java.lang.reflect.Modifier.isPublic(getter.modifiers)) {
             throw new GradleException("Native chat parity getter contract changed: ${name}")
@@ -154,7 +158,7 @@ def contract = tasks.register('verifyForgeNativeChatContract') {
     doLast {
         checkRunContract(tasks.named('runClient').get())
         def donor = remappedDonor.get()
-        if (!(donor instanceof RenameJar) || !donor.reverse.get()
+        if (!renameJarType.isInstance(donor) || !donor.reverse.get()
                 || donor.map.files*.canonicalFile != [toObf.singleFile.canonicalFile]
                 || minecraft.dependency.toObf.get() == minecraft.dependency.toSrg.get()
                 || donor.input.get().asFile != donorJar.get().archiveFile.get().asFile) {
