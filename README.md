@@ -180,13 +180,45 @@ this existing limit: page math stays bounded, but navigation controls are
 offscreen. This slice retains those controls and does not promise navigation
 at every GUI scale.
 
+### Sign implementation checkpoint (26.3, pending integration and review)
+
+The latest-only source now renders bounded inline math on both faces of
+standing, wall, ceiling-hanging and wall-hanging signs. This remains an
+implementation checkpoint pending parent integration, independent final review
+and CI. [The fixture contract and local evidence](sign-smoke/README.md) describe
+the tested behavior and remaining image gap; it is not a new release claim.
+
+Math retains its 16-pixel profile. Only exactly empty selected source rows donate
+space inside the native 90 × 40 or 60 × 36 face. Converted faces preserve prose
+size and source order but may move prose baselines. Any required wrapping,
+overwide/overflowing glyph envelope or residual obfuscated prose on a converted
+face restores the entire vanilla face. Plain faces retain vanilla rendering.
+Editing, packets, stored source, filtering and command execution stay native.
+The native editor still limits raw source width; short fractions fit, while the
+matrix verification uses server-supplied text.
+
+The separate world-session sign budget is 128 equations / 8 MiB with 128 finite
+texture IDs and no eviction. Chunk unload retains entries until world retirement.
+Retired font lookup and textures survive queued preparation until a completed
+outer world frame drains them. A caught world-render failure stops sign math
+admission and retains bounded resources until restart. Book and chat pools keep
+their existing limits and independent cleanup.
+
+Both real loaders passed local world, editor, command, filtering, lighting,
+chunk/world, lifecycle and affected regression assertions on software Vulkan
+llvmpipe. The post-reload native glyph assertions passed, but its screenshot
+misses the sign; clear post-reload visual math evidence remains a parent review
+gap. No OpenGL, arbitrary font/mod compatibility or universal distance/readability
+claim follows from these runs. [Checkpoint and hashes](assets/signs/26.3/README.md).
+
 ## Current scope and limits
 
 - **Implemented:** received player, server and local system chat, including chat
   history rewrapping. Original message components and signatures remain intact.
   Minecraft 26.3 also has bounded inline book/lectern reading as described above;
   older targets retain their existing chat scope.
-- **Next:** inline math on signs/hanging signs, followed by broader text surfaces.
+- **Pending:** the latest-only sign implementation checkpoint above, followed by
+  broader text surfaces.
   The 26.3 local PDF reader is available from book/lectern screens; it does not
   replace their vanilla text. Editing fields keep source text. Tooltips, item names/lore, scoreboards,
   subtitles, titles and entity labels are later candidates.

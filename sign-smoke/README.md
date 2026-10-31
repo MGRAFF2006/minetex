@@ -1,9 +1,10 @@
-# Latest sign source checkpoint
+# Latest sign implementation checkpoint
 
-This is development verification for Minecraft 26.3 only. The source and offline
-contracts do not establish game support or world readability. The game-dependent
-implementation and fixture still require compilation and real Fabric/Forge runs.
-No Boat window has been started for this sign work.
+This is development verification for Minecraft 26.3 only. Both real Fabric and
+Forge clients compiled and passed the local runtime assertions below. Parent
+integration, independent final review and CI remain pending; this checkpoint
+does not establish released support or general world readability. The single
+authorized compute window ended with its sandbox stopped.
 
 ## Display contract
 
@@ -39,8 +40,10 @@ converted font IDs; every submission reads fresh `getMessages(filter)`.
 The editor's existing raw-source width limit is unchanged. Default ASCII source
 measurements were 57 px for `\(\frac1i\)` and 61 px for `\(\frac12\)`.
 The first fits both native widths; the second fits standing signs only. These
-are cached-font measurements, not yet real-editor proof. Matrix examples require
-server-supplied components and imply no matrix-authoring capability.
+were also checked through actual editor input on both loaders: 57 px was accepted
+on both sign widths, while 61 px was accepted on standing signs and rejected on
+hanging signs. Matrix examples require server-supplied components and imply no
+matrix-authoring capability.
 
 ## Registry and retirement contract
 
@@ -91,7 +94,10 @@ probe tests no-op/nested/direct frames, original throwable identity, permanent
 poison, pending world replacement and shutdown admission. These checks do not
 exercise Minecraft font preparation, GPU views or world rendering.
 
-## Current acceptance list
+## Local runtime acceptance
+
+The single acceptance list below passed its executable assertions on both
+loaders. The image limitation for the reload stage is recorded separately below.
 
 - Both real 26.3 loaders: natural Title startup, isolated integrated world,
   actual front/back text on all four sign variants, fixed FOV and 1/2/4 m plus
@@ -111,7 +117,60 @@ exercise Minecraft font preparation, GPU views or world rendering.
   book/lectern, chat and original reader/compiler regressions. Keep software
   Vulkan evidence explicit; no OpenGL or universal readability claim.
 
-The dedicated fixture is being implemented in `sign-smoke`; lifecycle/failure
-and editor/command stages must be present and executed before those items can be
-claimed. `-PsignSmoke` is latest-only and uses `run/sign-smoke-26.3`. Its package
-and mixin configuration must be absent from release JARs and manifests.
+Run these serially with the cached exact 26.3 game/toolchain and an isolated
+software graphics session:
+
+```sh
+bash scripts/verify-inline-signs.sh 26.3
+bash scripts/verify-sign-profiles.sh details
+bash scripts/verify-sign-profiles.sh interaction
+bash scripts/verify-sign-profiles.sh lifetime
+```
+
+`-PsignSmoke` is latest-only and uses `run/sign-smoke-26.3`. Its package and mixin
+configuration were absent from both final release JARs and their metadata.
+The first recipe captured 64 world states per loader. Details captured another
+88 per loader; actual editor, command, filtering, chunk and saved-world flows
+captured 28. Positive world cases require custom glyphs, uploaded texture ink,
+native bounds and screenshot ink, with blank negative controls. Raw cases compare
+the native sequences and row positions, including refused-overwide A plus valid
+math B and plain-overwide/no-conversion controls.
+
+The lifetime process observed actual queued text and native late preparation,
+128-entry and 8 MiB refusals, 129 render/retire cycles using 128 native texture
+IDs, real resource reload, native direct panorama success and a caught native
+panorama failure. Poison survived title frames, reload, disconnect and world
+replacement. Its PASS marker was written only after both native renderers closed
+and production shutdown released every tracked font/view.
+
+Both clients used Vulkan on `llvmpipe (LLVM 20.1.2, 256 bits)`, driver
+`1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)`. The 1/2/4 m and
+35-degree captures use FOV 70. Very distant and unlit night text is small or dim;
+17 m/third-person states prove native outline selection, not readability.
+Wall variants have support-free backs to isolate rendering, so these fixtures
+make no placement/survival claim. Filtering uses a fixture-only native branch
+override and actual server propagation, not an account-settings test.
+
+All 64 + 88 + 28 captures per loader were visually reviewed using contact sheets,
+with selected original-size images checked separately. The healthy reload
+screenshots show sky/ground rather than the sign, so they do **not** provide
+visual math evidence. The reload assertions instead observe actual post-reload
+native glyph preparation, alternate-font row bounds/no overlap, and the same
+live DynamicTexture view. Subsequent six-face panorama captures exercise direct
+rendering and queued retirement; they do not replace a clear post-reload math
+image. This remaining image gap is handed to the parent explicitly.
+
+Both 128-session book texture tests, both complete 28-state book/lectern flows,
+both 26.3 chat regressions and both unchanged original 12 pt/booktabs
+reader/compiler UI regressions passed after the shared registry changes.
+Passing XML for 8 core and 17 document tests was retained; those unchanged tasks
+were UP-TO-DATE, not newly executed. Final shipping JAR hashes match the first
+world checkpoint, and all 22 document classes plus the PDF worker match the
+earlier accepted compiler artifacts byte for byte.
+
+Runtime/source revisions, artifact hashes, selected captures, rejected fixture
+diagnostics and the complete exported checksum inventory are recorded in
+[`assets/signs/26.3`](../assets/signs/26.3/README.md). Production has not changed
+since `952bfd88d2381da65765ff81675ee655a06e1500`; later runtime checkpoints contain
+fixture/report fixes only. No production, fixture or assertion changes were made
+after the final runtime source `5c7725caaa22284cf9c83d5dd41738c5f9046c04`.
