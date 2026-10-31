@@ -54,9 +54,17 @@ manifest = json.loads((folder / f'{loader}-{profile}.json').read_text())
 if profile == 'details':
     assert 'DETAILS_SLICE PASS captures=88' in log
     assert len(manifest['captures']) == len(set(manifest['captures'])) == 88
+    expected = set()
+    for variant in ['standing', 'wall', 'hanging', 'wall-hanging']:
+        for case in ['fit-red', 'fit-black', 'fit-unlit', 'fit-night', 'fit-far', 'fit-scope', 'fit-third',
+                     'invalid', 'unsupported', 'oversized', 'obfuscated']:
+            distance = 17 if case in ['fit-black', 'fit-far', 'fit-scope', 'fit-third'] else 2
+            expected.update(f'{loader}-{variant}-{case}-{face}-{distance}m.png' for face in ['front', 'back'])
+    assert set(manifest['captures']) == expected
     for name in manifest['captures']:
-        assert (folder / f'{loader}-{name}.png').is_file()
-        assert f'MINETEX_SIGN_SMOKE captured {name};' in log
+        assert (folder / name).is_file()
+        state = name[len(loader) + 1:-4]
+        assert f'MINETEX_SIGN_SMOKE captured {state};' in log
 elif profile == 'lifetime':
     assert 'LIFETIME PASS after actual shutdown' in log
     assert manifest['cycles'] == 129
