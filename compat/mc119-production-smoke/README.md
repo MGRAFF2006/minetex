@@ -1,11 +1,79 @@
-# Minecraft 1.19 private checkpoint
+# Minecraft 1.19 / Forge 41.1.0 verified client fixture
 
-**Not accepted or published as supported.** Runtime source commit `2c4bc93cbe5d53b1eaaa29d872e503d60a671fdc` builds and passes AP/SRG/module/probe gates. The genuine installed Forge 41.1.0 production/SRG client and Fabric named client passed startup, visible geometry, focused hit testing, native ID replacement/reflow, source/style/wrapping/rescale and clear. Their captures were individually inspected and are identical. Forge named fails the unchanged plain-page case at saved spacing 0.5: expected 14 pages, actual 20. Shared-bridge runtime regressions have not run because the recipe stopped on that failure.
+Both named clients and the genuine installed Forge production/SRG client passed
+on 2026-10-31 at executed source `a85a7ec3e4dc1bcffc77748b25a1f342013676ec`.
+All three reached the natural title screen and passed unchanged rendering,
+source/style, wrapping/rescale, viewport, cleanup and raw-history assertions.
+Native focused style lookup and plain/formula/clear pagination passed at saved
+spacing 0, 0.5 and 1. The three [captures](../evidence/1.19-chat.png) are
+byte-identical and visually inspected. The [runtime report](../evidence/1.19-runtime.json)
+binds the physical production mod JAR; the [verification report](../evidence/1.19-verification.json)
+records artifacts, development-game provenance and shared-fixture regressions.
 
-The [control-flow checkpoint](named-height-boundary.json) records a difference **before MineTeX**: the exact named Forge game JAR's focused height branch jumps past the saved-spacing division, while vanilla and the installed production game join before it. Getter counts match but control flow does not. The origin of this named artifact discrepancy still needs build-pipeline investigation; no production height workaround or guessed expectation change was applied. The failed process did not log actual option identity/value, so those runtime values are not claimed captured.
+The exact [official release](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.19.html)
+is latest/recommended Forge 41.1.0, installer SHA-1
+`2ec08e34a53788e55036e9bb45f0b995f20a3554`. The fixture retains independent
+production/SRG, exact game/loader and loaded physical ModFile hash checks.
 
-The exact [official release](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.19.html) is latest/recommended Forge 41.1.0, installer SHA-1 `2ec08e34a53788e55036e9bb45f0b995f20a3554`. The private catalog entry and fixture TOML/expected-target JSON are provisional. This layer also intentionally preserves nonzero raw message IDs during native refresh, as documented in the [target adapter](../mc119/README.md); it does not weaken the shared raw-list comparison.
+## Development-game boundary
 
-Minecraft 1.19 GUI records do not store signature/tag attachments. This fixture does not prove GUI-attached signature preservation; network signatures are a separate transport capability. Newer bridge signature checks remain enabled and await the approved fresh 1.19.1 three-mode and 1.19.3 Fabric regressions.
+The [historical failed checkpoint](named-height-boundary.json) remains unchanged.
+Its plain focused case at saved spacing 0.5 returned 20 instead of 14 pages.
+Localization proved that ForgeFlower 1.5.605.4 first lost parentheses during
+MCP decompilation; downstream stages retained the wrong ternary. This occurred
+before MineTeX, and getter counts alone had missed the control-flow difference.
 
-Full source provenance, actual SRG/native classes and bytecode audits, clean preparation log, red compile/runtime logs, commands, partial captures and all three JARs were exported under `build/legacy-evidence/1.19` and `build/legacy-artifacts/1.19`. The owned sandbox was stopped with its cache preserved. Resolve the named artifact discrepancy and complete every remaining client/regression gate before freezing or creating a draft PR.
+The [build-only repair and executed contract](../../gradle/forge-native-chat-parity.md)
+derive a separate named game copy from checksum-verified official client input.
+Only the native getHeight method body changes; other methods, fields and archive
+entries are preserved. Both run collections replace exactly the original game
+entry. A concrete JVM class-load URI and file hash bind the accepted named run
+to that derived copy. Original game caches, shipping mod JARs and production
+height logic are unchanged. Normal builds need no prepared client input.
+
+## Reproduce
+
+Use the existing bounded runner profile from the [compatibility guide](../README.md).
+Prepare the exact official installation, then package and run the genuine
+production fixture before the full verifier:
+
+```sh
+python3 scripts/install-forge-1204-client.py "$CLIENT_ROOT" "$JAVA17" --minecraft-version 1.19
+./gradlew -Pminecraft_version=1.19 -PproductionSmoke :forge:renameJar :forge:renameProductionSmokeJar --max-workers=1 --no-daemon
+python3 scripts/verify-forge-1204-client.py --minecraft-version 1.19 \
+  --client-root "$CLIENT_ROOT" --profile 1.19-forge-41.1.0 --java "$JAVA17" \
+  --artifact forge/build/1.19/libs/minetex-forge-1.19-0.1.0-srg.jar \
+  --fixture forge/build/1.19/proof-fixtures/minetex-production-smoke-forge-1.19-0.1.0-srg.jar \
+  --evidence build/smoke/1.19
+MINETEX_FORGE_NATIVE_CLIENT_ROOT="$CLIENT_ROOT" bash scripts/verify-version.sh 1.19
+```
+
+The installer may download official files; the development repair reads only the
+prepared version JSON/client JAR and never downloads. Verification here reused
+existing checksum-verified installation/caches with Gradle offline and Mavenizer
+offline/cache-only. Missing/stale prepared input fails the affected named run.
+See the repair guide for dry-run, producer, mapping and preservation checks.
+
+## Scope and retained evidence
+
+Minecraft 1.19 GUI records do not store signature/tag attachments. This fixture
+checks the actual nonzero ID, native component and independent source literal;
+it does not claim GUI-attached signature preservation or online signed-chat
+transport. The newer signature identity/byte/tag checks remain enabled, and
+fresh 1.19.1 all-three-mode plus 1.19.3 Fabric regressions passed with unchanged
+baseline captures. The target also intentionally fixes native nonzero-ID history
+deletion during refresh; fresh same-ID replacement and raw record identity are
+checked in every 1.19 mode. See the [adapter](../mc119/README.md).
+
+The audited local proof archive contains 93 regular files: own reports/logs,
+captures and three own mod/fixture JARs, with no game or dependency JARs.
+Its archive hash and selected public reports are in the verification JSON.
+Earlier compile/runtime and tooling REDs remain in the full export. The sandbox
+stopped with its snapshot/cache preserved; temporary offline init policy was
+removed. Final independent source review and CI are separate acceptance gates.
+
+The exported full source inventory describes the initial tooling mirror, not
+the final tooling revision. The 60 selected production/fixture Java hashes were
+independently checked against the executed revision, and final runtime/policy
+reports identify that revision; the final remote full tooling inventory was not
+exported. The initial inventory is not presented as final byte-level proof.
