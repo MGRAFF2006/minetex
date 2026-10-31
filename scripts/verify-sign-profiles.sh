@@ -68,8 +68,9 @@ elif profile == 'lifetime':
     for index in range(6):
         assert (folder / f'{loader}-lifetime-success-panorama/screenshots/panorama_{index}.png').is_file()
 elif profile == 'interaction':
-    assert 'MINETEX_SIGN_INTERACTION PASS captures=27' in log
-    assert len(manifest['captures']) == len(set(manifest['captures'])) == 27
+    assert 'MINETEX_SIGN_INTERACTION PASS captures=28' in log
+    assert len(manifest['captures']) == len(set(manifest['captures'])) == 28
+    assert 'saved-experimental-confirm' in manifest['captures']
     for name in manifest['captures']:
         assert (folder / f'{loader}-interaction-{name}.png').is_file()
         assert f'MINETEX_SIGN_INTERACTION captured {name}' in log

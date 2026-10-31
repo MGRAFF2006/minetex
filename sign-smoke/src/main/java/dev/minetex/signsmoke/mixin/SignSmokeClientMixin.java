@@ -22,7 +22,8 @@ abstract class SignSmokeClientMixin {
 
     @Inject(method = "renderFrame", at = @At("HEAD"))
     private void minetexSignSmoke$beginFrame(boolean advance, CallbackInfo callback) {
-        if (!SignLifetimeSmokeHarness.enabled()) { SignSubmitTrace.beginFrame(); }
+        if (SignLifetimeSmokeHarness.enabled()) { SignLifetimeSmokeHarness.beginFrame(); }
+        else { SignSubmitTrace.beginFrame(); }
     }
 
     @Inject(method = "renderFrame", at = @At("RETURN"))

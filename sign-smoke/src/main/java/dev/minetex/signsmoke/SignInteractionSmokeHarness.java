@@ -19,6 +19,7 @@ import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.BackupConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
@@ -68,6 +69,7 @@ public final class SignInteractionSmokeHarness {
     private static boolean initializing;
     private static boolean stepping;
     private static boolean capturing;
+    private static boolean experimentalConfirmationSeen;
     private static Boolean filterOverride;
     private static int stage;
     private static int frames;
@@ -406,6 +408,14 @@ public final class SignInteractionSmokeHarness {
                 advance(48);
             }
             case 48 -> {
+                if (minecraft.gui.screen() instanceof BackupConfirmScreen confirmation) {
+                    require(confirmation.getTitle().getString().equals(Component.translatable("selectWorld.backupQuestion.experimental").getString()),
+                            "saved test world shows exactly the expected native experimental-settings confirmation");
+                    require(!experimentalConfirmationSeen, "experimental-settings confirmation is handled only once");
+                    experimentalConfirmationSeen = true;
+                    capture(minecraft, "saved-experimental-confirm", 55);
+                    return;
+                }
                 if (minecraft.player == null || minecraft.level == null || minecraft.gui.screen() != null) { return; }
                 require(minecraft.level != previousWorld, "saved world reopen installs a new actual client level");
                 if (!clientFiltered(minecraft)) { return; }
@@ -440,6 +450,15 @@ public final class SignInteractionSmokeHarness {
                 capture(minecraft, "world-closed", 54);
             }
             case 54 -> finish(minecraft);
+            case 55 -> {
+                Screen confirmation = minecraft.gui.screen();
+                require(confirmation instanceof BackupConfirmScreen
+                                && confirmation.getTitle().getString().equals(Component.translatable("selectWorld.backupQuestion.experimental").getString()),
+                        "captured native experimental confirmation remains the current screen");
+                clickNativeButton(confirmation, Component.translatable("selectWorld.backupJoinSkipButton"));
+                log("continued saved experimental test world through its native skip-backup/load button");
+                advance(48);
+            }
             default -> throw new IllegalStateException("Unknown sign interaction stage " + stage);
         }
     }
@@ -535,6 +554,17 @@ public final class SignInteractionSmokeHarness {
         require(editor.mouseClicked(event, false), "actual native Done button handles click");
         editor.mouseReleased(event);
         require(Minecraft.getInstance().gui.screen() == null, "native Done sends editor save and closes screen");
+    }
+
+    private static void clickNativeButton(Screen screen, Component label) {
+        Button button = screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(candidate -> candidate.getMessage().getString().equals(label.getString()))
+                .findFirst().orElseThrow();
+        require(button.active && button.visible, "expected native continuation button is available");
+        var event = new MouseButtonEvent(button.getX() + button.getWidth() / 2.0,
+                button.getY() + button.getHeight() / 2.0, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
+        require(screen.mouseClicked(event, false), "actual native confirmation button handles click");
+        screen.mouseReleased(event);
     }
 
     private static void installCommands(Minecraft minecraft) {
@@ -679,16 +709,16 @@ public final class SignInteractionSmokeHarness {
     }
 
     private static void finish(Minecraft minecraft) {
-        require(CAPTURES.size() == 27 && CAPTURES.stream().distinct().count() == 27, "all 27 distinct actual interaction states captured");
+        require(CAPTURES.size() == 28 && CAPTURES.stream().distinct().count() == 28, "all 28 distinct actual interaction states captured");
         write(sibling("-interaction.json"), "{\n  \"minecraft\": \"26.3\",\n  \"scope\": \"native-sign-interactions\",\n"
                 + "  \"filtering\": \"fixture-only native branch override; account setting unverified\",\n  \"captures\": ["
                 + String.join(", ", CAPTURES.stream().map(name -> "\"" + name + "\"").toList()) + "]\n}\n");
         write(evidence.resolveSibling(evidence.getFileName() + ".interaction.passed"),
-                "INTERACTION PASS: native standing/hanging front/back editor packets; actual Select All/Copy/Paste; "
+                "INTERACTION PASS: 28 distinct captured states; native standing/hanging front/back editor packets; actual Select All/Copy/Paste; "
                 + "57px accepted/61px native standing-versus-hanging rejection; unselected overwidth append rejection; "
                 + "Done save/server raw/opposite-face/editorUUID/reopen; disabled native response and waxed root commands increment "
                 + "native scoreboard once per face; fixture-only filtered/raw actual world submissions and client-information server flag; "
-                + "actual chunk unload/resend/new client block entity; native saved-world reopen/raw lists/scoreboard; final teardown. "
+                + "actual chunk unload/resend/new client block entity; native saved-world experimental confirmation/reopen/raw lists/scoreboard; final teardown. "
                 + "Account preference and installed production launcher remain unverified.\n");
         log("PASS captures=" + CAPTURES.size());
         filterOverride = null;

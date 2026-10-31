@@ -18,6 +18,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
 import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.client.gui.font.TextRenderable;
@@ -67,6 +68,9 @@ public final class SignLifetimeSmokeHarness {
     private static int frames;
     private static int cycles;
     private static int nativeVisits;
+    private static int healthyReloadVisitPoint;
+    private static float reloadProseBottom;
+    private static float reloadMathTop;
     private static int retiredNativeVisits;
     private static int byteRefusalCount;
     private static long byteRefusalBefore;
@@ -77,6 +81,7 @@ public final class SignLifetimeSmokeHarness {
     private static WeakReference<Object> firstLevel;
     private static FontDescription latestNativeFont;
     private static Held held;
+    private static Held healthyReloadFont;
     private static List<FontDescription> budgetFonts = List.of();
     private static CompletableFuture<?> serverWork;
     private static CompletableFuture<Void> reload;
@@ -84,6 +89,11 @@ public final class SignLifetimeSmokeHarness {
     private SignLifetimeSmokeHarness() {}
 
     public static boolean enabled() { return "1".equals(System.getenv("MINETEX_SIGN_LIFETIME")); }
+
+    public static void beginFrame() {
+        reloadProseBottom = Float.NEGATIVE_INFINITY;
+        reloadMathTop = Float.POSITIVE_INFINITY;
+    }
 
     /** Direct panorama work runs from tick, outside Minecraft.renderFrame accounting. */
     public static void tick(Minecraft minecraft) {
@@ -165,11 +175,19 @@ public final class SignLifetimeSmokeHarness {
 
     /** Observes the native world GlyphRenderer after it emitted actual vertices, never a stand-in font call. */
     public static void prepared(TextRenderable renderable) {
-        if (!enabled() || !started || !(renderable instanceof TextRenderable.Styled glyph)
-                || !signFont(glyph.style().getFont())) { return; }
+        if (!enabled() || !started || !(renderable instanceof TextRenderable.Styled glyph)) { return; }
+        if (stage == 16) {
+            require(glyph.left() >= -45 && glyph.right() <= 45 && glyph.top() >= -20 && glyph.bottom() <= 20,
+                    "actual post-reload prose and math glyphs stay inside the standing face");
+            if (signFont(glyph.style().getFont())) { reloadMathTop = Math.min(reloadMathTop, glyph.top()); }
+            else { reloadProseBottom = Math.max(reloadProseBottom, glyph.bottom()); }
+        }
+        if (!signFont(glyph.style().getFont())) { return; }
         FontDescription font = glyph.style().getFont();
         GpuTextureView view = glyph.textureView();
         require(!view.isClosed() && FormulaGlyphs.source(font) != null, "native feature renderer consumed a live actual sign glyph/view");
+        require(glyph.left() >= -45 && glyph.right() <= 45 && glyph.top() >= -20 && glyph.bottom() <= 20,
+                "actual native sign main/outline glyph stays within standing face before and after reload");
         String texture = view.texture().getLabel();
         require(texture.startsWith("minetex:sign-texture/"), "actual glyph uses a finite sign texture slot: " + texture);
         int slot = Integer.parseInt(texture.substring(texture.lastIndexOf('/') + 1));
@@ -257,9 +275,12 @@ public final class SignLifetimeSmokeHarness {
                     require(ALL_VIEWS.size() >= STRESS_CYCLES && TEXTURE_IDS.size() == 128,
                             "129 actual render/retire cycles reused the finite128 native texture IDs");
                     gate("129-real-world-render-retire-cycles-one-world-finite-native-texture-slots");
-                    directPending = true;
-                    directFailure = false;
-                    advance(7);
+                    healthyReloadFont = new Held(latestNativeFont, FormulaGlyphs.source(latestNativeFont), NATIVE_VIEWS.get(latestNativeFont));
+                    minecraft.options.forceUnicodeFont().set(true);
+                    minecraft.options.languageCode = "de_de";
+                    minecraft.getLanguageManager().setSelected("de_de");
+                    reload = minecraft.reloadResourcePacks();
+                    advance(15);
                 }
             }
             case 7 -> throw new IllegalStateException("Direct panorama must run from tick outside the frame");
@@ -273,6 +294,35 @@ public final class SignLifetimeSmokeHarness {
                 advance(9);
             }
             case 9 -> throw new IllegalStateException("Failure panorama must run from tick outside the frame");
+            case 15 -> {
+                if (!reload.isDone()) { return; }
+                reload.join();
+                healthyReloadVisitPoint = nativeVisits;
+                advance(16);
+            }
+            case 16 -> {
+                if (nativeVisits <= healthyReloadVisitPoint) { return; }
+                if (!Float.isFinite(reloadProseBottom) || !Float.isFinite(reloadMathTop)) { return; }
+                require(reloadProseBottom <= reloadMathTop, "actual alternate-font prose and formula rows do not overlap after reload");
+                require(FormulaGlyphs.source(healthyReloadFont.font()) == healthyReloadFont.source()
+                                && NATIVE_VIEWS.get(healthyReloadFont.font()) == healthyReloadFont.view()
+                                && !healthyReloadFont.view().isClosed() && FormulaGlyphs.signFrames().mayAdmit(),
+                        "actual native rendering after font/language reload keeps the active font and DynamicTexture view");
+                require(minecraft.options.forceUnicodeFont().get() && minecraft.options.languageCode.equals("de_de"),
+                        "alternate native font and language are active during the post-reload render");
+                advance(17);
+                Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
+                    try (image) { image.writeToFile(sibling("-lifetime-healthy-reload.png")); }
+                    catch (IOException error) { throw new IllegalStateException("Cannot save healthy sign reload proof", error); }
+                    minecraft.execute(() -> {
+                        gate("active-font-language-reload-native-render-same-font-view-bounded-glyphs");
+                        directPending = true;
+                        directFailure = false;
+                        advance(7);
+                    });
+                });
+            }
+            case 17 -> { /* Screenshot callback advances to the actual direct-render call. */ }
             case 10 -> {
                 poisoned("title forced-frame return");
                 gate("caught-native-panorama-failure-retains-queued-font-and-view-across-title-forced-frame");
