@@ -16,16 +16,13 @@ import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.GuiMessage;
 import net.minecraft.client.GuiMessageTag;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MessageSignature;
 import net.minecraft.network.chat.Style;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FormattedCharSequence;
-import org.joml.Matrix3x2f;
 
 /** Automated, isolated-client fixture. Included only in smoke runs. */
 public final class SmokeHarness {
@@ -67,7 +64,7 @@ public final class SmokeHarness {
         }
         log("reached natural TitleScreen");
         started = true;
-        minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
+        SmokeAudio.mute(minecraft);
         minecraft.options.narrator().set(NarratorStatus.OFF);
         minecraft.options.guiScale().set(2);
         minecraft.resizeDisplay();
@@ -148,7 +145,7 @@ public final class SmokeHarness {
                     "raw component retained: " + originalText);
         }
         GuiMessage signed = current.stream().filter(message -> message.content() == SIGNED).findFirst().orElseThrow();
-        require(signed.signature() == SIGNATURE && Arrays.equals(SIGNATURE.bytes(), SIGNATURE_BYTES),
+        require(SmokeMessages.signature(signed) == SIGNATURE && Arrays.equals(SIGNATURE.bytes(), SIGNATURE_BYTES),
                 "message signature and its bytes remain unchanged");
         require(signed.content().getString().equals("Signed source retained: \\(x^2\\)"),
                 "signed content retains original delimiters");
@@ -190,9 +187,9 @@ public final class SmokeHarness {
     private static void checkActualRowBounds(Minecraft minecraft) {
         Style formulaStyle = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
                 .map(GuiMessage.Line::content).toList()).get(0);
-        ScreenRectangle formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
+        SmokeBounds formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
                 .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true);
-        ScreenRectangle ordinary = SmokeGeometry.bounds(minecraft.font,
+        SmokeBounds ordinary = SmokeGeometry.bounds(minecraft.font,
                 Component.literal("M").getVisualOrderText(), 0, 0, 0xffffffff, true);
         double formulaCenter = (formula.top() + formula.bottom()) / 2.0;
         double ordinaryCenter = (ordinary.top() + ordinary.bottom()) / 2.0;
@@ -238,18 +235,18 @@ public final class SmokeHarness {
     public static void recordDraw(Font font, FormattedCharSequence message, int x, int y,
             int color, boolean shadow) {
         if (recordingChat) {
-            ScreenRectangle bounds = SmokeGeometry.bounds(font, message, x, y, color, shadow);
+            SmokeBounds bounds = SmokeGeometry.bounds(font, message, x, y, color, shadow);
             drawnRows.add(new RecordedLine(y, bounds, !formulaFonts(List.of(message)).isEmpty()));
         }
     }
 
-    private record RecordedLine(int y, ScreenRectangle bounds, boolean formula) {}
+    private record RecordedLine(int y, SmokeBounds bounds, boolean formula) {}
 
     private static List<FormattedCharSequence> split(Minecraft minecraft, GuiMessage message, int width) {
         ChatComponent temporary = new ChatComponent(minecraft) {
             @Override public int getWidth() { return width; }
         };
-        temporary.addMessage(message.content(), message.signature(), message.tag());
+        temporary.addMessage(message.content(), SmokeMessages.signature(message), message.tag());
         List<FormattedCharSequence> lines = new ArrayList<>(((ChatAccessor) temporary).minetexSmoke$lines().stream()
                 .map(GuiMessage.Line::content).toList());
         java.util.Collections.reverse(lines);
