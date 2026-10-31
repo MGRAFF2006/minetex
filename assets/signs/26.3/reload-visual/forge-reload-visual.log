@@ -1,0 +1,273 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric
+Fabric Loom: 1.19.3
+
+> Configure project :forge
+Minecraft Maven is up-to-date, took 0:00.457
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :document:compileJava UP-TO-DATE
+> Task :document:compileWorkerJava UP-TO-DATE
+> Task :document:processWorkerResources NO-SOURCE
+> Task :document:workerClasses UP-TO-DATE
+> Task :document:workerJar UP-TO-DATE
+> Task :document:processResources UP-TO-DATE
+> Task :document:classes UP-TO-DATE
+> Task :document:jar UP-TO-DATE
+> Task :forge:compileJava UP-TO-DATE
+> Task :forge:generateMineTexResourceMetadata UP-TO-DATE
+> Task :forge:processResources UP-TO-DATE
+> Task :forge:classes UP-TO-DATE
+> Task :forge:slimeLauncherMetadataForForge UP-TO-DATE
+
+> Task :forge:runClient
+Slime Launcher setup is up-to-date, took 206ms
+Launching using main class: net.minecraftforge.bootstrap.ForgeBootstrap
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.minecraftforge.unsafe.UnsafeHacks (file:/home/user/.gradle/caches/modules-2/files-2.1/net.minecraftforge/unsafe/0.9.2/33bad02861cabd77c54a8c9d1205e8638bbbbb4f/unsafe-0.9.2.jar)
+WARNING: Please consider reporting this to the maintainers of class net.minecraftforge.unsafe.UnsafeHacks
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in module com.sun.jna (jar:file:///home/user/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar!/)
+WARNING: Use --enable-native-access=com.sun.jna to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in module org.jline.nativ (jar:file:///home/user/.gradle/caches/modules-2/files-2.1/org.jline/jline-native/3.25.1/7f58e474f7d94db5bf87b1fddf4fa646475779f2/jline-native-3.25.1.jar!/)
+WARNING: Use --enable-native-access=org.jline.nativ to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-10-31T01:26:17.275096951Z main WARN Advanced terminal features are not available in this environment
+[01:26:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/user/.minecraft/assets, --mixin.config=minetex.mixins.json, --mixin.config=minetex-documents.mixins.json, --mixin.config=minetex-sign-smoke.mixins.json, --width, 1280, --height, 720]
+[01:26:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5+8-LTS
+[01:26:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5 by Eclipse Adoptium; OS Linux arch amd64 version 6.8.0-117-generic
+[01:26:17] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[01:26:17] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider fmlearlywindow does not support default, switching to dummyprovider
+[01:26:17] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/user/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[01:26:18] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for com.github.LlamaLad7:MixinExtras
+[01:26:18] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.4.jar!/META-INF/jars/MixinExtras-0.5.4.jar
+[01:26:18] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for io.github.llamalad7:mixinextras-forge
+[01:26:18] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.4.jar
+[01:26:18] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: Found 2 dependencies adding them to mods collection
+[01:26:18] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[01:26:18] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/user/.minecraft/assets, --assetIndex, 34, --width, 1280, --height, 720]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.lwjgl.system.Library$$Lambda/0x000000002355c000 in module org.lwjgl (jar:file:///home/user/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.3/7ab5265a73d8a959ed62332d546536ae6be2f0d5/lwjgl-3.4.3.jar!/)
+WARNING: Use --enable-native-access=org.lwjgl to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.lwjgl.util.vma.LibVma$$Lambda/0x00000000235ad400 in module org.lwjgl.vma (jar:file:///home/user/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-vma/3.4.3/816a6ac87f1e447e5346ca0e7a1078353f51fbd6/lwjgl-vma-3.4.3.jar!/)
+WARNING: Use --enable-native-access=org.lwjgl.vma to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.lwjgl.stb.LibSTB$$Lambda/0x00000000235b7c00 in module org.lwjgl.stb (jar:file:///home/user/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.4.3/cdce54785bd3758e44a81f345d6260774d921c78/lwjgl-stb-3.4.3.jar!/)
+WARNING: Use --enable-native-access=org.lwjgl.stb to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.lwjgl.opengl.GL$$Lambda/0x00000000235b3400 in module org.lwjgl.opengl (jar:file:///home/user/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.4.3/b81769ee48050f8c71e70839505f350bf9219d90/lwjgl-opengl-3.4.3.jar!/)
+WARNING: Use --enable-native-access=org.lwjgl.opengl to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[01:26:19] [Datafixer Bootstrap #0/INFO] [mojang/DataFixerBuilder]: 307 Datafixer optimizations took 341 milliseconds
+[01:26:21] [pool-5-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.4).
+[01:26:22] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/user/minetex/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.2/forge-26.3-66.1.2.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[01:26:22] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/user/minetex/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.2/forge-26.3-66.1.2.jar%230!/data/.mcassetsroot' uses unexpected schema
+[01:26:22] [Render thread/INFO] [mojang/MinecraftServicesDiscoveryService]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[01:26:22] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[01:26:22] [Render thread/ERROR] [minecraft/Options]: Error parsing option value 2 for option Simulation Distance: Value 2 outside of range [5:17]
+[01:26:22] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.4.3+4
+[01:26:22] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: App name: Minecraft
+[01:26:22] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: App version: 26.3
+[01:26:22] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[01:26:22] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[01:26:22] [Render thread/ERROR] [minecraft/Minecraft]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77) ~[forge-26.3-66.1.2.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76) ~[forge-26.3-66.1.2.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491) [forge-26.3-66.1.2.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272) [forge-26.3-66.1.2.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.2/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.2.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.2/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.2.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:270) [slime-launcher-0.2.1.jar:0.2.1]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:256) [slime-launcher-0.2.1.jar:0.2.1]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.1.jar:0.2.1]
+Transformer Audit:
+  com.mojang.renderpearl.backend.opengl.GlBackend
+    REASON: classloading
+  com.mojang.renderpearl.backend.opengl.GlDevice
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: mixin
+    PLUGIN: accesstransformer:BEFORE
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+    PLUGIN: mixin:APP:minetex.mixins.json:BookLifecycleMixin
+    PLUGIN: mixin:APP:minetex.mixins.json:SignLifecycleMixin
+    PLUGIN: mixin:APP:minetex-sign-smoke.mixins.json:SignSmokeClientMixin
+    PLUGIN: mixin:APP:minetex-sign-smoke.mixins.json:SignFilterOverrideMixin
+    PLUGIN: mixin:AFTER
+  net.minecraft.client.main.Main
+    REASON: classloading
+[01:26:22] [Render thread/INFO] [mojang/VulkanBackend]: Optional FeatureSet [AMD Buffer Marker] not supported
+[01:26:22] [Render thread/INFO] [mojang/VulkanBackend]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[01:26:22] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [Calibrated Timestamps]
+[01:26:22] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [Wireframe]
+[01:26:22] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [EXT MultiDraw]
+[01:26:22] [Render thread/INFO] [minecraft/Minecraft]: Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)
+[01:26:22] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[01:26:22] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[01:26:22] [Render thread/INFO] [mojang/Window]: Created window using SDL video driver: x11
+[01:26:22] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.2, for MC 26.3 with MCP 20260918.230105
+[01:26:22] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v66.1.2 Initialized
+[01:26:22] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[01:26:23] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, vanilla, mod:minetex, mod:forge
+[01:26:23] [Download-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[01:26:23] [Download-1/ERROR] [mojang/RealmsClient]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) ~[forge-26.3-66.1.2.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.2.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+Transformer Audit:
+  com.mojang.realmsclient.client.RealmsClient
+    REASON: classloading
+[01:26:24] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-17.0.01.hex, loading
+[01:26:24] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-17.0.01.hex, loading
+[01:26:24] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_pua-17.0.01.hex, loading
+[01:26:25] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[01:26:25] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: AHEAD Current: 66.1.2 Target: null
+[01:26:28] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device No Output
+[01:26:28] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[01:26:28] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:26:28] [Download-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[01:26:28] [Download-1/ERROR] [mojang/RealmsAvailability]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) ~[forge-26.3-66.1.2.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:337) ~[forge-26.3-66.1.2.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:50) [forge-26.3-66.1.2.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+Transformer Audit:
+  com.mojang.realmsclient.RealmsAvailability
+    REASON: classloading
+  com.mojang.realmsclient.client.RealmsClient
+    REASON: classloading
+[01:26:30] [Render thread/ERROR] [minecraft/OptionInstance]: Illegal option value 2 for Simulation Distance
+MINETEX_SIGN_SMOKE red proof: blank projected screenshot rectangle rejected
+MINETEX_SIGN_SMOKE natural TitleScreen; backend=Vulkan; device=llvmpipe (LLVM 20.1.2, 256 bits)
+[01:26:31] [Worker-Main-1/INFO] [minecraft/AdvancementTree]: Loaded 1866 advancements
+[01:26:31] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.3
+[01:26:31] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[01:26:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./saves/sign-world-1793409990581/serverconfig/forge-server.toml is not correct. Correcting
+[01:26:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[01:26:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[01:26:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[01:26:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[01:26:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[01:26:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[01:26:32] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[01:26:32] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[01:26:32] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[01:26:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:overworld
+[01:26:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_nether
+[01:26:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_end
+[01:26:32] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[01:26:33] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 48 chunks for player spawn...
+[01:26:33] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[01:26:33] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[01:26:33] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 20%
+[01:26:33] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 1688 ms
+[01:26:34] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:04999341] logged in with entity id 1 at (0.5, 4.0, 7.5)
+[01:26:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev joined the game
+[01:26:34] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 2, from 10
+[01:26:34] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[01:26:34] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[01:26:34] [Render thread/WARN] [minecraft/ShaderManager]: Requested post effect does not exist: minecraft:end_of_frame
+[01:26:34] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[01:26:34] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[01:26:34] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[01:26:34] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[01:26:34] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[01:26:35] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[01:26:35] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[01:26:35] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[01:26:35] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[01:26:37] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[01:26:37] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[01:26:37] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, vanilla, mod:minetex, mod:forge
+[01:26:37] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[01:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:overworld
+[01:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_nether
+[01:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_end
+[01:26:37] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-17.0.01.hex, loading
+[01:26:37] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-17.0.01.hex, loading
+[01:26:37] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_pua-17.0.01.hex, loading
+[01:26:40] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device No Output
+[01:26:40] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[01:26:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:26:40] [Render thread/WARN] [minecraft/ShaderManager]: Requested post effect does not exist: minecraft:end_of_frame
+MINETEX_SIGN_SMOKE red proof: actual old sky-ground capture rejected; projected glowing-white formula contains visible screenshot ink; pixels=0; box=PixelBox[left=629, top=335, right=649, bottom=379]
+MINETEX_SIGN_SMOKE post-reload positive projected formula ink=43; box=PixelBox[left=629, top=335, right=649, bottom=379]
+MINETEX_SIGN_SMOKE captured reload-visual; projected formula ink boxes=[PixelBox[left=629, top=335, right=649, bottom=379]]
+[01:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:26:44] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Verbindung getrennt
+[01:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev hat das Spiel verlassen
+[01:26:44] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[01:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:overworld
+[01:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_nether
+[01:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_end
+MINETEX_SIGN_SMOKE RELOAD_VISUAL PASS
+[01:26:45] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+
+BUILD SUCCESSFUL in 35s
+12 actionable tasks: 1 executed, 11 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

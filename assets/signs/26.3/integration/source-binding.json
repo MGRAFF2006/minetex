@@ -1,0 +1,342 @@
+{
+  "status": "source-only authoritative-main integration; no merged-head client/build run",
+  "source_merge_head": "ef6d77b2bd3d6346aad7e155c219943ecb595a08",
+  "source_merge_tree": "b82605b06aac7a34d2f6cdd515858a0e2dc8dad0",
+  "authoritative_main": "430b4bcd525f03703d167652b1f8f39473a6a0cf",
+  "main_tree": "ad7f114734e3c9ccf08d09daa5038983fb9fe2b4",
+  "synthetic_book73_plus_e233_tree": "ad7f114734e3c9ccf08d09daa5038983fb9fe2b4",
+  "preserved_pre_main": "074689906d9ace8beb448237ac45beddf4a4af8f",
+  "production_runtime_source": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "reload_runtime_source": "cdca08557a02d4dacad499614f0b8ed6b030503e",
+  "premerge_audited_files": 109,
+  "premerge_changed_files": [
+    "forge/build.gradle"
+  ],
+  "forge_delta": "two legacy-only literal version-list expansions; both exclude26.3; normalizing them yields the exact frozen file",
+  "selected_game_files": {
+    "java/dev/minetex/client/FormulaGlyphs.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/FormulaGlyphs.java",
+      "sha256": "4162da9bf6ef3392c9d0bf66b3da9cd419eb13870af7cb7ba4736722952b1288"
+    },
+    "java/dev/minetex/client/FormulaText.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/FormulaText.java",
+      "sha256": "1784adf9666fc6a3b835e617e459107c99c2a4fe3f59efde4e25af307bdd3b5e"
+    },
+    "java/dev/minetex/client/mixin/ChatComponentMixin.java": {
+      "source": "common/src/main/java/dev/minetex/client/mixin/ChatComponentMixin.java",
+      "sha256": "4732c635cd47a1edb86ffee74e8c5b6b7d29e254f6cdc92225a137d39b44487f"
+    },
+    "java/dev/minetex/client/mixin/FontMixin.java": {
+      "source": "common/src/main/java/dev/minetex/client/mixin/FontMixin.java",
+      "sha256": "cf104d0b2a1d8c8459446edc402b9b09bf5760d940aad93e1daa43a78064c909"
+    },
+    "java/dev/minetex/client/mixin/GuiMessageMixin.java": {
+      "source": "common/src/main/java/dev/minetex/client/mixin/GuiMessageMixin.java",
+      "sha256": "9d64ffcdd2d7c5b528de1fa46931d0d482ef6d4ae5dbf4462a45d5783c9d270e"
+    },
+    "resources/minetex.mixins.json": {
+      "source": "inline/mc263/src/main/resources/minetex.mixins.json",
+      "sha256": "bcdfd9cd6e482313b33e986dc3865a9ff9970b8b1ca744230f75e3cac46653ec"
+    },
+    "java/dev/minetex/client/BookInlineLayout.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/BookInlineLayout.java",
+      "sha256": "7dd8f5a11d2e0bfef95bd6380dd67821f67cb09bd5873c939435d5b78036dc43"
+    },
+    "java/dev/minetex/client/SignFrameState.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/SignFrameState.java",
+      "sha256": "33f073b3d14c56690a4c6a2fa0df09189c1d1c8946a61ce547fb386ae448dd5b"
+    },
+    "java/dev/minetex/client/SignInlineLayout.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/SignInlineLayout.java",
+      "sha256": "5b20514e8b6d50a504a1ae7fbe1e756e9919b7d0edcae789cf2c90b148a4965c"
+    },
+    "java/dev/minetex/client/SignRowLayout.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/SignRowLayout.java",
+      "sha256": "4a600f0f9b42ce7fe90411ed62cce69529193a2cd28a042656bf2fd52c309841"
+    },
+    "java/dev/minetex/client/mixin/BookLifecycleMixin.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/mixin/BookLifecycleMixin.java",
+      "sha256": "cc04fdb28f2b1f8ef39cd10130df9c50c647f8d1e372579d5de7b61f62079ab2"
+    },
+    "java/dev/minetex/client/mixin/BookScreenLifecycleMixin.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/mixin/BookScreenLifecycleMixin.java",
+      "sha256": "0c07ec3009aece3186e8fba509bb9b3c57549da04a61c43382a6d46a891626e7"
+    },
+    "java/dev/minetex/client/mixin/BookViewScreenMixin.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/mixin/BookViewScreenMixin.java",
+      "sha256": "3075721a534896f0c8008c425e83f99ea749feb7ec44b222de29a9646b256a89"
+    },
+    "java/dev/minetex/client/mixin/SignLifecycleMixin.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/mixin/SignLifecycleMixin.java",
+      "sha256": "149a9ca4c9a47a7813a807f97011b0783126c165db3aaafabaf78613407a681a"
+    },
+    "java/dev/minetex/client/mixin/SignRendererMixin.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/mixin/SignRendererMixin.java",
+      "sha256": "09523ba04ca396488cbda5442df138bd8972901fd3810b77c6b13da793c90103"
+    },
+    "java/dev/minetex/client/mixin/SignWorldRenderMixin.java": {
+      "source": "inline/mc263/src/main/java/dev/minetex/client/mixin/SignWorldRenderMixin.java",
+      "sha256": "1ad77c206c195ce2497209101a83c36f60b991bbc218d9aedac16bcf359be7b6"
+    },
+    "java/dev/minetex/document/client/DocumentCompileScreen.java": {
+      "source": "document-client/src/main/java/dev/minetex/document/client/DocumentCompileScreen.java",
+      "sha256": "b8c86464dc8c5b24584815c9d7159251571a47d518054249caecaea53c0fb3ff"
+    },
+    "java/dev/minetex/document/client/DocumentLibraryScreen.java": {
+      "source": "document-client/src/main/java/dev/minetex/document/client/DocumentLibraryScreen.java",
+      "sha256": "2f8fd4ae50ce10ef61ea17c0933a2c30241c9673bc51b9d1c763ecdb4a4789ff"
+    },
+    "java/dev/minetex/document/client/DocumentNavigation.java": {
+      "source": "document-client/src/main/java/dev/minetex/document/client/DocumentNavigation.java",
+      "sha256": "9033fc69fd080f1c686e22323801b7a9d72f9c6573a5b1312e8678080b42e26e"
+    },
+    "java/dev/minetex/document/client/DocumentReaderScreen.java": {
+      "source": "document-client/src/main/java/dev/minetex/document/client/DocumentReaderScreen.java",
+      "sha256": "0b10a40dd7eab656e28a785f9391bc4a47e1b242dfb95d1e5b3076751e7caa4d"
+    },
+    "java/dev/minetex/document/client/mixin/DocumentScreenMixin.java": {
+      "source": "document-client/src/main/java/dev/minetex/document/client/mixin/DocumentScreenMixin.java",
+      "sha256": "39490738ee99e28569cc182ab2f87984956efe57f0a8fe999012dc60b261d839"
+    },
+    "resources/minetex-documents.mixins.json": {
+      "source": "document-client/src/main/resources/minetex-documents.mixins.json",
+      "sha256": "9468f46c1e76d13b8b5517a6ac1a6abb5d6cf5d1a2aab27137fbc641419c5530"
+    }
+  },
+  "selected_game_digest": "d69c730a28a1426cb31fc1d42950dc5bd0c76b34171ac7d8bad0814ab186444d",
+  "all_production_files": {
+    "common/src/main/java/dev/minetex/client/FormulaGlyphs.java": "e7ac3c0be7dff2084b900b18fe2adc82aa36f2b68d612e5729c6227c1c8ede4f",
+    "common/src/main/java/dev/minetex/client/FormulaText.java": "eac172a30c3fcb24d0cead59e29f659ad8403944620962f032cdedea887331ee",
+    "common/src/main/java/dev/minetex/client/mixin/ChatComponentMixin.java": "4732c635cd47a1edb86ffee74e8c5b6b7d29e254f6cdc92225a137d39b44487f",
+    "common/src/main/java/dev/minetex/client/mixin/FontMixin.java": "cf104d0b2a1d8c8459446edc402b9b09bf5760d940aad93e1daa43a78064c909",
+    "common/src/main/java/dev/minetex/client/mixin/GuiMessageMixin.java": "9d64ffcdd2d7c5b528de1fa46931d0d482ef6d4ae5dbf4462a45d5783c9d270e",
+    "common/src/main/resources/minetex.mixins.json": "e059638206595ab23b84cc7305d51a466bcb728b804fab1a0efb33d5bb6e9022",
+    "core/build.gradle": "39538abd2b2219f867f38344cb822b62ade39789d57019e961dc72d8528065e6",
+    "core/src/main/java/dev/minetex/core/FormulaRenderer.java": "df230517924e591818baa8dbd807e5bd2c7d3203c5c0d1f6a4c6e84ac767c663",
+    "core/src/main/java/dev/minetex/core/MathParser.java": "c3b30ad0fb3fbb17b3db0bcfdc77a75297f08f1ed080b2e216928ca4be9f6388",
+    "core/src/test/java/dev/minetex/core/FormulaRendererTest.java": "f09d197fbc0aa126897c8536097d76a45b31368d11023b6a0112cf0efb70a7bc",
+    "core/src/test/java/dev/minetex/core/MathParserTest.java": "27118651cfacf98376f0d9cd1cac6778a678b70372195fe4a4b111b0a8e13e70",
+    "document-client/src/main/java/dev/minetex/document/client/DocumentCompileScreen.java": "b8c86464dc8c5b24584815c9d7159251571a47d518054249caecaea53c0fb3ff",
+    "document-client/src/main/java/dev/minetex/document/client/DocumentLibraryScreen.java": "2f8fd4ae50ce10ef61ea17c0933a2c30241c9673bc51b9d1c763ecdb4a4789ff",
+    "document-client/src/main/java/dev/minetex/document/client/DocumentNavigation.java": "9033fc69fd080f1c686e22323801b7a9d72f9c6573a5b1312e8678080b42e26e",
+    "document-client/src/main/java/dev/minetex/document/client/DocumentReaderScreen.java": "0b10a40dd7eab656e28a785f9391bc4a47e1b242dfb95d1e5b3076751e7caa4d",
+    "document-client/src/main/java/dev/minetex/document/client/mixin/DocumentScreenMixin.java": "39490738ee99e28569cc182ab2f87984956efe57f0a8fe999012dc60b261d839",
+    "document-client/src/main/resources/minetex-documents.mixins.json": "9468f46c1e76d13b8b5517a6ac1a6abb5d6cf5d1a2aab27137fbc641419c5530",
+    "document/README.md": "f28650c2692713f067b9ddb46ab8f1b957f7b95442c0aae46f51ca1b5ffa3598",
+    "document/build.gradle": "9f0467bc1a24069a1c5216dc990eadccfb318e7ddbe61277581c77611973cb17",
+    "document/src/main/java/dev/minetex/document/PdfProtocol.java": "57ac02ec334396dd644dbb0ba202ebc69095590749ecca75acd1bfd0e5e4a927",
+    "document/src/main/java/dev/minetex/document/PdfSession.java": "f414fa243070234f8405815ddafff1f9ad68d30ae9d57eb34a1bbe05ac37d819",
+    "document/src/main/java/dev/minetex/document/TectonicJob.java": "1ac515448dd36d4e584d32a008dda6fb980fadf3f29a0cd42a028a1d28fa6f91",
+    "document/src/test/java/dev/minetex/document/PdfSessionTest.java": "284a182b7f162959b4c50fd41bd32dfec14fd5568e47b838d6985436c6127c22",
+    "document/src/test/java/dev/minetex/document/TectonicJobTest.java": "418fb9d5e34d699dff59aa5adc745901bd732963b16cac28c77a25e1f2004442",
+    "document/src/worker/java/dev/minetex/document/PdfWorker.java": "4d4248890017ce203704392cae0d1d977d0b038f912d35019727c40ae179f7a4",
+    "fabric/src/main/resources/fabric.mod.json": "58d71772655e3b4c1e7890839fae87e99b03265cf86a4e0e5570d3e5c38376c2",
+    "forge/src/main/java/dev/minetex/forge/MineTeXForge.java": "f75645e52eb449cb3468a1a15e4accc3440e739031834c36f5d6520423387d05",
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-1.0.7/COPYING": "df84246204e3c54cd24aebbc23714235f5fc41d754d53b65444a2afbf070130f",
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-1.0.7/LICENSE": "55a1524c2889cd2e2cdc9c345090973798782923e0dc022cb7e55e0dc2ba6e2a",
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-cyrillic-1.0.7/COPYING": "df84246204e3c54cd24aebbc23714235f5fc41d754d53b65444a2afbf070130f",
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-cyrillic-1.0.7/LICENSE": "bc4446cb54fdc17bf39ad6183eb98412e304fa97a7606e8f52a7e0618327a6b8",
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-greek-1.0.7/COPYING": "df84246204e3c54cd24aebbc23714235f5fc41d754d53b65444a2afbf070130f",
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-greek-1.0.7/LICENSE": "ee9d62bb7a1af24e102197a574c96dd6e76b37a147c575e3b035782658b57d8a",
+    "forge/src/main/resources/META-INF/mods.toml": "31de7302b1f9e4545dd57bc5c5d6917384f3aedaa43f70cd0bcb0bebfdcac4de",
+    "inline/mc263/src/main/java/dev/minetex/client/BookInlineLayout.java": "7dd8f5a11d2e0bfef95bd6380dd67821f67cb09bd5873c939435d5b78036dc43",
+    "inline/mc263/src/main/java/dev/minetex/client/FormulaGlyphs.java": "4162da9bf6ef3392c9d0bf66b3da9cd419eb13870af7cb7ba4736722952b1288",
+    "inline/mc263/src/main/java/dev/minetex/client/FormulaText.java": "1784adf9666fc6a3b835e617e459107c99c2a4fe3f59efde4e25af307bdd3b5e",
+    "inline/mc263/src/main/java/dev/minetex/client/SignFrameState.java": "33f073b3d14c56690a4c6a2fa0df09189c1d1c8946a61ce547fb386ae448dd5b",
+    "inline/mc263/src/main/java/dev/minetex/client/SignInlineLayout.java": "5b20514e8b6d50a504a1ae7fbe1e756e9919b7d0edcae789cf2c90b148a4965c",
+    "inline/mc263/src/main/java/dev/minetex/client/SignRowLayout.java": "4a600f0f9b42ce7fe90411ed62cce69529193a2cd28a042656bf2fd52c309841",
+    "inline/mc263/src/main/java/dev/minetex/client/mixin/BookLifecycleMixin.java": "cc04fdb28f2b1f8ef39cd10130df9c50c647f8d1e372579d5de7b61f62079ab2",
+    "inline/mc263/src/main/java/dev/minetex/client/mixin/BookScreenLifecycleMixin.java": "0c07ec3009aece3186e8fba509bb9b3c57549da04a61c43382a6d46a891626e7",
+    "inline/mc263/src/main/java/dev/minetex/client/mixin/BookViewScreenMixin.java": "3075721a534896f0c8008c425e83f99ea749feb7ec44b222de29a9646b256a89",
+    "inline/mc263/src/main/java/dev/minetex/client/mixin/SignLifecycleMixin.java": "149a9ca4c9a47a7813a807f97011b0783126c165db3aaafabaf78613407a681a",
+    "inline/mc263/src/main/java/dev/minetex/client/mixin/SignRendererMixin.java": "09523ba04ca396488cbda5442df138bd8972901fd3810b77c6b13da793c90103",
+    "inline/mc263/src/main/java/dev/minetex/client/mixin/SignWorldRenderMixin.java": "1ad77c206c195ce2497209101a83c36f60b991bbc218d9aedac16bcf359be7b6",
+    "inline/mc263/src/main/resources/minetex.mixins.json": "bcdfd9cd6e482313b33e986dc3865a9ff9970b8b1ca744230f75e3cac46653ec"
+  },
+  "all_production_digest": "707d5e30ae455b836a93f764a0baaeb9631e9dcc65a30910c964a2c64ca6ad37",
+  "fixture_input_count": 47,
+  "fixture_input_digest": "03c310dc1ba106403d5f7ad863a1b9f99c329fe8fd25f9946327b8cabf557d4d",
+  "production_identical_to_952": true,
+  "selected_identical_to_074_and_952": true,
+  "fixtures_identical_to_074": true,
+  "compat_tree_identical_to_main": true,
+  "legacy_catalog_targets": 23,
+  "latest_only_inline_targets": [
+    "26.3"
+  ],
+  "premerge_to_source_merge_diff": [
+    "M\tcompat/README.md",
+    "A\tcompat/evidence/1.19.1-chat.png",
+    "A\tcompat/evidence/1.19.1-runtime.json",
+    "A\tcompat/evidence/1.19.1-verification.json",
+    "A\tcompat/evidence/1.19.2-chat.png",
+    "A\tcompat/evidence/1.19.2-regression.json",
+    "A\tcompat/evidence/1.19.2-runtime.json",
+    "A\tcompat/evidence/1.19.2-viewport-red.png",
+    "A\tcompat/evidence/1.19.2-viewport.json",
+    "A\tcompat/evidence/1.19.3-chat.png",
+    "A\tcompat/evidence/1.19.3-regressions.json",
+    "A\tcompat/evidence/1.19.3-runtime.json",
+    "A\tcompat/evidence/1.19.4-chat.png",
+    "A\tcompat/evidence/1.19.4-runtime.json",
+    "A\tcompat/mc1191-production-smoke/README.md",
+    "A\tcompat/mc1191-production-smoke/src/main/resources/META-INF/mods.toml",
+    "A\tcompat/mc1191-production-smoke/src/main/resources/minetex-production-target.json",
+    "A\tcompat/mc1192-production-smoke/README.md",
+    "A\tcompat/mc1192-production-smoke/src/main/resources/META-INF/mods.toml",
+    "A\tcompat/mc1192-production-smoke/src/main/resources/minetex-production-target.json",
+    "A\tcompat/mc1192-smoke/README.md",
+    "A\tcompat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeAudio.java",
+    "A\tcompat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeMessages.java",
+    "A\tcompat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeScreen.java",
+    "A\tcompat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeVertexDraw.java",
+    "A\tcompat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeViewport.java",
+    "A\tcompat/mc1192-smoke/src/main/java/dev/minetex/smoke/mixin/DrawObserverMixin.java",
+    "A\tcompat/mc1192-smoke/tests/README.md",
+    "A\tcompat/mc1192-smoke/tests/SmokeViewportProbe.java",
+    "A\tcompat/mc1192/src/main/java/dev/minetex/client/mixin/ChatComponentMixin.java",
+    "A\tcompat/mc1193-production-smoke/README.md",
+    "A\tcompat/mc1193-production-smoke/src/main/resources/META-INF/mods.toml",
+    "A\tcompat/mc1193-production-smoke/src/main/resources/minetex-production-target.json",
+    "A\tcompat/mc1193-smoke/README.md",
+    "A\tcompat/mc1193-smoke/src/main/java/dev/minetex/smoke/SmokeVertexDraw.java",
+    "A\tcompat/mc1194-production-smoke/README.md",
+    "A\tcompat/mc1194-production-smoke/src/main/resources/META-INF/mods.toml",
+    "A\tcompat/mc1194-production-smoke/src/main/resources/minetex-production-target.json",
+    "A\tcompat/mc1194-smoke/README.md",
+    "A\tcompat/mc1194-smoke/src/main/java/dev/minetex/smoke/SmokeScreen.java",
+    "A\tcompat/mc1194-smoke/src/main/java/dev/minetex/smoke/mixin/DrawObserverMixin.java",
+    "A\tcompat/mc1194-smoke/src/main/java/dev/minetex/smoke/mixin/StartupMixin.java",
+    "A\tcompat/mc1194-smoke/tests/test-startup.py",
+    "A\tcompat/mc1194/README.md",
+    "A\tcompat/mc1194/src/main/java/dev/minetex/client/FormulaTexture.java",
+    "A\tcompat/mc1194/src/main/java/dev/minetex/client/mixin/ChatComponentMixin.java",
+    "M\tcompat/mc1206-smoke/src/main/java/dev/minetex/smoke/SmokeGeometry.java",
+    "A\tcompat/mc1206-smoke/src/main/java/dev/minetex/smoke/SmokeVertexDraw.java",
+    "M\tcompat/mc1215-smoke/src/main/java/dev/minetex/smoke/SmokeGeometry.java",
+    "A\tcompat/pre12111-smoke/src/main/java/dev/minetex/smoke/SmokeAudio.java",
+    "A\tcompat/pre12111-smoke/src/main/java/dev/minetex/smoke/SmokeBounds.java",
+    "M\tcompat/pre12111-smoke/src/main/java/dev/minetex/smoke/SmokeGeometry.java",
+    "M\tcompat/pre12111-smoke/src/main/java/dev/minetex/smoke/SmokeHarness.java",
+    "A\tcompat/pre12111-smoke/src/main/java/dev/minetex/smoke/SmokeMessages.java",
+    "A\tcompat/pre12111-smoke/tests/README.md",
+    "A\tcompat/pre12111-smoke/tests/SmokeBoundsNativeProbe.java",
+    "M\tcompat/versions.json",
+    "M\tforge/build.gradle"
+  ],
+  "sign_diff_vs_merged_main": [
+    "M\tREADME.md",
+    "A\tassets/signs/26.3/README.md",
+    "A\tassets/signs/26.3/checkpoint.json",
+    "A\tassets/signs/26.3/export-checksums.json",
+    "A\tassets/signs/26.3/export-manifest.json",
+    "A\tassets/signs/26.3/fabric-details.json",
+    "A\tassets/signs/26.3/fabric-interaction-hanging-back-width-checked.png",
+    "A\tassets/signs/26.3/fabric-interaction.json",
+    "A\tassets/signs/26.3/fabric-lifetime.json",
+    "A\tassets/signs/26.3/fabric-standing-fit-front-2m.png",
+    "A\tassets/signs/26.3/fabric-standing-refused-with-valid-front-2m.png",
+    "A\tassets/signs/26.3/fabric-world-slice.json",
+    "A\tassets/signs/26.3/forge-details.json",
+    "A\tassets/signs/26.3/forge-hanging-fit-front-2m.png",
+    "A\tassets/signs/26.3/forge-interaction.json",
+    "A\tassets/signs/26.3/forge-lifetime.json",
+    "A\tassets/signs/26.3/forge-standing-fit-red-front-2m.png",
+    "A\tassets/signs/26.3/forge-standing-fit-red-front-2m.rows.txt",
+    "A\tassets/signs/26.3/forge-wall-hanging-fit-back-2m.png",
+    "A\tassets/signs/26.3/forge-wall-hanging-fit-unlit-front-2m.rows.txt",
+    "A\tassets/signs/26.3/forge-world-slice.json",
+    "A\tassets/signs/26.3/reload-visual/README.md",
+    "A\tassets/signs/26.3/reload-visual/REJECTED-fabric-lifetime-healthy-reload.png",
+    "A\tassets/signs/26.3/reload-visual/REJECTED-forge-lifetime-healthy-reload.png",
+    "A\tassets/signs/26.3/reload-visual/checksums.json",
+    "A\tassets/signs/26.3/reload-visual/closure.json",
+    "A\tassets/signs/26.3/reload-visual/fabric-backend.txt",
+    "A\tassets/signs/26.3/reload-visual/fabric-reload-visual.json",
+    "A\tassets/signs/26.3/reload-visual/fabric-reload-visual.log",
+    "A\tassets/signs/26.3/reload-visual/fabric-reload-visual.png",
+    "A\tassets/signs/26.3/reload-visual/fabric-reload-visual.rows.txt",
+    "A\tassets/signs/26.3/reload-visual/fabric.png.reload-visual.passed",
+    "A\tassets/signs/26.3/reload-visual/fixture-build.log",
+    "A\tassets/signs/26.3/reload-visual/forge-backend.txt",
+    "A\tassets/signs/26.3/reload-visual/forge-reload-visual.json",
+    "A\tassets/signs/26.3/reload-visual/forge-reload-visual.log",
+    "A\tassets/signs/26.3/reload-visual/forge-reload-visual.png",
+    "A\tassets/signs/26.3/reload-visual/forge-reload-visual.rows.txt",
+    "A\tassets/signs/26.3/reload-visual/forge.png.reload-visual.passed",
+    "A\tassets/signs/26.3/reload-visual/manifest.json",
+    "A\tassets/signs/26.3/reload-visual/runner.log",
+    "A\tassets/signs/26.3/reload-visual/source-inventory.json",
+    "A\tassets/signs/26.3/reload-visual/window.json",
+    "M\tfabric/build.gradle",
+    "M\tforge/build.gradle",
+    "M\tinline/mc263/src/main/java/dev/minetex/client/FormulaGlyphs.java",
+    "M\tinline/mc263/src/main/java/dev/minetex/client/FormulaText.java",
+    "A\tinline/mc263/src/main/java/dev/minetex/client/SignFrameState.java",
+    "A\tinline/mc263/src/main/java/dev/minetex/client/SignInlineLayout.java",
+    "A\tinline/mc263/src/main/java/dev/minetex/client/SignRowLayout.java",
+    "A\tinline/mc263/src/main/java/dev/minetex/client/mixin/SignLifecycleMixin.java",
+    "A\tinline/mc263/src/main/java/dev/minetex/client/mixin/SignRendererMixin.java",
+    "A\tinline/mc263/src/main/java/dev/minetex/client/mixin/SignWorldRenderMixin.java",
+    "M\tinline/mc263/src/main/resources/minetex.mixins.json",
+    "A\tscripts/verify-inline-signs.sh",
+    "A\tscripts/verify-sign-contracts.sh",
+    "A\tscripts/verify-sign-profiles.sh",
+    "A\tscripts/verify-sign-reload.sh",
+    "A\tsign-smoke/README.md",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/SignInteractionSmokeHarness.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/SignLifetimeSmokeHarness.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/SignSmokeHarness.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/SignSubmitTrace.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignEditAccessor.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignFilterOverrideMixin.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignLifetimePreparedMixin.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignLifetimeShutdownMixin.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignLifetimeSubmitMixin.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignRenderTraceMixin.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignSmokeClientMixin.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignSubmitTraceMixin.java",
+    "A\tsign-smoke/src/main/java/dev/minetex/signsmoke/mixin/SignTextureTraceMixin.java",
+    "A\tsign-smoke/src/main/resources/fabric.mod.json",
+    "A\tsign-smoke/src/main/resources/minetex-sign-smoke.mixins.json",
+    "A\tsign-smoke/src/test/java/dev/minetex/signsmoke/SignFrameStateProbe.java",
+    "A\tsign-smoke/src/test/java/dev/minetex/signsmoke/SignRowLayoutProbe.java"
+  ],
+  "original771_verified": true,
+  "original_manifest_sha256": "871f7b5dde8d85363d8e9dc79ee921423908b678dd88bf75e7ee06d362f7d78f",
+  "reload19_verified": true,
+  "reload_manifest_sha256": "72261edfc7336b7457365b341b3b0c9c15afed4c504ad705f1977c243507ca15",
+  "previous_shipping_artifacts": {
+    "fabric": {
+      "sha256": "ee3ad7a3c1f034558ade42e4e7cdaf175f9ae3664b4992bd761ce7e9b4dde488",
+      "kind": "previous real-client shipping artifact; NOT a new merged-head build"
+    },
+    "forge": {
+      "sha256": "053eaf7634221c609c3a18212879e15cfce9923ab56a77428bbed57f94cce4eb",
+      "kind": "previous real-client shipping artifact; NOT a new merged-head build"
+    }
+  },
+  "static_shipping_contract": "latest-only overlay/config, fixture exclusions and release metadata retained; existing artifact mixins match selected config; Java25 and helperJava8 build declarations unchanged",
+  "offline_probes": {
+    "command": "JAVA_HOME=<existing JDK17> bash scripts/verify-sign-contracts.sh",
+    "max_heap_mib": 128,
+    "result": "PASS retirement normal/no-op/nested/direct/exception/identity/world-replacement/shutdown; PASS52rowgeometry checks",
+    "execution_point": "660631d, whose complete tree is identical to source_merge_head"
+  },
+  "review_scope_note": "read-only integration audit is not independent final feature/bug review; parent owns exact final HEAD review and CI",
+  "attribution": {
+    "agent": "minetex-inline-books",
+    "role": "source integration",
+    "runtime": "T3 Code/Codex",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  },
+  "actions_not_performed": [
+    "Boat resume/jobs",
+    "Gradle build",
+    "game/toolchain download",
+    "push",
+    "PR creation",
+    "watch"
+  ]
+}

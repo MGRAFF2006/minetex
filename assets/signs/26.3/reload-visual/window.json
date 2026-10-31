@@ -1,0 +1,14 @@
+{
+  "sandbox": "bx_32zu57ft",
+  "memoryGiB": 4,
+  "ttl_seconds": 900,
+  "expiryUTC": "2026-10-31T01:38:40.834Z",
+  "pid": 15974,
+  "source": "cdca08557a02d4dacad499614f0b8ed6b030503e",
+  "production_unchanged": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "commands": [
+    "bash scripts/verify-sign-reload.sh"
+  ],
+  "baseline_export_manifest_sha256": "871f7b5dde8d85363d8e9dc79ee921423908b678dd88bf75e7ee06d362f7d78f",
+  "offline_ink_probe": "prior actual2m box629,335..649,379 rejected both preserved sky-ground PNGs with zero pixels; runtime must repeat using fresh native projection"
+}

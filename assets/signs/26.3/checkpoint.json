@@ -1,0 +1,210 @@
+{
+  "state": "local executable assertions passed; post-reload visual math image gap; parent integration, independent review and CI pending",
+  "scope": "latest26.3-only sign rendering; no new release/backport/OpenGL or universal readability claim",
+  "base": "73fe2122d8a90eb35fbe5580b5c69a8698c06325",
+  "runtime_source_head": "5c7725caaa22284cf9c83d5dd41738c5f9046c04",
+  "source_files_verified": 410,
+  "production_source_head": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "world_source": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "interaction_source": "736bae76b340cb19f16acf7bfc35964aca025c53",
+  "details_fabric_game_source": "736bae76b340cb19f16acf7bfc35964aca025c53",
+  "details_forge_game_and_report_source": "5c7725caaa22284cf9c83d5dd41738c5f9046c04",
+  "details_report_correction": "full reported basenames; all88 expected names and fresh log lines independently required; game assertions unchanged",
+  "lifetime_source": "5c7725caaa22284cf9c83d5dd41738c5f9046c04",
+  "per_loader": {
+    "world_captures": 64,
+    "details_captures": 88,
+    "interaction_captures": 28,
+    "lifetime_render_retire_cycles_in_one_world": 129,
+    "native_texture_ids": 128,
+    "byte_refusal": {
+      "before_count": 64,
+      "before_bytes": 8328256,
+      "candidate_bytes": 132620,
+      "limit": 8388608
+    }
+  },
+  "regressions": {
+    "source": "952bfd88d2381da65765ff81675ee655a06e1500",
+    "production_unchanged_since": "952bfd88d2381da65765ff81675ee655a06e1500",
+    "both_book_128_texture_stress": "passed",
+    "both_book_lectern_28_states": "passed",
+    "both_chat263": "passed",
+    "both_original12pt_booktabs_reader_compiler": "passed",
+    "tests": {
+      "core": {
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "document": {
+        "tests": 17,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    "test_execution": "unchanged core/document tasks UP-TO-DATE; passing XML retained"
+  },
+  "artifacts": {
+    "fabric": {
+      "sha256": "ee3ad7a3c1f034558ade42e4e7cdaf175f9ae3664b4992bd761ce7e9b4dde488",
+      "bytes": 4728143,
+      "unchanged_document_classes": 22,
+      "worker_sha256": "16a932fa21685f2113963b8620a2d6fafaa19532338b3cec5469c8060eb26318",
+      "class_majors": {
+        "dev/minetex/client/SignInlineLayout.class": 69,
+        "dev/minetex/core/FormulaRenderer.class": 52,
+        "dev/minetex/document/TectonicJob.class": 52
+      },
+      "fixtures_excluded": true,
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    },
+    "forge": {
+      "sha256": "053eaf7634221c609c3a18212879e15cfce9923ab56a77428bbed57f94cce4eb",
+      "bytes": 4768307,
+      "unchanged_document_classes": 22,
+      "worker_sha256": "16a932fa21685f2113963b8620a2d6fafaa19532338b3cec5469c8060eb26318",
+      "class_majors": {
+        "dev/minetex/client/SignInlineLayout.class": 69,
+        "dev/minetex/core/FormulaRenderer.class": 52,
+        "dev/minetex/document/TectonicJob.class": 52
+      },
+      "fixtures_excluded": true,
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    }
+  },
+  "limits": [
+    "software Vulkan llvmpipe only",
+    "controlled default/forced-Unicode fonts; no arbitrary resource-pack/mod-route claim",
+    "1/2/4m FOV70 and35degree views captured; no general readability guarantee",
+    "matrix text supplied by server; native source width limits unchanged",
+    "test-only filtering branch override, not an account-setting test",
+    "support-free wall backs used to isolate rendering; no placement/survival claim",
+    "caught world-render failure retains bounded resources and leaves sign math raw until client restart"
+  ],
+  "diagnostics": [
+    "first saved-world reopen stopped at native experimental confirmation; fixed scoped native UI continuation, all27 prior assertions retained plus28th capture",
+    "detail report verifier initially duplicated filename prefix; corrected to exact full filename set without game assertion changes"
+  ],
+  "compute": {
+    "sandbox": "bx_32zu57ft",
+    "memoryGiB": 4,
+    "expiryUTC": "2026-10-31T01:16:30.464Z",
+    "source_pids": [
+      14293,
+      21065,
+      30913,
+      41622,
+      47872,
+      54099
+    ],
+    "one_window": true,
+    "stoppedUTC": "2026-10-31T01:10:26.990Z",
+    "snapshotCompletedUTC": "2026-10-31T01:10:26.954Z",
+    "resumed_again": false
+  },
+  "attribution": {
+    "agent": "minetex-inline-books",
+    "role": "sign implementation and serial compute",
+    "runtime": "T3 Code/Codex",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  },
+  "export_manifest_sha256": "871f7b5dde8d85363d8e9dc79ee921423908b678dd88bf75e7ee06d362f7d78f",
+  "export_entries_verified": 771,
+  "visual_review": {
+    "per_loader": {
+      "world": 64,
+      "details": 88,
+      "interaction": 28
+    },
+    "method": "all captures inspected in contact sheets; selected native-size captures also inspected",
+    "healthy_reload": "normal screenshots miss sign; native glyph preparation, no-overlap/bounds and same live view assertions passed; clear post-reload math image remains unverified",
+    "panorama": "six real native faces captured after reload; not a replacement for clear post-reload visual math evidence",
+    "far_and_third_person": "outline selection verified, no readability claim"
+  },
+  "selected_files": {
+    "export-manifest.json": {
+      "export_path": "manifest.json",
+      "sha256": "871f7b5dde8d85363d8e9dc79ee921423908b678dd88bf75e7ee06d362f7d78f"
+    },
+    "export-checksums.json": {
+      "export_path": "checksums.json",
+      "sha256": "95710a768e7cdf004d05a2efb26985c8d5db0816765cde0801e1af426cf5e8db"
+    },
+    "fabric-world-slice.json": {
+      "export_path": "sign-runtime/fabric-world-slice.json",
+      "sha256": "59ac53e48c7005969446f7ab0b4a73da316f51904605e4b7e5f3457a63104e5f"
+    },
+    "fabric-details.json": {
+      "export_path": "sign-runtime/fabric-details.json",
+      "sha256": "c8f2313cf6ea99c37eed8c41ff768e48917b2391eb8967c93135ce11261bb059"
+    },
+    "fabric-interaction.json": {
+      "export_path": "sign-runtime/fabric-interaction.json",
+      "sha256": "02439939225752e4f6cdff154019409c94aba6668bed23e90e0ca20127bc61ab"
+    },
+    "fabric-lifetime.json": {
+      "export_path": "sign-runtime/fabric-lifetime.json",
+      "sha256": "522a1b4baacef059c9c39f608ac6fac672d57535f8514ad1a8ad1410e89f22fd"
+    },
+    "forge-world-slice.json": {
+      "export_path": "sign-runtime/forge-world-slice.json",
+      "sha256": "fe3466a33a99b810ba3811c121e52aacdd337de3eeb1ee227f4fa89678575563"
+    },
+    "forge-details.json": {
+      "export_path": "sign-runtime/forge-details.json",
+      "sha256": "4cba11c83d153bb1caccfdc87e3abf437770861b01bdefb2ba4d2e5c42c3facc"
+    },
+    "forge-interaction.json": {
+      "export_path": "sign-runtime/forge-interaction.json",
+      "sha256": "02439939225752e4f6cdff154019409c94aba6668bed23e90e0ca20127bc61ab"
+    },
+    "forge-lifetime.json": {
+      "export_path": "sign-runtime/forge-lifetime.json",
+      "sha256": "522a1b4baacef059c9c39f608ac6fac672d57535f8514ad1a8ad1410e89f22fd"
+    },
+    "fabric-standing-fit-front-2m.png": {
+      "export_path": "sign-runtime/fabric-standing-fit-front-2m.png",
+      "sha256": "4dd86f6eab72db57e9cbcbf60de78f2c58433d3b221aa5e40ab4c294c00f96d7"
+    },
+    "forge-wall-hanging-fit-back-2m.png": {
+      "export_path": "sign-runtime/forge-wall-hanging-fit-back-2m.png",
+      "sha256": "cae45220b9ef66e728ce50bc4dedfc9dd109bfd22b25c92ccbd1360ac805449d"
+    },
+    "forge-hanging-fit-front-2m.png": {
+      "export_path": "sign-runtime/forge-hanging-fit-front-2m.png",
+      "sha256": "79a85631970ef67f8f06d9d69b525f183449b847dcfebbae7cad406310951445"
+    },
+    "fabric-standing-refused-with-valid-front-2m.png": {
+      "export_path": "sign-runtime/fabric-standing-refused-with-valid-front-2m.png",
+      "sha256": "980aab67efe2de3c1b18d4a3d7afa6183a41a9d73c007a247be4f1d0b3f67b84"
+    },
+    "fabric-interaction-hanging-back-width-checked.png": {
+      "export_path": "sign-runtime/fabric-interaction-hanging-back-width-checked.png",
+      "sha256": "dc0e0757ce6b928f0f3cc2001b7e86ccc2250d9bd65ed4a4a7cb854ec7830c98"
+    },
+    "forge-standing-fit-red-front-2m.png": {
+      "export_path": "sign-runtime/forge-standing-fit-red-front-2m.png",
+      "sha256": "ab76d5bc0aa247fc90b412d9307fbb0d594739f91031c434acfe79859701ceb3"
+    },
+    "forge-standing-fit-red-front-2m.rows.txt": {
+      "export_path": "sign-runtime/forge-standing-fit-red-front-2m.rows.txt",
+      "sha256": "c1ea56b899700adf111fe9fc820c86ad67e49e3853af538734030b3afa0f547c"
+    },
+    "forge-wall-hanging-fit-unlit-front-2m.rows.txt": {
+      "export_path": "sign-runtime/forge-wall-hanging-fit-unlit-front-2m.rows.txt",
+      "sha256": "ee5c0cb0b3286e39c45baa0d2c059211b0e212696e56c42bb6076c72dfb830ff"
+    }
+  }
+}
