@@ -1,0 +1,305 @@
+{
+  "status": "SOURCE_AUDIT_ONLY_NOT_SUPPORTED",
+  "minecraft": "1.18.1",
+  "date": "2026-10-31",
+  "timezone": "Europe/Berlin",
+  "base": "5041687e43bae1b95bbb0792de0a7b0c7523d442",
+  "reference_executed_runtime": "35ae9f0d087f974778bdb34eb68826f432023a6f",
+  "preserved_refs": {
+    "1182_private": "fb1c1d201764d7fc4af418e6b9ba7c0f6e858cf2",
+    "1182_review": "5041687e43bae1b95bbb0792de0a7b0c7523d442",
+    "PR29": "cba494d1eb0550daf058e2c1af000ed4a5030279",
+    "historic_private119": "1b919998341ba5b037ad45824f145a48a054a788"
+  },
+  "candidate_not_catalog_entry": {
+    "forge": "1.18.1-39.1.2",
+    "recommended_distinct": "1.18.1-39.1.0",
+    "java": 17,
+    "installer_sha1": "5995ae06814a2d2d8dcf4d099435d5161af730fc"
+  },
+  "primary_urls": {
+    "release": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.18.1.html",
+    "installer_checksum": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.1-39.1.2/forge-1.18.1-39.1.2-installer.jar.sha1",
+    "userdev": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.1-39.1.2/forge-1.18.1-39.1.2-userdev.jar",
+    "fmlloader_sources": "https://maven.minecraftforge.net/net/minecraftforge/fmlloader/1.18.1-39.1.2/fmlloader-1.18.1-39.1.2-sources.jar",
+    "forge_sources": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.1-39.1.2/forge-1.18.1-39.1.2-sources.jar",
+    "mcp_config": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.18.1-20211210.034407/mcp_config-1.18.1-20211210.034407.zip"
+  },
+  "official_mapping": {
+    "version_url": "https://piston-meta.mojang.com/v1/packages/7ff864e988a2c29907154d5f9701e87e5d5e554a/1.18.1.json",
+    "version_sha1": "7ff864e988a2c29907154d5f9701e87e5d5e554a",
+    "mappings_url": "https://piston-data.mojang.com/v1/objects/99ade839eacf69b8bed88c91bd70ca660aee47bb/client.txt",
+    "mappings_sha1": "99ade839eacf69b8bed88c91bd70ca660aee47bb",
+    "mappings_sha256": "a7a4109255dfb74b9552b339482f0714bb0e7e7143d1059b0bf62a526d2c2a84",
+    "mapping_bytes": 6611464
+  },
+  "text_entry_hashes": [
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/installer.sha1",
+      "bytes": 40,
+      "sha256": "0f62fe665033bda33090d2b7278f5200e5d30584aed5fdb6b80281dd31c7206e"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/userdev-config.json",
+      "bytes": 8283,
+      "sha256": "cef560c8af072cb76b617b20642ad5f948768b9d8b00f5c4a0cb2e018952455f"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/config.json",
+      "bytes": 8309,
+      "sha256": "9fed0c956d373f17add1eda1065833740cd6828ef8763834890f24fc1ec5c5ef"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/CommonLaunchHandler.java",
+      "bytes": 3327,
+      "sha256": "593810814bc40f4080aadd0796a0e27f24c43b2bc5aec2c728dc945173e31e78"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/CommonDevLaunchHandler.java",
+      "bytes": 6036,
+      "sha256": "d57e1fca0889e5eb2cdaa807b0ce1ea685f5e4fce93f7f844031c67509bba837"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/CommonUserdevLaunchHandler.java",
+      "bytes": 2746,
+      "sha256": "cdf28c2a26c6308f775764c8f8516f9655574be3eb370a6bbb1c16f771792411"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/ModValidator.java",
+      "bytes": 4038,
+      "sha256": "290f03be1765af144a694414674a4cc7a5201974caaa17ba0970cfac34534861"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/FMLLoader.java",
+      "bytes": 13128,
+      "sha256": "381eac6b32d6a41615697884285b822030439064171b4268af6fd525defd1b23"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/Minecraft.java.patch",
+      "bytes": 27516,
+      "sha256": "a67f1f4391f7e43bddcbc03337b1ffe3026a7916766eef4869e4edaadd004d0b"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/LoadingOverlay.java.patch",
+      "bytes": 1240,
+      "sha256": "5ed58386a301b303dda475bebba2788b0531a09ba7c832a6fa89aa22268efa9d"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/Gui.java.patch",
+      "bytes": 3022,
+      "sha256": "6299fe2a5dd2e9a7cd8c9dabd954774150b1a1c2d03a47398a057e31b121c998"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/Options.java.patch",
+      "bytes": 2666,
+      "sha256": "ae287af6502b4b9788a64ce7cdb9194605995e72ec310bb01f9b85a7fe1c8203"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/ForgeIngameGui.java",
+      "bytes": 32847,
+      "sha256": "213f824a99b71cfe0fad85b7369b20727a68e82784471470b029818acd06e0f4"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/ClientModLoader.java",
+      "bytes": 10300,
+      "sha256": "80434afa2d67b8d7ecbcf9a53d985dea7754346b0b76974532bdb9201844c756"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/userdev-entries.txt",
+      "bytes": 45417,
+      "sha256": "2fb565ba75d6a89c70b56f77147c383a1d1124878c4c350e7a69f009ff0d10cf"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/mcp_config-1_18_1-20211210_034407_zip-entries.txt",
+      "bytes": 44140,
+      "sha256": "7539b0e047a8a14211e6578a7b769874313086e1eb090117dec1a9fea01195cd"
+    }
+  ],
+  "fetch_manifests": [
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/fetch-manifest.json",
+      "bytes": 1989,
+      "sha256": "a22d4306e43961046c940f88791e815898f9bf591f357e352210858081c9ede4"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/forge-1_18_1-39_1_2-sources_jar-fetch.json",
+      "bytes": 1569,
+      "sha256": "cd5c075029e07ba3b0d14c5e56d7aab190a7ca63d0ce467f2cceba2b63d1cb37"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/forge-1_18_1-39_1_2-userdev_jar-fetch.json",
+      "bytes": 2656,
+      "sha256": "f45e4d0a9ad96c0f1ace35dcdd4d20284b8e1d84cc1e59f1564e39a936f5ad9d"
+    },
+    {
+      "scratch_file": "/tmp/minetex-1181-audit/mcp_config-1_18_1-20211210_034407_zip-fetch.json",
+      "bytes": 1004,
+      "sha256": "7bdcee8438ebf4d09ee213535f051df884abd1158fa0bb36aa4504dbde51e48f"
+    }
+  ],
+  "archive_transfer_policy": "Userdev/Forge sources/MCP: HTTP ranges for central directory and selected text entries only. FML loader source-only archive selected Java retained. Official mappings text fetched; no game/JDK/plugin binaries downloaded.",
+  "module_contract": {
+    "MOD_CLASSES": "{source_roots}",
+    "grouping": "File.pathSeparator entries, modid%%path, every grouped path-list added to modstream",
+    "layer": "ModValidator.getModResources -> Layer.GAME candidate SecureJars",
+    "modules": [
+      "cpw.mods:bootstraplauncher:1.0.0",
+      "cpw.mods:securejarhandler:1.0.3",
+      "org.ow2.asm:asm-commons:9.2",
+      "org.ow2.asm:asm-util:9.2",
+      "org.ow2.asm:asm-analysis:9.2",
+      "org.ow2.asm:asm-tree:9.2",
+      "org.ow2.asm:asm:9.2"
+    ],
+    "modlauncher": "9.1.3",
+    "mixin": "0.8.5",
+    "client_main": "cpw.mods.bootstraplauncher.BootstrapLauncher",
+    "client_jvm_args": [
+      "-p",
+      "{modules}",
+      "--add-modules",
+      "ALL-MODULE-PATH",
+      "--add-opens",
+      "java.base/java.util.jar=cpw.mods.securejarhandler",
+      "--add-exports",
+      "java.base/sun.security.util=cpw.mods.securejarhandler",
+      "--add-exports",
+      "jdk.naming.dns/com.sun.jndi.dns=java.naming"
+    ],
+    "forceExit": true,
+    "ignoreList": "bootstraplauncher,securejarhandler,asm-commons,asm-util,asm-analysis,asm-tree,asm,client-extra,fmlcore,javafmllanguage,mclanguage,forge-",
+    "mergeModules": "jna-5.8.0.jar,jna-platform-58.0.jar,java-objc-bridge-1.0.0.jar",
+    "effective_FG_inheritance": "NOT_RUN; actual grouped paths/full317-byte oracle required"
+  },
+  "launcher_boundary": {
+    "FG": "7.0.29",
+    "Slime": "0.2.1",
+    "cached_primary_sources": [
+      {
+        "scratch_file": "/tmp/minetex-1202-launch-research/fg29-sources/net/minecraftforge/gradle/internal/Tools.java",
+        "bytes": 554,
+        "sha256": "df77d7cb57f9990696b3dbdfac0f425e99131ab452d4867866b7f8449d4e6053"
+      },
+      {
+        "scratch_file": "/tmp/minetex-1202-launch-research/slime21-sources/net/minecraftforge/launcher/Main.java",
+        "bytes": 13601,
+        "sha256": "ad6b324c719ef9273125d11b352179ae41bd816944b60f4ada89be4fa3eb8bea"
+      }
+    ],
+    "prior1182_contract": {
+      "scratch_file": "/tmp/minetex-1182-launcher-diagnostic/cached-launcher-contract.json",
+      "bytes": 5619,
+      "sha256": "1e1666f45c766c7636e81eceab5f905189bbf062e61ff9bb36d15ff68bb18f8a"
+    },
+    "prior1182_actual_probe_sha256": "3fcf9d9ff3d148bcb3094c73113dc09c8ab070475b84053f6b2bdd40982f86ee",
+    "1181_actual_topology": "NOT_CAPTURED",
+    "decision": "Do not extend1182 run-only Bootstrap export by similarity. Capture exact1181 argv/module layer/export relationship and actual lookup first; route root change separately. No JDK-private opening/global flag."
+  },
+  "mcp": {
+    "coordinate": "de.oceanlabs.mcp:mcp_config:1.18.1-20211210.034407@zip",
+    "java": 17,
+    "decompile": {
+      "version": "net.minecraftforge:forgeflower:1.5.498.22",
+      "args": [
+        "-din=1",
+        "-rbr=1",
+        "-dgs=1",
+        "-asc=1",
+        "-rsy=1",
+        "-iec=1",
+        "-jvn=1",
+        "-isl=0",
+        "-iib=1",
+        "-bsm=1",
+        "-dcl=1",
+        "-log=TRACE",
+        "-cfg",
+        "{libraries}",
+        "{input}",
+        "{output}"
+      ],
+      "jvmargs": [
+        "-Xmx4G"
+      ],
+      "repo": "https://maven.minecraftforge.net/"
+    },
+    "ChatComponent_Font_GuiMessage_patch_entries": {
+      "userdev": [],
+      "mcp": []
+    },
+    "native_named_parity": "NOT_AUDITED; FF1.5.498.22 differs1182 .29; do not extend119 parity repair"
+  },
+  "mapped_contracts": [
+    "ChatComponent.render(PoseStack,int):void; four-argument addMessage(Component,int,int,boolean):void; addMessage(Component,int):void; rescaleChat():void; removeById(int):void; getClickedComponentStyleAt(double,double):Style; getHeight():int; getLinesPerPage():int all retain mapped types.",
+    "GuiMessage remains native addedTime:int/message:Object/id:int, ctor(int,Object,int), getMessage():Object/getAddedTime():int/getId():int. No GUI signature/tag attachment is mapped.",
+    "Font mapped member list identical: drawShadow(PoseStack,FormattedCharSequence,float,float,int):int; drawInBatch(FormattedCharSequence,float,float,int,boolean,Matrix4f,MultiBufferSource,boolean,int,int):int. GlyphInfo CPU advance interface identical.",
+    "FontSet getGlyphInfo(int):GlyphInfo/getGlyph(int):BakedGlyph retain signatures. 1181 lacks 1182 ZERO_WIDTH_NO_JOIN constants and getGlyphInfoForSpace(int); selected MineTeX files do not reference these.",
+    "LoadingOverlay ctor(Minecraft,ReloadInstance,Consumer,boolean), fields and mapped methods identical. Minecraft constructor GameConfig and reloadResourcePacks signatures remain; mappings do not count call sites.",
+    "Component/TextComponent/MutableComponent, ComponentRenderUtils, Gui, Matrix4f, Vector4f all mapped member types identical; Matrix4f.setIdentity():void exists.",
+    "Options eight fixture fields narratorStatus:NarratorStatus, guiScale:int, chatWidth/chatScale/chatHeightUnfocused/chatOpacity/chatLineSpacing/textBackgroundOpacity:double retain types. Native setSoundCategoryVolume(SoundSource,float):void exists."
+  ],
+  "unused_differences": [
+    "ChatComponent.scrollChat is (double)V in1181 instead of (int)V in1182; no selected production/named/production-fixture Java calls it.",
+    "ChatScreen.MOUSE_SCROLL_SPEED:int instead of double; logger types mostly Log4j instead of SLF4J; 1181 has no FogShape RenderSystem methods, no Screen.hideWidgets, different title copyright/32bitwarning and world-loading APIs. No selected Java references the differing members."
+  ],
+  "forge_source_contracts": [
+    "Exact39.1.2 Minecraft.java.patch retains initial callback and calls completeModLoading inside it before opening TitleScreen. completeModLoading can set LoadingErrorScreen for error OR warnings and return true normally. Existing independent natural-Title/error guards remain mandatory.",
+    "LoadingOverlay.java.patch byte-identical to40.3.12 (SHA256 5ed58386a301b303dda475bebba2788b0531a09ba7c832a6fa89aa22268efa9d). This does not prove whole loading-constructor topology.",
+    "ForgeIngameGui CHAT_PANEL_ELEMENT enables blending and default blend factors, then renderChat creates Chat event at(0,height-48), pushPose/translate(eventPos)/nativechat.render/popPose. Native vanilla caller still needs future bytecode audit."
+  ],
+  "capabilities": {
+    "GUI_metadata": "actual Component reference/raw list/ID73/addedTime, Options identity/direct saved field values",
+    "GUI_signature_tag_attachment": "No mapped GuiMessage attachment. Cannot prove GUI-attached preservation; no claim about unrelated transport APIs."
+  },
+  "candidate_design": "Reuse1182 late Java/font/text/Options/message/observer/style/page helpers, no new shared bridge indicated. Exact late1181 resource/TOML/production metadata only if native control flow confirms scoped spacing/page and intentional refresh-ID correction. No implementation/catalog change made.",
+  "proposed_regressions": {
+    "no_shared_runtime_change": [
+      "exact1181 installed genuineForge production/SRG",
+      "exact1181 Fabric named",
+      "exact1181 Forge named/fullverifier"
+    ],
+    "if_shared_helper_changes": "Fresh1182 all3 direct baseline; widen only for actual affected paths after root agreement",
+    "launcher_flag_if_proposed": "Exact1181 smoke+normal captures plus warm1182 baseline capture and negative119 capture, not unrelated client suite"
+  },
+  "closed_preclient_gates": [
+    "Actual vanilla AND Forge bytecode constructor-initial vs reload counts and callback forwarding; actual chat Font call routing/argument/originalreturn; explicit Options field read counts and scope; getHeight focused/unfocused complete branch/division control flow vs prepared named; private add4/removeById/refresh/rawinsert guards; matrix identity/GUIcaller placement.",
+    "Actual compile/AP/refmap/SRG/package plus effective module binding/full byte oracle; actual topology/module export lookup diagnostic before proposing target run flag.",
+    "Internal decompile log zero OOM/failed methods; native vanilla+installedForge+prepared named complete focused/unfocused getHeight and division parity; full native draw/style/page/refresh-ID semantics before adopting1182 production hook.",
+    "Actual original-first per-instance wrapper success/error/throw/two-instance probe; initial constructor only/later reload unwrapped; independent LoadingErrorScreen and naturalTitle guards.",
+    "Main+fixture AP/refmap/SRG/critical mapped refs, package/packmetadata/notices/core bytes/leak checks; actual inherited five-path group and complete317 core/math/font byte oracle; viewport13/option/nativehook probes."
+  ],
+  "executed": {
+    "boat_calls": false,
+    "builds": false,
+    "clients": false,
+    "game_jdk_plugin_binary_downloads": false,
+    "implementation": false,
+    "catalog_root_shared_edits": false,
+    "push_pr_watch": false
+  },
+  "leaf": {
+    "context": "/root/audit1181_lifecycle",
+    "report": {
+      "scratch_file": "/tmp/minetex-1181-lifecycle/report.json",
+      "bytes": 5875,
+      "sha256": "cafddf04265406de6a8c70edf198efcbf85bc084700e99b5ea9b0d69234f5770"
+    },
+    "comparison": {
+      "scratch_file": "/tmp/minetex-1181-lifecycle/selected-import-api-comparison.json",
+      "bytes": 32506,
+      "sha256": "8b240b217dd78b68226064f5a723fa9ef6632266a613886e5d70231f1ce0c9f8"
+    },
+    "selected_source_inventory": {
+      "scratch_file": "/tmp/minetex-1181-lifecycle/selected-java-inventory.json",
+      "bytes": 5924,
+      "sha256": "3ce49b2dfbf65ef59a37dc17b92077ab80666fee01f5f66d49f1f0b59a522cac"
+    }
+  },
+  "owner": {
+    "agent": "minetex-legacy-backport",
+    "context": "thread:delegated-task:command%3Amcp%3Ae0d26241-8747-443e-9d63-4a491d88d566%3Adelegate-task%3Aac1d64f7-97f6-4f7b-8192-fb352d7835b0",
+    "runtime": "T3 Code / Codex / OpenAI",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  }
+}

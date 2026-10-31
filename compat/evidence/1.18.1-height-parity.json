@@ -1,0 +1,74 @@
+{
+  "minecraft": "1.18.1",
+  "forge": "1.18.1-39.1.2",
+  "status": "PASS complete resolved-member/control-flow getHeight parity",
+  "scope": "Genuine installed SRG input vs prepared named Forge; read-only saved method comparison, not a post-Mixin runtime class dump. Separate native vanilla three-way comparison and real clients also passed.",
+  "full_report_sha256": "9e54b1d163aa4a81bebc32f1299dd28a2cce04746df7f122fc9843efc5a3dc4d",
+  "normalizer_sha256": "35a5a6ba2fa99b3dc99f34046438684e2be9ab09c5a52374aa93a1453da2800d",
+  "mapping_sha256": "4cafdfcbce0a013fe445ae5f4467fb544e0f992d0c6d6a04ac9193a4f945fa23",
+  "normalization": "Resolve exact owner/name/descriptor via generated mappings; preserve every opcode/non-CP operand/constant and canonical branch instruction target; no exception tables/switches present",
+  "canonical_instructions_sha256": "e27126dea2692180051a1b9f0e6365e7507a8e37bf00f246989d77aee8794201",
+  "opcode_count": 21,
+  "unique_resolved_members": [
+    [
+      "Field",
+      "net/minecraft/client/Minecraft",
+      "options",
+      "Lnet/minecraft/client/Options;"
+    ],
+    [
+      "Field",
+      "net/minecraft/client/Options",
+      "chatHeightFocused",
+      "D"
+    ],
+    [
+      "Field",
+      "net/minecraft/client/Options",
+      "chatHeightUnfocused",
+      "D"
+    ],
+    [
+      "Field",
+      "net/minecraft/client/Options",
+      "chatLineSpacing",
+      "D"
+    ],
+    [
+      "Field",
+      "net/minecraft/client/gui/components/ChatComponent",
+      "minecraft",
+      "Lnet/minecraft/client/Minecraft;"
+    ],
+    [
+      "Method",
+      "net/minecraft/client/gui/components/ChatComponent",
+      "getHeight",
+      "(D)I"
+    ],
+    [
+      "Method",
+      "net/minecraft/client/gui/components/ChatComponent",
+      "isChatFocused",
+      "()Z"
+    ]
+  ],
+  "inputs": [
+    {
+      "stage": "genuine-installed-SRG",
+      "jar_sha256": "9f65b0a810b1ebbb5444c3f96e09a60a06d23a4ba5a8e652980a0a247a853906",
+      "class_entry": "net/minecraft/client/gui/components/ChatComponent.class",
+      "class_sha256": "438a111468734ccbcb63216eaa211071ca0d09dad6089f2ecb197b5f3c895390",
+      "getter": "m_93814_"
+    },
+    {
+      "stage": "prepared-named-Forge",
+      "jar_sha256": "12fee9617e47ce7381dd6a7790e63aedde40affc03f572e175dac5012f2dbe88",
+      "class_entry": "net/minecraft/client/gui/components/ChatComponent.class",
+      "class_sha256": "9ee7f2256ef95314876fa01e136682970bbeab49475a181341899d271c796391",
+      "getter": "getHeight"
+    }
+  ],
+  "complete_resolved_members_and_control_flow_equal": true,
+  "119_repair_applied": false
+}

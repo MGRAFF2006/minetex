@@ -27,6 +27,7 @@
 | 1.19.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (42.0.9) |
 | 1.19 | 17 | Build and client verified | Build, repaired named client and packaged SRG client verified (41.1.0) |
 | 1.18.2 | 17 | Build and client verified | Build, named client and packaged SRG client verified (40.3.12) |
+| 1.18.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (39.1.2) |
 
 Verified on 2026-10-30 and 2026-10-31 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
@@ -222,3 +223,13 @@ matches installed SRG and prepared named height code on this version;
 the 1.19 development-game repair is not applied. Fresh 1.19 all-three-mode and
 1.19.3 Fabric regressions cover the shared literal/options fixture delegates.
 The older GUI record stores component/ID/time, with no signature/tag attachment.
+Minecraft 1.18.1 reuses the exact 1.18.2 production and fixture Java. Only exact
+metadata, the two composite Forge selectors and the client-export allowlist change.
+Both named clients and installed Forge 39.1.2 passed with identical visible
+[captures](evidence/1.18.1-chat.png); see the [runtime hash](evidence/1.18.1-runtime.json),
+[verification](evidence/1.18.1-verification.json) and [recipe](mc1181-production-smoke/README.md).
+Its own [launcher proof](evidence/1.18.1-launcher.json) preserves the older ten
+vendor arguments and seven-module path. [Resolved height parity](evidence/1.18.1-height-parity.json)
+passes without the 1.19 repair. The older native record/Options capability limits
+are the same as 1.18.2. Main integration is [statically bound](evidence/1.18.1-integration.json)
+to the tested inputs; it is not a fresh merged-head client run.
