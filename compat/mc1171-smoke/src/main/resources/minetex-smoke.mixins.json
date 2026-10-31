@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.minetex.smoke.mixin",
+  "compatibilityLevel": "JAVA_16",
+  "client": [
+    "SmokeClientMixin",
+    "ChatAccessor",
+    "DrawObserverMixin",
+    "StartupMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.4"
+}

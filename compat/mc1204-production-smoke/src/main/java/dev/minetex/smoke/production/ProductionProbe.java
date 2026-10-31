@@ -14,7 +14,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
 import java.util.jar.JarFile;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -93,7 +92,7 @@ public final class ProductionProbe {
     private static JsonObject expectedTarget() {
         try (InputStream input = ProductionSmokeMod.class.getResourceAsStream("/minetex-production-target.json")) {
             require(input != null, "fixture must embed its exact expected target");
-            JsonElement document = JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8));
+            JsonElement document = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8));
             require(document.isJsonObject(), "fixture target must be a JSON object");
             JsonObject expected = document.getAsJsonObject();
             require(expected.size() == 2, "fixture target must contain only Minecraft and Forge versions");
@@ -117,7 +116,12 @@ public final class ProductionProbe {
                 digest.update(buffer, 0, count);
             }
         }
-        return HexFormat.of().formatHex(digest.digest());
+        StringBuilder hash = new StringBuilder(64);
+        for (byte value : digest.digest()) {
+            hash.append(Character.forDigit((value >>> 4) & 15, 16));
+            hash.append(Character.forDigit(value & 15, 16));
+        }
+        return hash.toString();
     }
 
     private static void require(boolean condition, String description) {

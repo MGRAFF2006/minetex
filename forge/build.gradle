@@ -26,7 +26,7 @@ minecraft {
         configureEach {
             workingDir = layout.projectDirectory.dir(project.hasProperty('smoke')
                     ? "run/smoke-${rootProject.minecraft_version}" : "run/${rootProject.minecraft_version}")
-            if (rootProject.minecraft_version in ['1.20.2', '1.20.1', '1.20', '1.19.4', '1.19.3', '1.19.2', '1.19.1', '1.19', '1.18.2', '1.18.1', '1.18']) {
+            if (rootProject.minecraft_version in ['1.20.2', '1.20.1', '1.20', '1.19.4', '1.19.3', '1.19.2', '1.19.1', '1.19', '1.18.2', '1.18.1', '1.18', '1.17.1']) {
                 // These legacy loaders do not expose ordinary runtime dependencies in the GAME layer.
                 // Match the shipped mod's module without copying dependency classes.
                 environment(project.providers.provider {
@@ -52,7 +52,7 @@ minecraft {
     }
 }
 
-if (rootProject.minecraft_version in ['1.20.2', '1.20.1', '1.20', '1.19.4', '1.19.3', '1.19.2', '1.19.1', '1.19', '1.18.2', '1.18.1', '1.18']) {
+if (rootProject.minecraft_version in ['1.20.2', '1.20.1', '1.20', '1.19.4', '1.19.3', '1.19.2', '1.19.1', '1.19', '1.18.2', '1.18.1', '1.18', '1.17.1']) {
     tasks.matching { it.name == 'runClient' }.configureEach {
         dependsOn(project(':core').tasks.named('classes'))
     }
