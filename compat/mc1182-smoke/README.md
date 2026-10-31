@@ -1,7 +1,7 @@
-# Minecraft 1.18.2 private chat fixture
+# Minecraft 1.18.2 chat fixture
 
 The late fixture overlays passed both named loaders and genuine installed Forge
-production. The [private checkpoint](../evidence/1.18.2-verification.json) records
+production. The [verification record](../evidence/1.18.2-verification.json) records
 all hashes, gates, intentional native-ID correction and capability limits.
 
 The shared Harness differs by exactly 12 literal factory and 12 explicit option

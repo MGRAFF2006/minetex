@@ -1,12 +1,11 @@
-# Minecraft 1.18.2 private chat checkpoint
+# Minecraft 1.18.2 chat adapter
 
 Exact Forge 40.3.12/Fabric builds, both named clients and an official installed
-Forge production/SRG client passed privately at runtime source
+Forge production/SRG client passed at runtime source
 `35ae9f0d087f974778bdb34eb68826f432023a6f`. Required fresh 1.19 all three modes and
-1.19.3 Fabric matched their frozen image hashes. Root acceptance, independent
-final review, CI and publication remain pending; no public support is declared.
+1.19.3 Fabric matched their frozen image hashes. Independent final review, CI and merge remain separate gates.
 [Verification record](../evidence/1.18.2-verification.json) contains exact hashes
-and the local owned evidence bundle; [primary audit](../audits/1.18.2/README.md)
+and the owned evidence bundle; [primary audit](../audits/1.18.2/README.md)
 records the earlier source-only decision input.
 
 Late overlays replace Component.literal with TextComponent and supply CPU-only
@@ -38,3 +37,7 @@ while private IMPL_LOOKUP remained inaccessible. Final smoke/normal captures kee
 all 13 vendor JVM arguments in order, add exactly one export; warm 1.19 adds none.
 Production and Fabric launchers/dependencies/game classes are unchanged. This is
 separate from the exact 1.19 named-game repair, which is not applied to1.18.2.
+
+The accepted [capture](../evidence/1.18.2-chat.png),
+[loaded-artifact report](../evidence/1.18.2-runtime.json) and
+[launcher contract](../evidence/1.18.2-launcher.json) are retained with this layer.

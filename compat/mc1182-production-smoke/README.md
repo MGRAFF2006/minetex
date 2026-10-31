@@ -14,7 +14,45 @@ genuine runtime report to the unchanged final artifact again. The client-only
 Bootstrap export changes named development launching only, so production was not
 rerun merely for that flag. No expected artifact hash is accepted as probe input.
 
-This is a private verification checkpoint awaiting root acceptance and final
-review/CI/publication; see ../evidence/1.18.2-verification.json. GUI-attached
+This runtime proof has separate independent-review and CI/merge gates; see the
+[verification record](../evidence/1.18.2-verification.json). GUI-attached
 signature/tag preservation is not proved because native GuiMessage stores only
 component/ID/time. No claim about other transport APIs is made.
+
+## Reproduce the exact three-mode proof
+
+Use the [bounded runner profile](../README.md) with Gradle25 and client Java17.
+The installer may fetch official files; the recorded run reused checksum-verified
+caches and the existing isolated installation. The production launcher takes
+its module arguments from the exact installed profile.
+
+```sh
+./gradlew build -Pminecraft_version=1.18.2 --no-daemon --max-workers=1
+./gradlew :forge:renameJar :forge:renameProductionSmokeJar -PproductionSmoke -Pminecraft_version=1.18.2 --no-daemon --max-workers=1
+python3 scripts/check-forge-preparation.py 1.18.2
+python3 scripts/check-forge-srg.py 1.18.2
+python3 scripts/check-forge-srg-fixture.py 1.18.2
+python3 scripts/install-forge-1204-client.py "$CLIENT_ROOT" "$JAVA17" --minecraft-version 1.18.2
+python3 scripts/verify-forge-1204-client.py --minecraft-version 1.18.2 \
+  --client-root "$CLIENT_ROOT" --profile 1.18.2-forge-40.3.12 --java "$JAVA17" \
+  --artifact forge/build/1.18.2/libs/minetex-forge-1.18.2-0.1.0-srg.jar \
+  --fixture forge/build/1.18.2/proof-fixtures/minetex-production-smoke-forge-1.18.2-0.1.0-srg.jar \
+  --evidence build/smoke/1.18.2
+bash scripts/verify-version.sh 1.18.2
+```
+
+The named Forge run alone appends the exact Bootstrap package export; no global
+JVM flag or production game/dependency change is needed. Actual launcher probes
+reproduced missing-export failure and passed with the narrow export while JDK
+private lookup stayed inaccessible. Smoke and normal final argument captures
+retain all 13 inherited vendor arguments and add exactly one export; the warm
+1.19 control adds none. See the [launcher proof](../evidence/1.18.2-launcher.json).
+
+Full proof contains 144 checksummed payload files plus its manifest (145 regular
+files), including three own mod/fixture JARs and no game/tool binaries. The final
+executed source inventory is retained and matches the 64 unique runtime inputs.
+Seven fresh client captures cover this target in all three modes, 1.19 in all
+three modes and 1.19.3 Fabric; all required images were individually inspected.
+The export also retains older 1.19.3 Forge/combined reports as historical data;
+they are not fresh Forge regression evidence. The initial task-selection RED,
+audit-count RED and actual named-launch access RED remain preserved.

@@ -2,7 +2,7 @@
   "minecraft": "1.18.2",
   "forge": "1.18.2-40.3.12",
   "java": 17,
-  "status": "PASS private build/runtime checkpoint; root acceptance, independent final reviews and CI pending; not published",
+  "status": "PASS runtime and source provenance; independent final reviews, CI and merge are separate gates",
   "executed_source_head": "35ae9f0d087f974778bdb34eb68826f432023a6f",
   "base_frozen_pr29": "cba494d1eb0550daf058e2c1af000ed4a5030279",
   "authoritative_main_merged": "430b4bcd525f03703d167652b1f8f39473a6a0cf",
@@ -122,7 +122,15 @@
     "bundle_sha256": "f9380f6b1421c591d30d227467ee6d8029823b5ec487dee444847adcfcffb8b0",
     "manifest_files": 144,
     "uncompressed_owned_bytes": 4283604,
-    "jars": "exactly3 owned mod/fixture artifacts; no game/tool binaries or full-class javap exports"
+    "jars": "exactly3 owned mod/fixture artifacts; no game/tool binaries or full-class javap exports",
+    "payload_files": 144,
+    "regular_files_including_manifest": 145,
+    "historical_only": [
+      "clients/1.19.3/forge-srg-runtime.json",
+      "clients/1.19.3/forge-production-command.json",
+      "clients/1.19.3/verified.json"
+    ],
+    "historical_note": "Only Fabric was freshly rerun for 1.19.3. Retained Forge/combined reports are not fresh all-modes evidence."
   },
   "sandbox": {
     "id": "bx_qf4z8hwn",
@@ -136,5 +144,11 @@
     "ttlSeconds": 3600
   },
   "process_audit": "zero java/javac/Xvfb before explicit stop; snapshot/cache preserved; no second window/VM/resize",
-  "publication": "no push, PR, watch or public support claim; parent owns next decision"
+  "publication": "Verification evidence does not itself establish publication or merge; see the associated PR.",
+  "final_source_provenance": {
+    "frozen_input_inventory_sha256": "dfb7ce199ad73056d7a14ebe85f5c9d557c3cf78e0f9c608a318c3e0ea94c456",
+    "runtime_input_paths": 64,
+    "frozen_owner_checkpoint": "fb1c1d201764d7fc4af418e6b9ba7c0f6e858cf2",
+    "after_runtime_delta": "Documentation/evidence and one test EOF trim; actual34case hook probe rerun. All executed Java/resources/core/loader/root inputs identical."
+  }
 }

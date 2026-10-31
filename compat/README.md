@@ -26,6 +26,7 @@
 | 1.19.2 | 17 | Build and client verified | Build, named client and packaged SRG client verified (43.5.2) |
 | 1.19.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (42.0.9) |
 | 1.19 | 17 | Build and client verified | Build, repaired named client and packaged SRG client verified (41.1.0) |
+| 1.18.2 | 17 | Build and client verified | Build, named client and packaged SRG client verified (40.3.12) |
 
 Verified on 2026-10-30 and 2026-10-31 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
@@ -208,3 +209,15 @@ branch needs a pinned [build-only development repair](../gradle/forge-native-cha
 with checksum-verified prepared official input; normal builds and shipping mod
 JARs are independent of it. No GUI-attached signature or online transport claim
 is made for this exact target.
+
+Minecraft 1.18.2 adapts TextComponent, CPU-only glyph metrics and direct Options
+fields. Only rendering/hit-test spacing reads change; native height and saved
+options remain intact. Both named clients and installed Forge 40.3.12 passed:
+[capture](evidence/1.18.2-chat.png), [runtime hash](evidence/1.18.2-runtime.json),
+[verification](evidence/1.18.2-verification.json), [recipe](mc1182-production-smoke/README.md).
+The exact client-only [Bootstrap package export](evidence/1.18.2-launcher.json)
+fixes development launch access while leaving production and Fabric launchers
+unchanged. Complete native/named height control flow matches on this version;
+the 1.19 development-game repair is not applied. Fresh 1.19 all-three-mode and
+1.19.3 Fabric regressions cover the shared literal/options fixture delegates.
+The older GUI record stores component/ID/time, with no signature/tag attachment.

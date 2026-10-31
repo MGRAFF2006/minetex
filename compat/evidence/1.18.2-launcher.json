@@ -1,0 +1,42 @@
+{
+  "minecraft": "1.18.2",
+  "forge": "1.18.2-40.3.12",
+  "root_fix": "31a49337fd681db43c9deff88321e59d424ef6b7",
+  "runtime_cherry_pick": "35ae9f0d087f974778bdb34eb68826f432023a6f",
+  "flag": "--add-exports=cpw.mods.bootstraplauncher/cpw.mods.bootstraplauncher=ALL-UNNAMED",
+  "scope": "Forge client run only, exact target, normal and smoke; public append preserves inherited userdev options",
+  "actual_bootstrap_module": "cpw.mods.bootstraplauncher",
+  "actual_bootstrap_layer": "boot",
+  "actual_probe_report_sha256": "3fcf9d9ff3d148bcb3094c73113dc09c8ab070475b84053f6b2bdd40982f86ee",
+  "actual_probe_status": "PASS actual captured topology: narrow Bootstrap export alone fixes actual Slime lookup while IMPL_LOOKUP remains inaccessible",
+  "bootstrap_main_invoked_in_probe": false,
+  "game_started_in_probe": false,
+  "jvm_private_lookup_accessible": false,
+  "captures": {
+    "status": "PASS exactly scoped run-only export; smoke/normal vendor13 order intact; warm119 absent",
+    "captures": [
+      {
+        "case": "smoke1182",
+        "new_export_count": 1,
+        "java_launcher": "/home/user/.gradle/jdks/eclipse_adoptium-17-amd64-linux.2/bin/java",
+        "vendor_flags_retained": true,
+        "client_started": false
+      },
+      {
+        "case": "normal1182",
+        "new_export_count": 1,
+        "java_launcher": "/home/user/.gradle/jdks/eclipse_adoptium-17-amd64-linux.2/bin/java",
+        "vendor_flags_retained": true,
+        "client_started": false
+      },
+      {
+        "case": "negative119",
+        "new_export_count": 0,
+        "java_launcher": "/home/user/.gradle/jdks/eclipse_adoptium-17-amd64-linux.2/bin/java",
+        "vendor_flags_retained": true,
+        "client_started": false
+      }
+    ]
+  },
+  "actual_game_result": "Named Forge then full target verifier PASS; all three target PNGs identical. Actual shipping artifacts unchanged."
+}
