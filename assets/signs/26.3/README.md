@@ -3,7 +3,9 @@
 This checkpoint records local implementation verification, with parent main
 integration, independent final review and CI still pending. It makes no released
 support or backport claim. [Display/lifetime contracts and recipes](../../../sign-smoke/README.md)
-describe the exact scope.
+describe the exact scope. The original post-reload visual gap below was closed
+by a separate [targeted fixture follow-up](reload-visual/README.md); the original
+checkpoint, captures and 771-entry checksum inventory remain unchanged.
 
 Production is frozen at `952bfd88d2381da65765ff81675ee655a06e1500`, above the
 accepted book base `73fe2122d8a90eb35fbe5580b5c69a8698c06325`. Later commits change
@@ -24,8 +26,10 @@ Visual review covered all 64 + 88 + 28 states per loader through contact sheets,
 with selected full-size originals checked. **The normal healthy-reload screenshots
 miss the sign.** Native post-reload preparation, alternate-font bounds/no overlap
 and same live texture view assertions passed, but a clear image showing math
-after that reload remains unverified. Panorama images exercise the direct render
-and retirement path; they do not close this visual gap. The parent was notified.
+after that reload was unverified in this first checkpoint. Panorama images
+exercise the direct render and retirement path; they did not close that gap.
+The follow-up now rejects the original sky/ground images and supplies clear
+positive post-reload math captures on both loaders, without rewriting this proof.
 
 Selected originals, unmodified from the full export:
 
@@ -78,7 +82,8 @@ later visual finding and confirmed sandbox stop without altering the original
 evidence. Selected originals here have their export paths and hashes recorded
 there. The full export remains with the parent handoff; this Git subset is small.
 
-One authorized 4 GiB window was used. The sandbox stopped at
+This first checkpoint used one authorized 4 GiB window. The sandbox stopped at
 2026-10-31 02:10:26.990 Europe/Berlin, before its 02:16:30.464 expiry, with its
 snapshot retained. No additional window, cold game/toolchain preparation,
-dependency installation or network TeX warming was used.
+dependency installation or network TeX warming was used for that checkpoint.
+The separately authorized targeted reload window is recorded in its follow-up.

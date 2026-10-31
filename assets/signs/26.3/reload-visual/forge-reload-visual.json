@@ -1,0 +1,13 @@
+{
+  "scope": "targeted-healthy-reload-visual",
+  "old_capture_rejected": true,
+  "negative_reason": "projected glowing-white formula contains visible screenshot ink; pixels=0; box=PixelBox[left=629, top=335, right=649, bottom=379]",
+  "positive_ink_pixels": 43,
+  "custom_formula_boxes": 1,
+  "completed_world_frames_after_reload": 25,
+  "projected_box": "PixelBox[left=629, top=335, right=649, bottom=379]",
+  "force_unicode": true,
+  "language": "de_de",
+  "positive_png_sha256": "c042a4897807efdf33c24db8611a2e82b7ba5c4017aeb19af7f2c593a0833407",
+  "negative_png_sha256": "6f196da32fbbec4f3a3c32756fadb93daacc940cfdca8f72b8298734c0afbe2b"
+}

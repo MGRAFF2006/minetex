@@ -4,7 +4,8 @@ This is development verification for Minecraft 26.3 only. Both real Fabric and
 Forge clients compiled and passed the local runtime assertions below. Parent
 integration, independent final review and CI remain pending; this checkpoint
 does not establish released support or general world readability. The single
-authorized compute window ended with its sandbox stopped.
+full compute window and the authorized narrow reload follow-up both ended with
+their sandbox stopped.
 
 ## Display contract
 
@@ -97,7 +98,8 @@ exercise Minecraft font preparation, GPU views or world rendering.
 ## Local runtime acceptance
 
 The single acceptance list below passed its executable assertions on both
-loaders. The image limitation for the reload stage is recorded separately below.
+loaders. The original reload image limitation and its targeted correction are
+recorded separately below.
 
 - Both real 26.3 loaders: natural Title startup, isolated integrated world,
   actual front/back text on all four sign variants, fixed FOV and 1/2/4 m plus
@@ -158,7 +160,35 @@ visual math evidence. The reload assertions instead observe actual post-reload
 native glyph preparation, alternate-font row bounds/no overlap, and the same
 live DynamicTexture view. Subsequent six-face panorama captures exercise direct
 rendering and queued retirement; they do not replace a clear post-reload math
-image. This remaining image gap is handed to the parent explicitly.
+image. These original captures remain rejected/limited evidence.
+
+The fixture-only follow-up at `cdca08557a02d4dacad499614f0b8ed6b030503e`
+closes that gap. It reuses the established glowing-white FIT fraction at 2 m,
+performs the same actual forced-Unicode/`de_de` resource reload, then restages
+server and client camera positions. A dedicated marker after native
+`LevelRenderer.endFrame()` requires genuinely completed world frames, fresh
+submitted custom glyphs and native bounds before screenshot capture. The exact
+existing world ink oracle is applied both to the preserved old sky/ground image
+and to the new image at the new native projected formula bounds.
+
+Both loaders rejected their old image with zero white ink pixels and accepted
+their new image with 43, after 25 completed world frames. Both new original-size
+images were visually inspected: prose and fraction are visible inside the face
+without overlap or clipping. [The follow-up proof](../assets/signs/26.3/reload-visual/README.md)
+records positive and negative PNGs, native row traces, fresh logs and hashes.
+Run only this targeted mode with:
+
+```sh
+MINETEX_SIGN_RELOAD_BASELINES=/absolute/preserved/sign-runtime \
+    bash scripts/verify-sign-reload.sh
+```
+
+The baseline directory must contain the unmodified
+`fabric-lifetime-healthy-reload.png` and `forge-lifetime-healthy-reload.png`.
+The mode is selected only by `MINETEX_SIGN_RELOAD_VISUAL=1`; default world,
+detail, interaction and lifetime modes keep their existing paths and assertions.
+No production code changed, so the earlier broad runtime and regression results
+remain tied to their original revisions; they were not rerun for this correction.
 
 Both 128-session book texture tests, both complete 28-state book/lectern flows,
 both 26.3 chat regressions and both unchanged original 12 pt/booktabs
@@ -172,5 +202,6 @@ Runtime/source revisions, artifact hashes, selected captures, rejected fixture
 diagnostics and the complete exported checksum inventory are recorded in
 [`assets/signs/26.3`](../assets/signs/26.3/README.md). Production has not changed
 since `952bfd88d2381da65765ff81675ee655a06e1500`; later runtime checkpoints contain
-fixture/report fixes only. No production, fixture or assertion changes were made
-after the final runtime source `5c7725caaa22284cf9c83d5dd41738c5f9046c04`.
+fixture/report fixes only. Broad runtime source is
+`5c7725caaa22284cf9c83d5dd41738c5f9046c04`; the later targeted visual correction
+is fixture-only and preserves those checkpoints and their original evidence.

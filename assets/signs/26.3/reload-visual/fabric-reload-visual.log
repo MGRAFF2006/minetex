@@ -1,0 +1,169 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :fabric
+Fabric Loom: 1.19.3
+
+> Configure project :forge
+Minecraft Maven is up-to-date, took 0:00.449
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :document:compileJava UP-TO-DATE
+> Task :document:compileWorkerJava UP-TO-DATE
+> Task :document:processWorkerResources NO-SOURCE
+> Task :document:workerClasses UP-TO-DATE
+> Task :document:workerJar UP-TO-DATE
+> Task :document:processResources UP-TO-DATE
+> Task :document:classes UP-TO-DATE
+> Task :document:jar UP-TO-DATE
+> Task :fabric:compileJava UP-TO-DATE
+> Task :fabric:generateMineTexResourceMetadata UP-TO-DATE
+> Task :fabric:processResources UP-TO-DATE
+> Task :fabric:classes UP-TO-DATE
+> Task :fabric:compileSignSmokeJava UP-TO-DATE
+> Task :fabric:generateLog4jConfig UP-TO-DATE
+> Task :fabric:generateDLIConfig UP-TO-DATE
+> Task :fabric:configureLaunch UP-TO-DATE
+> Task :fabric:downloadAssets UP-TO-DATE
+> Task :fabric:configureClientLaunch UP-TO-DATE
+> Task :fabric:processSignSmokeResources UP-TO-DATE
+> Task :fabric:signSmokeClasses UP-TO-DATE
+
+> Task :fabric:runClient
+[01:25:43] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[01:25:43] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[01:25:43] [main/INFO] (FabricLoader) Loading 6 mods:
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.3
+	- minetex 0.1.0
+	- minetex-sign-smoke 1.0.0
+	- mixinextras 0.5.5
+[01:25:44] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/user/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[01:25:45] [Datafixer Bootstrap #0/INFO] (Minecraft) 307 Datafixer optimizations took 390 milliseconds
+[01:25:47] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[01:25:48] [Render thread/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[01:25:48] [Render thread/INFO] (Minecraft) Setting user: Player331
+[01:25:48] [Render thread/ERROR] (Minecraft) Error parsing option value 2 for option Simulation Distance: Value 2 outside of range [5:17]
+[01:25:48] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.4.3-snapshot
+[01:25:48] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App name: Minecraft
+[01:25:48] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App version: 26.3
+[01:25:48] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App ID: com.mojang.minecraft
+[01:25:48] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[01:25:48] [Render thread/ERROR] (Minecraft) Failed to create backend OpenGL
+
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at knot//com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:83)
+	at knot//com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:68)
+	at knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:533)
+	at knot//net.minecraft.client.main.Main.main(Main.java:278)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[01:25:48] [Render thread/INFO] (Minecraft) Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[01:25:48] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [EXT MultiDraw]
+[01:25:48] [Render thread/INFO] (Minecraft) Optional FeatureSet [AMD Buffer Marker] not supported
+[01:25:48] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Wireframe]
+[01:25:48] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Calibrated Timestamps]
+[01:25:48] [Render thread/INFO] (Minecraft) Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)
+[01:25:48] [Render thread/INFO] (Minecraft) Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[01:25:48] [Render thread/INFO] (Minecraft) Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[01:25:48] [Render thread/INFO] (Minecraft) Created window using SDL video driver: x11
+[01:25:49] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[01:25:49] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla
+[01:25:49] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[01:25:49] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[01:25:49] [Worker-Main-1/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[01:25:52] [Render thread/INFO] (Minecraft) OpenAL initialized on device No Output
+[01:25:52] [Render thread/INFO] (Minecraft) Sound engine started
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[01:25:52] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:25:52] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[01:25:54] [Render thread/ERROR] (Minecraft) Illegal option value 2 for Simulation Distance
+[01:25:54] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_SIGN_SMOKE red proof: blank projected screenshot rectangle rejected
+[01:25:55] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_SIGN_SMOKE natural TitleScreen; backend=Vulkan; device=llvmpipe (LLVM 20.1.2, 256 bits)
+[01:25:56] [Worker-Main-1/INFO] (Minecraft) Loaded 1866 advancements
+[01:25:56] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.3
+[01:25:56] [Server thread/INFO] (Minecraft) Generating keypair
+[01:25:56] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[01:25:57] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[01:25:57] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[01:25:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:overworld
+[01:25:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_end
+[01:25:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_nether
+[01:25:57] [Server thread/INFO] (Minecraft) Loading 48 chunks for player spawn...
+[01:25:57] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[01:25:57] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[01:25:58] [Server thread/INFO] (Minecraft) Time elapsed: 1410 ms
+[01:25:58] [Server thread/INFO] (Minecraft) Player331[local:E:73a25857] logged in with entity id 1 at (5.5, 4.0, 1.5)
+[01:25:58] [Server thread/INFO] (Minecraft) System chat: Player331 joined the game
+[01:25:58] [Server thread/INFO] (Minecraft) Changing view distance to 2, from 10
+[01:25:58] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[01:25:58] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[01:25:58] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[01:25:58] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[01:25:59] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[01:26:00] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[01:26:00] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[01:26:02] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla
+[01:26:02] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[01:26:02] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:overworld
+[01:26:02] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_end
+[01:26:02] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_nether
+[01:26:02] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[01:26:02] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[01:26:02] [Worker-Main-1/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[01:26:05] [Render thread/INFO] (Minecraft) OpenAL initialized on device No Output
+[01:26:05] [Render thread/INFO] (Minecraft) Sound engine started
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[01:26:05] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:26:05] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[01:26:08] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_SIGN_SMOKE red proof: actual old sky-ground capture rejected; projected glowing-white formula contains visible screenshot ink; pixels=0; box=PixelBox[left=629, top=335, right=649, bottom=379]
+[01:26:08] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_SIGN_SMOKE post-reload positive projected formula ink=43; box=PixelBox[left=629, top=335, right=649, bottom=379]
+[01:26:08] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_SIGN_SMOKE captured reload-visual; projected formula ink boxes=[PixelBox[left=629, top=335, right=649, bottom=379]]
+[01:26:08] [Server thread/INFO] (Minecraft) Stopping server
+[01:26:08] [Server thread/INFO] (Minecraft) Saving players
+[01:26:08] [Server thread/INFO] (Minecraft) Player331 lost connection: Verbindung getrennt
+[01:26:08] [Server thread/INFO] (Minecraft) System chat: Player331 hat das Spiel verlassen
+[01:26:08] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[01:26:08] [Server thread/INFO] (Minecraft) Saving worlds
+[01:26:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:overworld
+[01:26:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_end
+[01:26:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[MineTeX sign world fixture]'/minecraft:the_nether
+[01:26:09] [Render thread/INFO] (Minecraft) [STDOUT]: MINETEX_SIGN_SMOKE RELOAD_VISUAL PASS
+[01:26:09] [Render thread/INFO] (Minecraft) Stopping!
+
+BUILD SUCCESSFUL in 32s
+16 actionable tasks: 1 executed, 15 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

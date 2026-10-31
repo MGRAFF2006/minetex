@@ -1,0 +1,62 @@
+{
+  "status": "targeted both-loader healthy-reload visual assertions passed; visual inspection and parent final review/integration/CI remain separate",
+  "source_head": "cdca08557a02d4dacad499614f0b8ed6b030503e",
+  "source_files_verified": 431,
+  "production_unchanged_since": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "parent_checkpoint": "e7d4735e493b271d79109169852e94aaf25c2714",
+  "old_export_hashes_verified": 771,
+  "old_export_manifest_sha256": "871f7b5dde8d85363d8e9dc79ee921423908b678dd88bf75e7ee06d362f7d78f",
+  "reports": {
+    "fabric": {
+      "scope": "targeted-healthy-reload-visual",
+      "old_capture_rejected": true,
+      "negative_reason": "projected glowing-white formula contains visible screenshot ink; pixels=0; box=PixelBox[left=629, top=335, right=649, bottom=379]",
+      "positive_ink_pixels": 43,
+      "custom_formula_boxes": 1,
+      "completed_world_frames_after_reload": 25,
+      "projected_box": "PixelBox[left=629, top=335, right=649, bottom=379]",
+      "force_unicode": true,
+      "language": "de_de",
+      "positive_png_sha256": "1ad2a7f256794b962482a3abc50766132f04239e709870f4cd07494f02faa20b",
+      "negative_png_sha256": "e082837bb906ede845922dc39c1e241da96ba022904f1c43880c1929a6430601"
+    },
+    "forge": {
+      "scope": "targeted-healthy-reload-visual",
+      "old_capture_rejected": true,
+      "negative_reason": "projected glowing-white formula contains visible screenshot ink; pixels=0; box=PixelBox[left=629, top=335, right=649, bottom=379]",
+      "positive_ink_pixels": 43,
+      "custom_formula_boxes": 1,
+      "completed_world_frames_after_reload": 25,
+      "projected_box": "PixelBox[left=629, top=335, right=649, bottom=379]",
+      "force_unicode": true,
+      "language": "de_de",
+      "positive_png_sha256": "c042a4897807efdf33c24db8611a2e82b7ba5c4017aeb19af7f2c593a0833407",
+      "negative_png_sha256": "6f196da32fbbec4f3a3c32756fadb93daacc940cfdca8f72b8298734c0afbe2b"
+    }
+  },
+  "unchanged_shipping_artifacts": {
+    "fabric": "ee3ad7a3c1f034558ade42e4e7cdaf175f9ae3664b4992bd761ce7e9b4dde488",
+    "forge": "053eaf7634221c609c3a18212879e15cfce9923ab56a77428bbed57f94cce4eb"
+  },
+  "compute": {
+    "sandbox": "bx_32zu57ft",
+    "memoryGiB": 4,
+    "ttl_seconds": 900,
+    "expiryUTC": "2026-10-31T01:38:40.834Z",
+    "pid": 15974,
+    "source": "cdca08557a02d4dacad499614f0b8ed6b030503e",
+    "production_unchanged": "952bfd88d2381da65765ff81675ee655a06e1500",
+    "commands": [
+      "bash scripts/verify-sign-reload.sh"
+    ],
+    "baseline_export_manifest_sha256": "871f7b5dde8d85363d8e9dc79ee921423908b678dd88bf75e7ee06d362f7d78f",
+    "offline_ink_probe": "prior actual2m box629,335..649,379 rejected both preserved sky-ground PNGs with zero pixels; runtime must repeat using fresh native projection"
+  },
+  "scope": "fixture-only targeted reuse of established glowing FIT fraction at2m; actual native forceUnicode/de_de reload; no product/default-suite changes; original broad evidence remains unchanged",
+  "attribution": {
+    "agent": "minetex-inline-books",
+    "runtime": "T3 Code/Codex",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  }
+}

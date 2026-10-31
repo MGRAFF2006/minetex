@@ -186,7 +186,7 @@ The latest-only source now renders bounded inline math on both faces of
 standing, wall, ceiling-hanging and wall-hanging signs. This remains an
 implementation checkpoint pending parent integration, independent final review
 and CI. [The fixture contract and local evidence](sign-smoke/README.md) describe
-the tested behavior and remaining image gap; it is not a new release claim.
+the tested behavior and follow-up visual proof; it is not a new release claim.
 
 Math retains its 16-pixel profile. Only exactly empty selected source rows donate
 space inside the native 90 × 40 or 60 × 36 face. Converted faces preserve prose
@@ -206,9 +206,10 @@ their existing limits and independent cleanup.
 
 Both real loaders passed local world, editor, command, filtering, lighting,
 chunk/world, lifecycle and affected regression assertions on software Vulkan
-llvmpipe. The post-reload native glyph assertions passed, but its screenshot
-misses the sign; clear post-reload visual math evidence remains a parent review
-gap. No OpenGL, arbitrary font/mod compatibility or universal distance/readability
+llvmpipe. A targeted fixture follow-up closes the original reload screenshot gap:
+both old sky/ground captures are rejected by the same projected ink check, and
+both new completed-frame captures visibly show fitting math after font/language
+reload. No OpenGL, arbitrary font/mod compatibility or universal distance/readability
 claim follows from these runs. [Checkpoint and hashes](assets/signs/26.3/README.md).
 
 ## Current scope and limits
