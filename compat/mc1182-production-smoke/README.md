@@ -56,3 +56,19 @@ three modes and 1.19.3 Fabric; all required images were individually inspected.
 The export also retains older 1.19.3 Forge/combined reports as historical data;
 they are not fresh Forge regression evidence. The initial task-selection RED,
 audit-count RED and actual named-launch access RED remain preserved.
+
+## Bytecode evidence stages
+
+The ten broad audits cover five native vanilla inputs and five **prepared named
+Forge** inputs. They are not ten installed-SRG audits. The original separate
+installed-height check retained opcodes/branches but stripped constant-pool
+references and therefore proved shape rather than selected member identity.
+That original report and its archive remain unchanged.
+
+The [read-only follow-up](../evidence/1.18.2-height-parity.json) uses the actual
+generated mapping to resolve field/method owner, name and descriptor. All 21
+instructions, operands/constants and branch targets match between the official
+installed SRG input and prepared named getter, including 11 member occurrences
+(seven unique identities). The record pins both input JAR/class hashes, mapping
+hash and selected mapping rows. This is not a post-Mixin runtime class dump or a
+new client run; genuine installed-client proof is recorded separately above.
