@@ -80,6 +80,11 @@ public final class SignSmokeHarness {
     private static BlockPos pos;
     private static Vec3 eyeTarget;
     private static CompletableFuture<?> serverWork;
+    private static CompletableFuture<Void> healthyReload;
+    private static boolean reloadComplete;
+    private static boolean completedWorldFrame;
+    private static int completedWorldFrames;
+    private static int reloadFrame;
 
     private SignSmokeHarness() {}
 
@@ -89,6 +94,15 @@ public final class SignSmokeHarness {
     }
 
     private static boolean details() { return "1".equals(System.getenv("MINETEX_SIGN_DETAILS")); }
+    public static boolean reloadVisual() { return "1".equals(System.getenv("MINETEX_SIGN_RELOAD_VISUAL")); }
+
+    public static void beginFrame() {
+        if (reloadVisual()) { completedWorldFrame = false; }
+    }
+
+    public static void completedWorldFrame() {
+        if (reloadVisual()) { completedWorldFrame = true; completedWorldFrames++; }
+    }
     private static Case[] cases() { return details() ? DETAIL_CASES : WORLD_CASES; }
     private static boolean fit() {
         return switch (currentCase()) {
@@ -194,7 +208,7 @@ public final class SignSmokeHarness {
                 if (!serverWork.isDone()) { return; }
                 serverWork.join();
                 if (!(minecraft.level.getBlockEntity(pos) instanceof SignBlockEntity sign) || !matches(sign)) { return; }
-                view = 0;
+                view = reloadVisual() ? 1 : 0; // The narrow reload proof uses the established front2m FIT view.
                 move(minecraft);
             }
             case 3 -> {
@@ -210,6 +224,15 @@ public final class SignSmokeHarness {
                 advance(4);
             }
             case 4 -> {
+                if (reloadVisual() && !reloadComplete) {
+                    minecraft.options.forceUnicodeFont().set(true);
+                    minecraft.options.languageCode = "de_de";
+                    minecraft.getLanguageManager().setSelected("de_de");
+                    healthyReload = minecraft.reloadResourcePacks();
+                    advance(7);
+                    return;
+                }
+                if (reloadVisual() && (!completedWorldFrame || completedWorldFrames < reloadFrame + 2)) { return; }
                 List<SignSubmitTrace.Row> rows = SignSubmitTrace.rows(pos);
                 if (rows.size() != 8) { return; }
                 require(minecraft.level.getBlockEntity(pos) instanceof SignBlockEntity sign && matches(sign),
@@ -222,6 +245,31 @@ public final class SignSmokeHarness {
                 require(minecraft.options.fov().get() == 70, "fixed FOV70");
                 checkRows(minecraft, rows);
                 capture(minecraft, rows);
+            }
+            case 7 -> {
+                if (!healthyReload.isDone()) { return; }
+                healthyReload.join();
+                reloadComplete = true;
+                reloadFrame = completedWorldFrames;
+                // Restage both server and client eye positions only after the native reload finishes.
+                move(minecraft);
+            }
+            case 8 -> {
+                if (!serverWork.isDone()) { return; }
+                serverWork.join();
+                minecraft.disconnectFromWorld(Component.literal("MineTeX targeted sign reload complete"));
+                advance(9);
+            }
+            case 9 -> {
+                if (!(minecraft.gui.screen() instanceof TitleScreen)) { return; }
+                require(FormulaGlyphs.signCount() == 0 && FormulaGlyphs.retiredSignCount() == 0,
+                        "targeted reload world resources drained after actual disconnect");
+                write(evidence.resolveSibling(evidence.getFileName() + ".reload-visual.passed"),
+                        "RELOAD_VISUAL PASS: actual font/language reload, restaged camera, completed native world frame; "
+                        + "custom formula native bounds/uploaded ink/projected screenshot ink; old sky-ground baseline rejected.\n");
+                log("RELOAD_VISUAL PASS");
+                advance(99);
+                minecraft.execute(minecraft::stop);
             }
             case 5 -> {
                 if (!(minecraft.gui.screen() instanceof TitleScreen)) { return; }
@@ -418,8 +466,15 @@ public final class SignSmokeHarness {
             }
             require(boxes.size() == 1, "visible side has exactly one projected formula box");
         }
-        String name = NAMES[variant()] + "-" + currentCase().name().toLowerCase(Locale.ROOT).replace('_', '-')
+        String name = reloadVisual() ? "reload-visual" : NAMES[variant()] + "-" + currentCase().name().toLowerCase(Locale.ROOT).replace('_', '-')
                 + "-" + (face() == 0 ? "front" : "back") + "-" + (angle() == 3 ? "2m-oblique" : (int) distance() + "m");
+        if (reloadVisual()) {
+            require(reloadComplete && completedWorldFrame && completedWorldFrames >= reloadFrame + 2,
+                    "reload capture follows completed native world frames after camera restaging");
+            require(minecraft.options.forceUnicodeFont().get() && minecraft.options.languageCode.equals("de_de"),
+                    "actual alternate font and language are active during the visible reload capture");
+            require(boxes.size() == 1, "post-reload capture positively requires a custom formula, never raw fallback");
+        }
         StringBuilder trace = new StringBuilder("case=" + name + "\ncamera="
                 + minecraft.gameRenderer.mainCamera().position() + "\nproseSize=native\n");
         for (SignSubmitTrace.Row row : rows) {
@@ -434,6 +489,30 @@ public final class SignSmokeHarness {
         capturing = true;
         Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
             try (image) {
+                if (reloadVisual()) {
+                    PixelBox box = boxes.getFirst();
+                    Path baseline = Path.of(System.getenv("MINETEX_SIGN_RELOAD_BASELINE"));
+                    boolean rejected = false;
+                    String reason = "";
+                    try (NativeImage old = NativeImage.read(Files.readAllBytes(baseline))) {
+                        require(old.getWidth() == image.getWidth() && old.getHeight() == image.getHeight(),
+                                "old sky-ground capture and current image have identical native dimensions");
+                        try { requireScreenInk(old, box); }
+                        catch (IllegalStateException expected) {
+                            rejected = true;
+                            reason = expected.getMessage().replace("MINETEX_SIGN_SMOKE FAIL: ", "");
+                        }
+                    }
+                    require(rejected, "same projected formula ink oracle must reject the actual old sky-ground capture");
+                    int ink = requireScreenInk(image, box);
+                    write(sibling("-reload-visual.json"), "{\n  \"scope\": \"targeted-healthy-reload-visual\",\n"
+                            + "  \"old_capture_rejected\": true,\n  \"negative_reason\": \"" + reason + "\",\n"
+                            + "  \"positive_ink_pixels\": " + ink + ",\n  \"custom_formula_boxes\": 1,\n"
+                            + "  \"completed_world_frames_after_reload\": " + (completedWorldFrames - reloadFrame) + ",\n"
+                            + "  \"projected_box\": \"" + box + "\",\n  \"force_unicode\": true,\n  \"language\": \"de_de\"\n}\n");
+                    log("red proof: actual old sky-ground capture rejected; " + reason);
+                    log("post-reload positive projected formula ink=" + ink + "; box=" + box);
+                }
                 // The base profile proves white visible ink at1/2/4m. Detail profiles compare
                 // native lighting/color/outline submissions; their captures need visual review.
                 if (currentCase() == Case.FIT) {
@@ -443,6 +522,16 @@ public final class SignSmokeHarness {
                 log("captured " + name + "; projected formula ink boxes=" + boxes);
             } catch (IOException error) { throw new IllegalStateException("Cannot save sign world capture", error); }
             minecraft.execute(() -> {
+                if (reloadVisual()) {
+                    capturing = false;
+                    serverWork = onServer(minecraft, () -> {
+                        require(serverPlayer(minecraft).level().getBlockEntity(pos) instanceof SignBlockEntity sign && matches(sign),
+                                "targeted reload leaves original server raw source unchanged");
+                        return true;
+                    });
+                    advance(8);
+                    return;
+                }
                 captures++;
                 CAPTURED.add(sibling("-" + name + ".png").getFileName().toString());
                 capturing = false;
@@ -476,7 +565,7 @@ public final class SignSmokeHarness {
         return new PixelBox((int) Math.floor(left), (int) Math.floor(top), (int) Math.ceil(right), (int) Math.ceil(bottom));
     }
 
-    private static void requireScreenInk(NativeImage image, PixelBox box) {
+    private static int requireScreenInk(NativeImage image, PixelBox box) {
         int ink = 0;
         for (int y = box.top(); y < box.bottom(); y++) {
             for (int x = box.left(); x < box.right(); x++) {
@@ -485,6 +574,7 @@ public final class SignSmokeHarness {
             }
         }
         require(ink >= 2, "projected glowing-white formula contains visible screenshot ink; pixels=" + ink + "; box=" + box);
+        return ink;
     }
 
     private static void rejectBlankScreenInk() {

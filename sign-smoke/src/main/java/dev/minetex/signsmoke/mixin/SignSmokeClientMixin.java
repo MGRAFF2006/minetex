@@ -22,8 +22,15 @@ abstract class SignSmokeClientMixin {
 
     @Inject(method = "renderFrame", at = @At("HEAD"))
     private void minetexSignSmoke$beginFrame(boolean advance, CallbackInfo callback) {
+        SignSmokeHarness.beginFrame();
         if (SignLifetimeSmokeHarness.enabled()) { SignLifetimeSmokeHarness.beginFrame(); }
         else { SignSubmitTrace.beginFrame(); }
+    }
+
+    @Inject(method = "renderFrame", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/renderer/LevelRenderer;endFrame()V", shift = At.Shift.AFTER))
+    private void minetexSignSmoke$completedWorldFrame(boolean advance, CallbackInfo callback) {
+        SignSmokeHarness.completedWorldFrame();
     }
 
     @Inject(method = "renderFrame", at = @At("RETURN"))
