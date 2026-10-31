@@ -195,4 +195,3 @@ with tempfile.TemporaryDirectory(prefix='minetex-spacing-', dir='/tmp') as tempo
     assert not re.search(r'putfield[^\n]*Options\.chatLineSpacing:D', bytecode), \
         'Production handlers must never write the saved native spacing field'
     print('PASS actual compiled handler bytecode: no Options.chatLineSpacing PUTFIELD; Shadow stub not invoked')
-
