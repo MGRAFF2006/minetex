@@ -1,0 +1,120 @@
+{
+  "state": "all requested local runtime gates green; parent integration, independent review and CI pending",
+  "scope": "latest26.3-only sign rendering; no new release/backport/OpenGL or universal readability claim",
+  "base": "73fe2122d8a90eb35fbe5580b5c69a8698c06325",
+  "runtime_source_head": "5c7725caaa22284cf9c83d5dd41738c5f9046c04",
+  "source_files_verified": 410,
+  "production_source_head": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "world_source": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "interaction_source": "736bae76b340cb19f16acf7bfc35964aca025c53",
+  "details_fabric_game_source": "736bae76b340cb19f16acf7bfc35964aca025c53",
+  "details_forge_game_and_report_source": "5c7725caaa22284cf9c83d5dd41738c5f9046c04",
+  "details_report_correction": "full reported basenames; all88 expected names and fresh log lines independently required; game assertions unchanged",
+  "lifetime_source": "5c7725caaa22284cf9c83d5dd41738c5f9046c04",
+  "per_loader": {
+    "world_captures": 64,
+    "details_captures": 88,
+    "interaction_captures": 28,
+    "lifetime_render_retire_cycles_in_one_world": 129,
+    "native_texture_ids": 128,
+    "byte_refusal": {
+      "before_count": 64,
+      "before_bytes": 8328256,
+      "candidate_bytes": 132620,
+      "limit": 8388608
+    }
+  },
+  "regressions": {
+    "source": "952bfd88d2381da65765ff81675ee655a06e1500",
+    "production_unchanged_since": "952bfd88d2381da65765ff81675ee655a06e1500",
+    "both_book_128_texture_stress": "passed",
+    "both_book_lectern_28_states": "passed",
+    "both_chat263": "passed",
+    "both_original12pt_booktabs_reader_compiler": "passed",
+    "tests": {
+      "core": {
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "document": {
+        "tests": 17,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    "test_execution": "unchanged core/document tasks UP-TO-DATE; passing XML retained"
+  },
+  "artifacts": {
+    "fabric": {
+      "sha256": "ee3ad7a3c1f034558ade42e4e7cdaf175f9ae3664b4992bd761ce7e9b4dde488",
+      "bytes": 4728143,
+      "unchanged_document_classes": 22,
+      "worker_sha256": "16a932fa21685f2113963b8620a2d6fafaa19532338b3cec5469c8060eb26318",
+      "class_majors": {
+        "dev/minetex/client/SignInlineLayout.class": 69,
+        "dev/minetex/core/FormulaRenderer.class": 52,
+        "dev/minetex/document/TectonicJob.class": 52
+      },
+      "fixtures_excluded": true,
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    },
+    "forge": {
+      "sha256": "053eaf7634221c609c3a18212879e15cfce9923ab56a77428bbed57f94cce4eb",
+      "bytes": 4768307,
+      "unchanged_document_classes": 22,
+      "worker_sha256": "16a932fa21685f2113963b8620a2d6fafaa19532338b3cec5469c8060eb26318",
+      "class_majors": {
+        "dev/minetex/client/SignInlineLayout.class": 69,
+        "dev/minetex/core/FormulaRenderer.class": 52,
+        "dev/minetex/document/TectonicJob.class": 52
+      },
+      "fixtures_excluded": true,
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    }
+  },
+  "limits": [
+    "software Vulkan llvmpipe only",
+    "controlled default/forced-Unicode fonts; no arbitrary resource-pack/mod-route claim",
+    "1/2/4m FOV70 and35degree views captured; no general readability guarantee",
+    "matrix text supplied by server; native source width limits unchanged",
+    "test-only filtering branch override, not an account-setting test",
+    "support-free wall backs used to isolate rendering; no placement/survival claim",
+    "caught world-render failure retains bounded resources and leaves sign math raw until client restart"
+  ],
+  "diagnostics": [
+    "first saved-world reopen stopped at native experimental confirmation; fixed scoped native UI continuation, all27 prior assertions retained plus28th capture",
+    "detail report verifier initially duplicated filename prefix; corrected to exact full filename set without game assertion changes"
+  ],
+  "compute": {
+    "sandbox": "bx_32zu57ft",
+    "memoryGiB": 4,
+    "expiryUTC": "2026-10-31T01:16:30.464Z",
+    "source_pids": [
+      14293,
+      21065,
+      30913,
+      41622,
+      47872,
+      54099
+    ],
+    "one_window": true
+  },
+  "attribution": {
+    "agent": "minetex-inline-books",
+    "role": "sign implementation and serial compute",
+    "runtime": "T3 Code/Codex",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  }
+}

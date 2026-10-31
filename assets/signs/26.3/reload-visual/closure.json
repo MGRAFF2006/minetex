@@ -1,0 +1,32 @@
+{
+  "status": "original post-reload visual math gap closed by targeted both-loader fixture verification; parent integration, independent final review and CI pending",
+  "runtime_source": "cdca08557a02d4dacad499614f0b8ed6b030503e",
+  "production_unchanged_since": "952bfd88d2381da65765ff81675ee655a06e1500",
+  "preserved_checkpoints": [
+    "e7d4735e493b271d79109169852e94aaf25c2714",
+    "5c7725caaa22284cf9c83d5dd41738c5f9046c04",
+    "952bfd88d2381da65765ff81675ee655a06e1500"
+  ],
+  "original_export_entries_verified": 771,
+  "new_export_entries_verified": 19,
+  "new_export_manifest_sha256": "72261edfc7336b7457365b341b3b0c9c15afed4c504ad705f1977c243507ca15",
+  "visual_inspection": "Both original-size positive PNGs visibly contain centered native prose and fitting fraction inside the standing face without overlap/clipping. Old sky-ground PNGs remain rejected controls with their original hashes.",
+  "scope": "glowing white established FIT fraction at2m; forcedUnicode and de_de native reload; actual server/client camera restaged afterward; completed native world frame and projected custom glyph ink; no broad default-suite rerun or production change",
+  "stop_confirmation": {
+    "id": "bx_32zu57ft",
+    "state": "stopped",
+    "memoryGB": 4,
+    "ttlSeconds": 900,
+    "stoppedAt": "2026-10-31T01:27:35.709Z",
+    "snapshotCompletedAt": "2026-10-31T01:27:25.476Z",
+    "stop": {
+      "endedAt": "2026-10-31T01:27:35.730Z",
+      "error": null,
+      "forced": false,
+      "id": "stop_74a0fefe56ca3307",
+      "lastAttemptAt": "2026-10-31T01:27:35.730Z",
+      "requestedAt": null,
+      "status": "completed"
+    }
+  }
+}

@@ -23,12 +23,17 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 
-/** Separate bounded chat and book lifetimes; both use the same glyph implementation. */
+/** Separate bounded surface lifetimes using one glyph and GPU implementation. */
 public final class FormulaGlyphs {
     private static final Registry CHAT = new Registry("formula/", 256, 16L * 1024 * 1024, null);
     private static final Registry BOOK = new Registry("book-formula/", 64, 8L * 1024 * 1024, "book-texture/");
+    private static final Registry SIGN = new Registry("sign-font/", 128, 8L * 1024 * 1024, "sign-texture/");
     private static final List<Entry> RETIRED_BOOKS = new ArrayList<>();
+    private static final List<Entry> RETIRED_SIGNS = new ArrayList<>();
+    private static final Map<FontDescription, Entry> RETIRED_SIGN_FONTS = new HashMap<>();
+    private static final SignFrameState SIGN_FRAMES = new SignFrameState();
     private static long retiredBookBytes;
+    private static long retiredSignBytes;
     private static long nextId;
 
     private FormulaGlyphs() {}
@@ -45,9 +50,18 @@ public final class FormulaGlyphs {
         return BOOK.register(source, maxWidth, RETIRED_BOOKS.size(), retiredBookBytes);
     }
 
+    public static synchronized Optional<FontDescription> registerSign(String source, int maxWidth) {
+        if (!SIGN_FRAMES.mayAdmit()) {
+            return Optional.empty();
+        }
+        return SIGN.register(source, maxWidth, RETIRED_SIGNS.size(), retiredSignBytes);
+    }
+
     public static synchronized GlyphSource source(FontDescription font) {
         Entry entry = CHAT.byFont.get(font);
-        return entry != null ? entry : BOOK.byFont.get(font);
+        if (entry == null) { entry = BOOK.byFont.get(font); }
+        if (entry == null) { entry = SIGN.byFont.get(font); }
+        return entry != null ? entry : RETIRED_SIGN_FONTS.get(font);
     }
 
     public static synchronized boolean hasFormulas() {
@@ -85,6 +99,59 @@ public final class FormulaGlyphs {
 
     public static synchronized int retiredBookCount() {
         return RETIRED_BOOKS.size();
+    }
+
+    public static SignFrameState signFrames() {
+        return SIGN_FRAMES;
+    }
+
+    /** Called only after the native client has successfully installed a non-null world. */
+    public static synchronized void beginSigns() {
+        SIGN_FRAMES.beginSession();
+    }
+
+    /** Stop admission before teardown can pump tasks or render nested loading/title frames. */
+    public static synchronized void retireSigns() {
+        SIGN_FRAMES.retireSession(!SIGN.bySource.isEmpty() || !RETIRED_SIGNS.isEmpty());
+        RETIRED_SIGNS.addAll(SIGN.bySource.values());
+        RETIRED_SIGN_FONTS.putAll(SIGN.byFont);
+        retiredSignBytes += SIGN.bytes;
+        SIGN.reset();
+    }
+
+    /** Unlike books, retired sign fonts remain resolvable until late world preparation drains. */
+    public static synchronized void releaseRetiredSigns() {
+        RenderSystem.assertOnRenderThread();
+        if (SIGN_FRAMES.isPoisoned()) { return; }
+        RETIRED_SIGNS.forEach(Entry::release);
+        RETIRED_SIGNS.clear();
+        RETIRED_SIGN_FONTS.clear();
+        retiredSignBytes = 0;
+        SIGN_FRAMES.retirementDrained();
+    }
+
+    /** Both world renderers have closed; even failed submissions can no longer use these views. */
+    public static synchronized void shutdownSigns() {
+        RenderSystem.assertOnRenderThread();
+        SIGN_FRAMES.shutdown();
+        retireSigns();
+        RETIRED_SIGNS.forEach(Entry::release);
+        RETIRED_SIGNS.clear();
+        RETIRED_SIGN_FONTS.clear();
+        retiredSignBytes = 0;
+        SIGN_FRAMES.retirementDrained();
+    }
+
+    public static synchronized int signCount() {
+        return SIGN.bySource.size();
+    }
+
+    public static synchronized int retiredSignCount() {
+        return RETIRED_SIGNS.size();
+    }
+
+    public static synchronized long signBytes() {
+        return SIGN.bytes + retiredSignBytes;
     }
 
     private static final class Registry {

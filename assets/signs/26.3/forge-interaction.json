@@ -1,0 +1,6 @@
+{
+  "minecraft": "26.3",
+  "scope": "native-sign-interactions",
+  "filtering": "fixture-only native branch override; account setting unverified",
+  "captures": ["standing-front-source-copy", "standing-front-width-checked", "standing-front-saved-world", "standing-front-reopened-source", "standing-back-source-copy", "standing-back-width-checked", "standing-back-saved-world", "standing-back-reopened-source", "hanging-front-source-copy", "hanging-front-width-checked", "hanging-front-saved-world", "hanging-front-reopened-source", "hanging-back-source-copy", "hanging-back-width-checked", "hanging-back-saved-world", "hanging-back-reopened-source", "command-disabled", "command-front", "command-back", "filter-raw", "filter-selected", "filter-restored", "chunk-unloaded", "chunk-returned", "world-saved", "saved-experimental-confirm", "world-reopened", "world-closed"]
+}
