@@ -133,9 +133,16 @@ public final class ForgeNativeChatParity {
     }
 
     static void derive(Path named, Path donorJar, Path output, Path report, Path expectedMethodHash) throws Exception {
+        // Resolve existing aliases before either generated path is cleaned up.
+        // A symlinked output parent can otherwise make deletion remove an input.
+        for (Path input : List.of(named, donorJar, expectedMethodHash)) {
+            for (Path generated : List.of(output, report)) {
+                require(!input.toAbsolutePath().normalize().equals(generated.toAbsolutePath().normalize())
+                                && !(Files.exists(input) && Files.exists(generated) && Files.isSameFile(input, generated)),
+                        "Cannot overwrite input game artifact or parity input");
+            }
+        }
         Files.deleteIfExists(report);
-        require(!named.toAbsolutePath().normalize().equals(output.toAbsolutePath().normalize()), "Cannot overwrite input game artifact");
-        if (Files.exists(named)) require(!named.toRealPath().equals(output.toAbsolutePath().normalize()), "Cannot overwrite input game artifact");
         Files.deleteIfExists(output);
         byte[] original, donor;
         require(sha256(Files.readAllBytes(named)).equals(NAMED_SHA256), "Unrecognized original named Forge archive");

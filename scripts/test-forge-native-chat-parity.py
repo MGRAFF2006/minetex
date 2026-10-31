@@ -267,6 +267,26 @@ public class AccessMutation { public static void main(String[] a) throws Excepti
             assert all(old[k] == new[k] for k in old if k != ('getHeight', '()I'))
             report['untouched_methods_byte_exact'] = len(old) - 1
             report['changed_entries'] = changed_entries
+        # Output aliases must be rejected before cleanup can delete any input.
+        protected = write(root, 'protected/game.jar', 'Preserve this input byte-for-byte.')
+        original_bytes = protected.read_bytes()
+        alias = root / 'aliased-output'
+        alias.symlink_to(protected.parent, target_is_directory=True)
+        hardlink = root / 'hardlinked-output.jar'
+        hardlink.hardlink_to(protected)
+        alias_cases = [
+            (alias / protected.name, root / 'alias-proof.json'),
+            (protected, root / 'same-path-proof.json'),
+            (hardlink, root / 'hardlink-proof.json'),
+            (root / 'separate-output.jar', alias / protected.name),
+        ]
+        for output_alias, report_alias in alias_cases:
+            failure = subprocess.run([*command, 'ForgeNativeChatParity', 'derive', str(protected),
+                                      str(root / 'original/game.jar'), str(output_alias), str(report_alias),
+                                      str(root / 'unused.hash')], capture_output=True, text=True)
+            assert protected.is_file() and protected.read_bytes() == original_bytes, 'Aliased cleanup changed the input artifact'
+            assert failure.returncode != 0 and 'Cannot overwrite input game artifact' in failure.stderr
+        report['input_aliases_rejected_without_mutation'] = len(alias_cases)
         # Production CLI pins cannot be bypassed with caller-supplied expected hashes.
         output, proof = root / 'stale.jar', root / 'stale.json'
         output.write_text('stale')

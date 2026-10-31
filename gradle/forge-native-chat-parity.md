@@ -127,6 +127,11 @@ native flow, an unknown opcode, missing method, inaccessible referenced member
 and signed archive. Production CLI pins reject synthetic archives; absent or
 invalid installation/named input clears stale helper outputs. No game files or
 downloads are used by this test.
+Before cleanup, both generated paths are checked against every read input,
+including filesystem aliases. Four additional CLI cases cover an output-parent
+symlink, a direct input path, a hardlink and a report-parent alias; input bytes
+must remain unchanged. The old guard deleted the temporary sentinel through
+the parent symlink; the corrected helper rejects all four cases before deletion.
 
 ## Next compute gate (not executed)
 
