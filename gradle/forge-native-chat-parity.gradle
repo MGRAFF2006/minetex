@@ -261,13 +261,17 @@ def binding = tasks.register('verifyForgeNativeChatRunBinding') {
             runtime_before: originalRuntime.files*.absolutePath, runtime_after: expectedRuntime*.absolutePath])) + '\n'
     }
 }
-tasks.matching { it.name == 'runClient' }.configureEach { run ->
-    checkRunContract(run)
-    // Snapshot provider roots, not the mutable collections themselves; avoid a
-    // self-reference and keep all existing producer dependencies/order intact.
-    originalMinecraft.setFrom(new ArrayList(run.getMinecraftClasspath().from))
-    originalRuntime.setFrom(new ArrayList(run.getRuntimeClasspath().from))
-    run.getMinecraftClasspath().setFrom(providers.provider { replaceGame(originalMinecraft) })
-    run.getRuntimeClasspath().setFrom(providers.provider { replaceGame(originalRuntime) })
-    run.dependsOn(binding, originalMinecraft, originalRuntime)
+// FG registers and populates this task in its earlier afterEvaluate callback.
+// configureEach runs before its registration action and captures empty roots.
+afterEvaluate {
+    tasks.named('runClient').configure { run ->
+        checkRunContract(run)
+        // Snapshot provider roots, not the mutable collections themselves; avoid a
+        // self-reference and keep all existing producer dependencies/order intact.
+        originalMinecraft.setFrom(new ArrayList(run.getMinecraftClasspath().from))
+        originalRuntime.setFrom(new ArrayList(run.getRuntimeClasspath().from))
+        run.getMinecraftClasspath().setFrom(providers.provider { replaceGame(originalMinecraft) })
+        run.getRuntimeClasspath().setFrom(providers.provider { replaceGame(originalRuntime) })
+        run.dependsOn(binding, originalMinecraft, originalRuntime)
+    }
 }
