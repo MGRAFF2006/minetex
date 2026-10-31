@@ -1,0 +1,220 @@
+{
+  "status": "PRIVATE_RUNTIME_VERIFIED_PENDING_PARENT_REVIEW_CI_AND_PUBLICATION",
+  "minecraft": "1.18.1",
+  "forge": "1.18.1-39.1.2",
+  "java": 17,
+  "installer_sha1": "5995ae06814a2d2d8dcf4d099435d5161af730fc",
+  "source_audit": "d9cce001b0839af7ef051f628b2f310e1ef2f48f",
+  "runtime_source_commit": "04a9cc2e02561a3ee3c874f670eb744e66e83ade",
+  "root_launcher_commit": "41736bf455da22fb46dfb34e1925240f0ccf258b",
+  "parent_base": "5041687e43bae1b95bbb0792de0a7b0c7523d442",
+  "main_ancestor_used": "430b4bcd525f03703d167652b1f8f39473a6a0cf",
+  "implementation_delta": "No selected production/fixture/shared/core/loader Java changed from verified1.18.2. Exact private metadata, TWO composite-module predicates and root-authored exact client-export allowlist only.",
+  "late_reviewed_docs_merge": "287949939495b36a2f747cb78599ab1d3784dbd6; five1182/compat docs+JSON only merged after all game jobs; runtime/source inventory remains04a9cc2",
+  "capabilities": {
+    "raw_source": "Actual native Component/list/ID73/addedTime identity, source/style and fresh-ID replacement/rescale retained",
+    "GUI_signature_tag_attachment": false,
+    "attachment_limit": "No GUI-attached signature/tag preservation proof; no statement about unrelated transport APIs.",
+    "options": "Original Options identity and exact native field values; no fabricated OptionInstance"
+  },
+  "preparation": {
+    "single_cold_build": "PASS5m22s",
+    "MCP": "1.18.1-20211210.034407",
+    "ForgeFlower": "1.5.498.22",
+    "actual_MCP_heap": "4G",
+    "decompile_internal_log_sha256": "c132a9043e0390071c68ee9304624e86be0882cf25b7c599b312758e466439ed",
+    "actual_OOM_or_failed_methods": 0,
+    "119_parity_repair_applied": false
+  },
+  "authoritative_stages": {
+    "vanilla": "Native vanilla binary mapped by Loom, not decompiled/recompiled game",
+    "forge": "Prepared named Forge Mavenizer GAV, not genuine installed native",
+    "forge-native": "Genuine installed Forge SRG; only diagnostic javap identifiers normalized via exact mappings, no class/JAR rewrite"
+  },
+  "native_gates": {
+    "audits": 15,
+    "families": [
+      "native vanilla",
+      "prepared named Forge",
+      "genuine installed Forge SRG"
+    ],
+    "areas": [
+      "initial constructor vs later reload",
+      "real chat Font overload/forwarded coordinates/return",
+      "old Font/matrix/GUI record ABI",
+      "native GUI blend/pose caller",
+      "scoped spacing draw/style/page and private ID refresh flow"
+    ],
+    "getHeight": "Complete three-way opcode/branch/constant/member-comment equality plus exact mapping-resolved owner/name/descriptor native/prepared equality",
+    "spacing": "Exactly3render+1style reads redirected;1nativeheightread untouched; both focus arms join before spacing and division",
+    "ID": "Both exact native variants delete nonzero ID before refresh guard; original record Component/ID/time rescale tuple verified. Reused intentional refresh-only deletion correction; fresh calls/exception behavior unchanged."
+  },
+  "module_oracle": {
+    "path_count": 5,
+    "entries": 317,
+    "classes": 200,
+    "ttf_fonts": 46,
+    "missing": 0,
+    "different": 0,
+    "actual_FG_inheritance": true,
+    "main_only_negative_missing": 317
+  },
+  "actual_small_probes": {
+    "startup_wrapper": 35,
+    "native_viewport": 13,
+    "default_bridges": 88,
+    "old_bridges": 86,
+    "actual_spacing_hook": 34,
+    "limit": "Stubs prove actual helper behavior; native ABI/weaving/rendering supplied by real game audits/clients."
+  },
+  "launcher": {
+    "actual_boot_layer": true,
+    "ordinary_baseline_exported": false,
+    "actual_Slime_lookup_baseline_exit": 7,
+    "only_narrow_export_exit": 0,
+    "IMPL_LOOKUP_accessible": false,
+    "bootstrap_main_or_handle_invoked_in_probe": false,
+    "flag": "--add-exports=cpw.mods.bootstraplauncher/cpw.mods.bootstraplauncher=ALL-UNNAMED",
+    "captures": {
+      "status": "PASS exact1181 smoke/normal10args, baseline1182unchanged13args, negative119absent",
+      "cases": [
+        {
+          "case": "smoke1181",
+          "export_count": 1,
+          "vendorargs_preserved": true,
+          "game_started": false
+        },
+        {
+          "case": "normal1181",
+          "export_count": 1,
+          "vendorargs_preserved": true,
+          "game_started": false
+        },
+        {
+          "case": "baseline1182",
+          "export_count": 1,
+          "vendorargs_preserved": true,
+          "game_started": false
+        },
+        {
+          "case": "negative119",
+          "export_count": 0,
+          "vendorargs_preserved": true,
+          "game_started": false
+        }
+      ]
+    },
+    "capture_provider_cleanup": "Explicit-I diagnostic only; no global init installed; real clients launched without capture provider. Original vendorforceExit:true metadata unchanged."
+  },
+  "runtime": {
+    "full_verifier": "PASS",
+    "modes": [
+      {
+        "mode": "fabric",
+        "png_sha256": "cd609d50b4acbe09f3fa773dad50e2db24f76e5e3798c58fffc9d30426736850",
+        "native_fields_and_metadata": true
+      },
+      {
+        "mode": "forge",
+        "png_sha256": "cd609d50b4acbe09f3fa773dad50e2db24f76e5e3798c58fffc9d30426736850",
+        "native_fields_and_metadata": true
+      },
+      {
+        "mode": "forge-production",
+        "png_sha256": "cd609d50b4acbe09f3fa773dad50e2db24f76e5e3798c58fffc9d30426736850",
+        "native_fields_and_metadata": true
+      }
+    ],
+    "production": {
+      "minecraft": "1.18.1",
+      "forge": "1.18.1-39.1.2",
+      "production": true,
+      "naming": "srg",
+      "artifact_sha256": "398c68b76a0d8ed46269a1b010edc432f3e2ab20290e5de6c3cf36f1bcbae2bc",
+      "artifact_path": "/tmp/minetex-srg-client-2iol1zvx/mods/minetex-forge-1.18.1-0.1.0-srg.jar"
+    },
+    "image_dimensions": [
+      1280,
+      720
+    ],
+    "individual_visual_inspection": "All three files loaded individually; byte-identical visible equations/source/style/wrapping/raw fallback, no clipping or overlap.",
+    "required_native_assertions": [
+      "natural TitleScreen/no LoadingErrorScreen",
+      "raw real-list equality/Component/ID/time/source identity",
+      "plain/math fresh-ID replacement and rescale retention",
+      "Options identity/saved values",
+      "plain/formula/clear pages at0/.5/1",
+      "actual focused style hit test",
+      "native geometry/centering/viewport/wrapping/rescale/cleanup"
+    ]
+  },
+  "packaging": {
+    "main_and_fixture_AP_refmaps_SRG_critical_refs": "PASS",
+    "metadata_resourcepack": 8,
+    "core_math_font_bytes_notices_licenses_fixture_exclusion": "PASS",
+    "artifact_hashes_unchanged_by_dev_flag_and_final_rebuild": true,
+    "artifacts": {
+      "minetex-production-smoke-forge-1.18.1-0.1.0-srg.jar": "f25b58f4e93ac75da6d10671be07fee6d06ee71fb992a4bb7a81dcda3e554fc2",
+      "minetex-forge-1.18.1-0.1.0-srg.jar": "398c68b76a0d8ed46269a1b010edc432f3e2ab20290e5de6c3cf36f1bcbae2bc",
+      "minetex-fabric-1.18.1-0.1.0.jar": "c1d8658b959d0f5f09ef31ff8a1c6545956650245386c4fb51bce4a28b8b7eec"
+    }
+  },
+  "regressions": "No newer game clients: selected Java/shared helpers byte-identical1182; exact1182 positive and119 negative run captures cover scoped build flag. No shared behavior repair.",
+  "retained_REDS": [
+    "initial transfer CLI destination syntax rejected; no build started",
+    "own three-way comparison initially retained javap CP-column padding; only whitespace differences, fixed operand/comment partition",
+    "offline capture lacked declared auto-service1.0-rc7; one Gradle runtime resolve with Mavenizer offline/cache-only, no game launched",
+    "baseline actual Slime lookup RED until only package export; expected-stop diagnostics preserved",
+    "final export staging reuse included prior manifest; preserved superseded staging, rebuilt fresh and independently verified complete manifest"
+  ],
+  "source_inventory": {
+    "file": "source-provenance-final.json",
+    "sha256": "030bafc56d51a1a860fb6f6d4b9284ebd984eb3a22ab7861d83077a7aef54579",
+    "selected_java_counts": {
+      "production": 8,
+      "named_fixture": 19,
+      "production_fixture": 21
+    },
+    "selected_resource_counts": {
+      "production": 1,
+      "named_fixture": 2,
+      "production_fixture": 5
+    },
+    "postexecution_input_occurrences_verified": 112,
+    "no_owned_Java_Xvfb_jobs": true
+  },
+  "exports": {
+    "local": "/tmp/minetex-1181-final-export",
+    "remote": "/home/user/artifacts/1.18.1-final-export",
+    "bundle": "/tmp/minetex-1181-final-export.tgz",
+    "bundle_sha256": "a5bdf4f0db0797885c75ffed5b560aa733bfcad6659e5c3d722b9c301487d730",
+    "payloads": 131,
+    "manifest_files": 1,
+    "total_files": 132,
+    "payload_bytes": 3975575,
+    "all_hashes_independently_verified": true,
+    "no_game_tool_binaries_or_complete_class_dumps": true
+  },
+  "sandbox": {
+    "id": "bx_qf4z8hwn",
+    "window": "ONE resumed8GiB/no-env/TTL3600; originalexpiry04:08:19UTC",
+    "stopped": {
+      "id": "bx_qf4z8hwn",
+      "state": "stopped",
+      "stoppedAt": "2026-10-31T03:33:01.071Z",
+      "snapshotAvailable": true,
+      "snapshotVerifiedAt": "2026-10-31T03:33:01.033Z",
+      "lastSnapshotStatus": "completed",
+      "holdsCreatorLogins": false
+    },
+    "no_new_VM_resize_extension": true
+  },
+  "independent_reviews": "Parent-owned pending; no child review/CI/PR/support expansion claim",
+  "push_PR_watch": false,
+  "owner": {
+    "agent": "minetex-legacy-backport",
+    "runtime": "T3 Code / Codex / OpenAI",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  }
+}
