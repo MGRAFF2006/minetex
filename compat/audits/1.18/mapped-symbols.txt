@@ -1,0 +1,29 @@
+# Selected official1.18 mapped names/types only; no accessflag, count or control-flow proof.
+com.mojang.blaze3d.font.GlyphInfo -> dqo:
+    float getAdvance() -> getAdvance
+com.mojang.math.Matrix4f -> d:
+    320:339:void setIdentity() -> b
+net.minecraft.client.GuiMessage -> dxj:
+    8:12:void <init>(int,java.lang.Object,int) -> <init>
+    15:15:java.lang.Object getMessage() -> a
+    19:19:int getAddedTime() -> b
+    23:23:int getId() -> c
+net.minecraft.client.gui.Font -> dyl:
+    75:75:int drawShadow(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.util.FormattedCharSequence,float,float,int) -> a
+    132:132:int drawInBatch(net.minecraft.util.FormattedCharSequence,float,float,int,boolean,com.mojang.math.Matrix4f,net.minecraft.client.renderer.MultiBufferSource,boolean,int,int) -> a
+net.minecraft.client.gui.components.ChatComponent -> dzb:
+    42:137:void render(com.mojang.blaze3d.vertex.PoseStack,int) -> a
+    162:163:void addMessage(net.minecraft.network.chat.Component) -> a
+    166:168:void addMessage(net.minecraft.network.chat.Component,int) -> a
+    171:199:void addMessage(net.minecraft.network.chat.Component,int,int,boolean) -> a
+    202:209:void rescaleChat() -> a
+    259:282:net.minecraft.network.chat.Style getClickedComponentStyleAt(double,double) -> b
+    290:292:void removeById(int) -> b
+    299:299:int getHeight() -> e
+    313:315:int getHeight(double) -> c
+    319:319:int getLinesPerPage() -> g
+net.minecraft.client.gui.font.FontSet -> eam:
+    102:102:com.mojang.blaze3d.font.GlyphInfo getGlyphInfo(int) -> a
+    117:117:net.minecraft.client.gui.font.glyphs.BakedGlyph getGlyph(int) -> b
+net.minecraft.client.gui.screens.LoadingOverlay -> ece:
+    49:57:void <init>(net.minecraft.client.Minecraft,net.minecraft.server.packs.resources.ReloadInstance,java.util.function.Consumer,boolean) -> <init>
