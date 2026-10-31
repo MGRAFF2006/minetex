@@ -83,6 +83,12 @@ for old, new in pairs:
 assert selection['source_set']['resources']['minetex.mixins.json'] == pairs[0][1]
 assert selection['smoke_set']['resources']['minetex-smoke.mixins.json'] == pairs[1][1]
 assert selection['production_smoke_set']['resources']['minetex-production-smoke.mixins.json'] == pairs[2][1]
+fixture_metadata = json.loads(baseline('compat/mc1204-smoke/src/main/resources/fabric.mod.json'))
+fixture_metadata['depends']['java'] = '>=16'
+fixture_path = 'compat/mc1171-smoke/src/main/resources/fabric.mod.json'
+assert json.loads((repo / fixture_path).read_text()) == fixture_metadata
+assert selection['smoke_set']['resources']['fabric.mod.json'] == fixture_path
+assert selection['production_smoke_set']['resources']['fabric.mod.json'] == fixture_path
 resources = repo / 'compat/mc1171-production-smoke/src/main/resources'
 target = json.loads((resources / 'minetex-production-target.json').read_text())
 assert target == dict(minecraft='1.17.1', forge='1.17.1-37.1.1')
