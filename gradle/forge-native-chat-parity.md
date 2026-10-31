@@ -1,11 +1,12 @@
 # Forge 1.19 named-development chat parity
 
 This build-only repair is limited to Minecraft1.19, Forge1.19-41.1.0,
-ForgeGradle7.0.29 and Renamer1.0.14. **Game verification is pending.** The
-checkpoint proves the helper on synthetic Java17 inputs and checks the
-published getter signatures/Gradle syntax. The private validation branch also
-passed the actual loaded FG/RenameJar/producer/map contract after two bounded
-configuration corrections; Minecraft runtime proof is still pending.
+ForgeGradle7.0.29 and Renamer1.0.14. **Verified privately on 2026-10-31** at
+`a85a7ec3e4dc1bcffc77748b25a1f342013676ec`: the loaded-plugin, producer,
+mapping, prepared-input and derived-game gates passed before client launch.
+A fresh named client then passed every unchanged native assertion, followed by
+the full1.19 three-mode recipe and the shared-bridge regressions below. This
+does not establish any additional target or substitute for final review/CI.
 
 The saved source localization identifies ForgeFlower1.5.605.4 in
 MCP1.19-20220607.102129 as the first wrong producer. Upstream bytecode divides
@@ -32,12 +33,16 @@ the affected run. `compileJava`, `build`, `assemble` and publication do not
 depend on this installation, helper or derived game. Other targets do not apply
 the script or resolve its ASM tool configuration.
 
-The original named game is selected by its public Gradle component/variant
-identity and pinned to SHA256
+The original named game is selected by a public component-filtered artifact
+view before mapping its provider, then checked by component/variant identity
+and pinned to SHA256
 `a62732c43d515068b973e3544cd6281e8cde9d26ca223d2a10405b3d845a8a09`.
 Its ChatComponent entry must have SHA256
 `9f3fe47bae180b7b672763df538574f9e0c88dc38e74244615db93b23013e7ba`.
 An already fixed or changed artifact fails closed and needs fresh inspection.
+The filtered view has no task producers; the unfiltered runtime view carries
+`:core:jar`. The actual client dry-run confirms the game-only provider can be
+queried during consumer dependency discovery without forcing that project task.
 
 ## Transformation and preservation
 
@@ -80,7 +85,7 @@ MineTeX's source sets and distributions.
 
 ## Pinned internal run integration
 
-The parent explicitly accepted an internal-contract exception for the public
+This integration deliberately uses a pinned internal-contract exception for the public
 `getMinecraftClasspath()` and `getRuntimeClasspath()` collections on
 `net.minecraftforge.gradle.internal.SlimeLauncherRunTask`. This package is
 **not a documented stable API**. The script checks the resolved FG7.0.29
@@ -93,15 +98,22 @@ one proven game artifact in both collections at the same position. The derived
 copy keeps the original basename, manifest/module descriptors and all other
 paths/order; launcher ignore-list properties and bootstrap classpath are not
 rewritten. A second game root is rejected. Compile/distributable configurations
-remain unchanged. Real loaded-task/token/module behavior still needs proof.
+remain unchanged. The real client and concrete class-load URI confirmed this
+binding; no second game root or global cache replacement was used.
 
 The producer graph is `validate prepared input → convert actual mapping →
 extract donor → donor Jar → reverse RenameJar → derive game → verify run
 binding → runClient`; the helper compiler feeds the validation/extraction/
-derivation tasks. The pinned task contract also precedes derivation. Provider
+derivation tasks. The pinned task contract precedes the earliest parity
+producers, before Gradle finalizes their input-provider metadata. Provider
 snapshots refer to the original collections' roots, preventing self-reference.
-The graph was inspected statically; execution with FG7.0.29 remains pending.
-The future executable contract traverses the producer dependencies and checks
+The snapshots/replacement are configured in an `afterEvaluate` callback after
+FG's earlier finish callback, using `tasks.named('runClient').configure`.
+Actual diagnostics showed an earlier `configureEach` captured two empty
+collections, then FG's registration action overwrote their replacement. After
+the correction, the original collections had101/106paths with exactly one
+ChatComponent owner each, and only that entry changed in both collections.
+The executable contract traverses the producer dependencies and checks
 the unchanged `runClient` identity without `runClientFor...` aliases. In the
 pinned FG implementation the latter are introduced when a second Minecraft
 dependency is registered; this avoids adding another internal registry getter.
@@ -140,25 +152,32 @@ the parent symlink; the corrected helper rejects all four cases before deletion.
 
 ## Validation recipe
 
-After parent integration of the exact private1.19 source and serial8GiB handoff,
-first run the pinned task contract and producer graph without a client. The
-loaded contract and missing/stale/valid prepared-input cases passed during the
-authorized window; donor derivation and client gates follow separately:
+With the exact target source and prepared installation, first run the pinned
+task contract and producer graph without a client:
 
 ```sh
 ./gradlew --no-daemon --max-workers=1 -Pminecraft_version=1.19 \
   -PforgeNativeClientRoot=/verified/official/installation \
   :forge:verifyForgeNativeChatContract :forge:verifyForgeNativeChatRunBinding
+./gradlew --no-daemon --max-workers=1 -Pminecraft_version=1.19 -Psmoke \
+  -PforgeNativeClientRoot=/verified/official/installation \
+  :forge:runClient --dry-run
 ```
 
-Use the existing runner's authorized JDK/memory profile. Do not download a new
-JDK/game or start a runner merely to execute this recipe. Check positive and
-negative contract guards, missing/stale inputs and producer ordering; confirm
-that ordinary compile/assemble remain installation-independent. Then rerun the
-exact named Forge RED/GREEN case at saved spacing.5 and the unchanged Fabric/
-installed SRG controls with all existing native assertions. Independently
-compare the MineTeX distributable hash before/after; helper success is not
-shipping-artifact or client proof.
+Use the existing runner's authorized JDK/memory profile. The validation used
+cached JDKs/ASM, Gradle offline and public Mavenizer offline/cache-only flags;
+no game, JDK or decompiler downloads were needed. Missing/stale inputs were
+rejected. Injecting the main.toSrg mapping or a parity dependency into normal
+check was rejected; the latter was caught through its enclosing build root.
+The no-root-property contract and normal build/check dry-run passed. The actual
+smoke client consumer dry-run and binding also passed before the JVM launch.
+
+The full verifier's internal Gradle calls used a uniquely owned temporary init,
+inert unless `MINETEX_VALIDATION_OFFLINE=1`, to apply the same public offline/
+cache-only policy. A public client JVM option enabled class-load logging only
+for the affected run. Its exact content/hash and activation are in the exported
+own reports. Exit handling removed the init; removal and no active Java/Xvfb
+jobs were checked before the same8GiB box stopped at2026-10-31T01:12:17.554Z.
 
 For the complete three-mode verifier, set
 `MINETEX_FORGE_NATIVE_CLIENT_ROOT=/verified/official/installation` when calling
@@ -174,6 +193,46 @@ Build-owned reports are in `forge/build/1.19/native-chat-parity/`:
 `run-binding.json`.
 They record input/mapping/donor/original/derived hashes and both run collections.
 Export only own reports/logs/captures, never game/Forge/helper dependency JARs.
+
+## Exact runtime result
+
+The comparison retains the frozen1b named RED at saved spacing.5 (expected14,
+actual20) with original game/class fingerprints above. No baseline source file
+was swapped. All60 selected production/fixture Java files matched frozen runtime
+`2c4bc93cbe5d53b1eaaa29d872e503d60a671fdc` and checkpoint
+`1b919998341ba5b037ad45824f145a48a054a788`. Tooling/verifier changes left the
+shipping1.19 Forge artifact SHA256
+`6f441df4eb6238b0d02827db756123f2b83586510e55b0ec24b18904bafadd5a`
+unchanged, as well as the other five recorded baseline shipping artifacts.
+
+The fresh named GREEN passed plain/formula pagination and clear0/.5/1,
+original option identity/value restoration, native raw-ID identity/replacement,
+source/style/geometry/viewport/wrapping/rescale and font cleanup assertions.
+The JVM reported one concrete ChatComponent source:
+`union:/home/user/minetex/forge/build/1.19/native-chat-parity/game/forge-1.19-41.1.0.jar%23176!/`.
+The decoded UnionPath root resolved to the exact owned derived file, whose
+SHA256 was
+`86a9602f05fe303d97a0ebf1bd41b0c01db1f70b62d975c1ddfb3a44304493a6`.
+The full verifier independently bound its fresh class-load record to that file
+and hash again. The UnionPath.toUri contract was inspected from the exact
+cached SecureJarHandler2.1.4; no absent/concealed source was inferred.
+
+After the standalone GREEN, seven fresh pipeline clients passed and matched
+their frozen capture hashes:
+
+| Target | Fresh modes | PNG SHA256 |
+| --- | --- | --- |
+| 1.19 | Fabric, named Forge, official installed SRG | `9abf3efc0d592f0787603dc3e0c43666f79af638d5b7f82601bc5d268f01eeff` |
+| 1.19.1 | Fabric, named Forge, official installed SRG | `3b69bdfea52ecbe9d1dfba437797959177cd75c76a664d07f4bf0404113add83` |
+| 1.19.3 | Fabric | `fd945794f46cfe1e4afb53b4fd8dd2813cd11ab7a6346c05c8b9254d2469f5a9` |
+
+Both full three-mode verifiers completed their artifact/metadata/runtime-hash
+checks. The93-file evidence bundle `forge119-parity-proof-a85a7ec.tar.gz` has
+SHA256 `88fdaabc69ee015f99222572283483a354662a3421a7815a9fc711e1ff4bd6a8`.
+It contains own reports/logs/captures and exactly three own1.19 mod/fixture
+JARs, audited after export. It contains no game, Forge installer/library,
+derived game or helper-dependency binaries. Final independent review and CI
+remain outside this private execution checkpoint.
 
 ## API research
 
