@@ -180,6 +180,36 @@ public class PublishedGetterContract {
   }
   SourceUnit script = SourceUnit.create("forge-native-chat-parity.gradle", Files.readString(Path.of(args[0])));
   script.parse(); script.completePhase(); script.nextPhase(); script.convert();
+  String source = Files.readString(Path.of(args[0]));
+  String namespaceGuard = source.substring(source.indexOf("def checkPreparedNamespace ="),
+      source.indexOf("def guardPreparedNamespace ="));
+  groovy.lang.Closure<?> guard = (groovy.lang.Closure<?>)new groovy.lang.GroovyShell().evaluate(
+      "import org.gradle.api.GradleException;\n" + namespaceGuard + "\ncheckPreparedNamespace");
+  Path temporary = Files.createTempDirectory("minetex-namespace-contract-");
+  Path installation = temporary.resolve("official"), output = temporary.resolve("outputs");
+  Files.createDirectories(installation.resolve("versions/1.19")); Files.createDirectories(output);
+  Path version = installation.resolve("versions/1.19/1.19.json"); Files.writeString(version, "preserve version");
+  Files.writeString(installation.resolve("versions/1.19/1.19.jar"), "preserve client");
+  guard.call(installation.toFile(), output.toFile());
+  int rejected = 0;
+  for (Path candidate : new Path[]{installation.resolve("child"), temporary}) {
+   try { guard.call(installation.toFile(), candidate.toFile()); throw new AssertionError("Overlap accepted"); }
+   catch (org.gradle.api.GradleException expected) { rejected++; }
+  }
+  Path alias = temporary.resolve("output-alias"); Files.createSymbolicLink(alias, installation);
+  try { guard.call(installation.toFile(), alias.toFile()); throw new AssertionError("Alias accepted"); }
+  catch (org.gradle.api.GradleException expected) { rejected++; }
+  Path hardlink = output.resolve("task-contract.json"); Files.createLink(hardlink, version);
+  try { guard.call(installation.toFile(), output.toFile()); throw new AssertionError("Hardlink accepted"); }
+  catch (org.gradle.api.GradleException expected) { rejected++; }
+  Files.delete(hardlink); Path childAlias = output.resolve("donor-classes"); Files.createSymbolicLink(childAlias, installation);
+  try { guard.call(installation.toFile(), output.toFile()); throw new AssertionError("Nested alias accepted"); }
+  catch (org.gradle.api.GradleException expected) { rejected++; }
+  if (!Files.readString(version).equals("preserve version") || rejected != 5) throw new AssertionError("Guard changed input");
+  try (var paths = Files.walk(temporary)) {
+   for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList()) Files.delete(path);
+  }
+  System.out.println("PASS: actual production Gradle namespace closure rejects five overlaps; disjoint input accepted");
   System.out.println("PASS: published FG7.0.29 getter signatures and parity Gradle syntax (not a loaded FG task)");
  }
 }
@@ -287,6 +317,59 @@ public class AccessMutation { public static void main(String[] a) throws Excepti
             assert protected.is_file() and protected.read_bytes() == original_bytes, 'Aliased cleanup changed the input artifact'
             assert failure.returncode != 0 and 'Cannot overwrite input game artifact' in failure.stderr
         report['input_aliases_rejected_without_mutation'] = len(alias_cases)
+        # Recursive class cleanup and report cleanup must never encompass inputs.
+        overlap_cases = 0
+        for kind in ('nested-install', 'classes-alias', 'mapping-in-classes',
+                     'mapping-input-in-classes', 'report-is-version', 'hash-is-mapping'):
+            case = root / ('overlap-' + kind)
+            classes = case / 'classes'
+            installation = classes / 'official' if kind == 'nested-install' else case / 'official'
+            version = write(installation, 'versions/1.19/1.19.json', 'preserve version')
+            client = write(installation, 'versions/1.19/1.19.jar', 'preserve client')
+            mapping = write(case, 'mapping.srg', 'preserve converted mapping')
+            mapping_input = write(case, 'mapping.tsrg.gz', 'preserve mapping input')
+            proof = case / 'proof.json'
+            if kind == 'classes-alias':
+                classes.symlink_to(installation, target_is_directory=True)
+            elif kind == 'mapping-in-classes':
+                mapping = write(classes, 'mapping.srg', 'preserve converted mapping')
+            elif kind == 'mapping-input-in-classes':
+                mapping_input = write(classes, 'mapping.tsrg.gz', 'preserve mapping input')
+            elif kind == 'report-is-version':
+                proof = version
+            elif kind == 'hash-is-mapping':
+                mapping = write(case, 'proof.json.method.sha256', 'preserve converted mapping')
+            protected_inputs = {path: path.read_bytes() for path in (version, client, mapping, mapping_input)}
+            failure = subprocess.run([*command, 'ForgeNativeChatParity', 'extract', str(installation),
+                                      str(mapping), str(classes), str(proof), str(mapping_input)],
+                                     capture_output=True, text=True)
+            assert failure.returncode != 0 and 'Cannot overwrite input game artifact' in failure.stderr, failure.stderr
+            for path, before in protected_inputs.items():
+                assert path.is_file() and path.read_bytes() == before, ('Extraction deleted input', kind, path)
+            overlap_cases += 1
+        for kind in ('direct', 'parent-alias', 'hardlink', 'input-symlink'):
+            case = root / ('validate-overlap-' + kind)
+            version = write(case, 'official/versions/1.19/1.19.json', 'preserve version')
+            client = write(case, 'official/versions/1.19/1.19.jar', 'preserve client')
+            proof = version
+            if kind == 'parent-alias':
+                alias = case / 'alias'
+                alias.symlink_to(version.parent, target_is_directory=True)
+                proof = alias / version.name
+            elif kind == 'hardlink':
+                proof = case / 'proof.json'
+                proof.hardlink_to(version)
+            elif kind == 'input-symlink':
+                proof = write(case, 'external-version.json', version.read_text())
+                version.unlink()
+                version.symlink_to(proof)
+            protected_inputs = {path: path.read_bytes() for path in (version, client, proof)}
+            failure = subprocess.run([*command, 'ForgeNativeChatParity', 'validate', str(case / 'official'), str(proof)],
+                                     capture_output=True, text=True)
+            assert failure.returncode != 0 and 'Cannot overwrite input game artifact' in failure.stderr, failure.stderr
+            assert all(path.is_file() and path.read_bytes() == before for path, before in protected_inputs.items())
+            overlap_cases += 1
+        report['extract_validate_input_overlaps_rejected_without_mutation'] = overlap_cases
         # Production CLI pins cannot be bypassed with caller-supplied expected hashes.
         output, proof = root / 'stale.jar', root / 'stale.json'
         output.write_text('stale')

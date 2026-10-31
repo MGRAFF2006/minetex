@@ -16,6 +16,35 @@ def parityDir = layout.buildDirectory.dir('native-chat-parity')
 def preparedRoot = providers.gradleProperty('forgeNativeClientRoot').map { file(it) }
 def preparedClient = preparedRoot.map { new File(it, 'versions/1.19/1.19.jar') }
 def preparedVersion = preparedRoot.map { new File(it, 'versions/1.19/1.19.json') }
+// Keep the explicit installation outside every generated namespace, before
+// even contract reports or stale-output cleanup can touch that namespace.
+def checkPreparedNamespace = { File installation, File generated ->
+    def source = installation.canonicalFile.toPath()
+    def destination = generated.canonicalFile.toPath()
+    if (source.startsWith(destination) || destination.startsWith(source)) {
+        throw new GradleException('Prepared installation and native parity outputs must be disjoint')
+    }
+    def inputs = ['versions/1.19/1.19.json', 'versions/1.19/1.19.jar'].collect { new File(installation, it).toPath() }
+    if (java.nio.file.Files.exists(generated.toPath())) {
+        java.nio.file.Files.walk(destination).withCloseable { paths ->
+            paths.forEach { output ->
+                def resolved = output.toFile().canonicalFile.toPath()
+                if (source.startsWith(resolved) || resolved.startsWith(source)) {
+                    throw new GradleException('Prepared installation aliases native parity output namespace')
+                }
+                inputs.each { input ->
+                    if (java.nio.file.Files.exists(input) && java.nio.file.Files.exists(output)
+                            && java.nio.file.Files.isSameFile(input, output)) {
+                        throw new GradleException('Prepared input aliases native parity output')
+                    }
+                }
+            }
+        }
+    }
+}
+def guardPreparedNamespace = {
+    if (preparedRoot.isPresent()) checkPreparedNamespace(preparedRoot.get(), parityDir.get().asFile)
+}
 def tools = configurations.create('forgeNativeChatParityTool') {
     canBeConsumed = false
     transitive = false
@@ -59,6 +88,7 @@ def extractionReport = parityDir.map { it.file('native-input.json') }
 def nativeMethodHash = parityDir.map { it.file('native-input.json.method.sha256') }
 def derivedReport = parityDir.map { it.file('derived-game.json') }
 def clearReports = {
+    guardPreparedNamespace()
     ['prepared-input.json', 'native-input.json', 'native-input.json.method.sha256', 'derived-game.json', 'run-binding.json'].each {
         parityDir.get().file(it).asFile.delete()
     }
@@ -164,6 +194,7 @@ def checkRunContract = { run ->
 }
 def contract = tasks.register('verifyForgeNativeChatContract') {
     doLast {
+        guardPreparedNamespace()
         checkRunContract(tasks.named('runClient').get())
         def donor = remappedDonor.get()
         if (!renameJarType.isInstance(donor) || !donor.reverse.get()

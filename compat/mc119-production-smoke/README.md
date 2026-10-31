@@ -52,7 +52,7 @@ The installer may download official files; the development repair reads only the
 prepared version JSON/client JAR and never downloads. Verification here reused
 existing checksum-verified installation/caches with Gradle offline and Mavenizer
 offline/cache-only. Missing/stale prepared input fails the affected named run.
-See the repair guide for dry-run, producer, mapping and preservation checks.
+Keep this installation disjoint from the generated native-chat-parity directory. See the repair guide for dry-run, producer, mapping and preservation checks, including the final input-cleanup safety correction.
 
 ## Scope and retained evidence
 
@@ -70,7 +70,7 @@ captures and three own mod/fixture JARs, with no game or dependency JARs.
 Its archive hash and selected public reports are in the verification JSON.
 Earlier compile/runtime and tooling REDs remain in the full export. The sandbox
 stopped with its snapshot/cache preserved; temporary offline init policy was
-removed. Final independent source review and CI are separate acceptance gates.
+removed. Final independent source review and CI are separate acceptance gates. A later fail-closed input-overlap guard was checked with the real helper CLI and production Gradle closure locally; the seven game runs were not repeated for that safety-only correction.
 
 The exported full source inventory describes the initial tooling mirror, not
 the final tooling revision. The 60 selected production/fixture Java hashes were

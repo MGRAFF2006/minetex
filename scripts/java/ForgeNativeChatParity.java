@@ -22,6 +22,9 @@ public final class ForgeNativeChatParity {
     public static void main(String[] args) throws Exception {
         if (args.length == 3 && args[0].equals("validate")) {
             Path report = Path.of(args[2]);
+            Path root = Path.of(args[1]);
+            protectInputs(List.of(root, root.resolve("versions/1.19/1.19.json"),
+                    root.resolve("versions/1.19/1.19.jar")), List.of(report));
             Files.deleteIfExists(report);
             writeReport(report, validatePrepared(Path.of(args[1])));
         } else if (args.length == 6 && args[0].equals("extract")) {
@@ -43,6 +46,25 @@ public final class ForgeNativeChatParity {
 
     static String sha256(byte[] bytes) throws Exception { return digest(bytes, "SHA-256"); }
 
+    static Path canonicalPath(Path path) throws IOException {
+        Path absolute = path.toAbsolutePath().normalize();
+        Path existing = absolute;
+        while (!Files.exists(existing, LinkOption.NOFOLLOW_LINKS)) existing = existing.getParent();
+        return existing.toRealPath().resolve(existing.relativize(absolute)).normalize();
+    }
+
+    static void protectInputs(List<Path> inputs, List<Path> generated) throws IOException {
+        for (Path input : inputs) {
+            Path source = canonicalPath(input);
+            for (Path output : generated) {
+                Path destination = canonicalPath(output);
+                require(!source.startsWith(destination) && !destination.startsWith(source)
+                                && !(Files.exists(input) && Files.exists(output) && Files.isSameFile(input, output)),
+                        "Cannot overwrite input game artifact or parity input: generated paths must be disjoint");
+            }
+        }
+    }
+
     static Map<String, String> validatePrepared(Path root) throws Exception {
         Path version = root.resolve("versions/1.19/1.19.json");
         Path client = root.resolve("versions/1.19/1.19.jar");
@@ -57,6 +79,11 @@ public final class ForgeNativeChatParity {
     }
 
     static void extract(Path root, Path mappings, Path classes, Path report, Path mappingInput) throws Exception {
+        protectInputs(List.of(root, root.resolve("versions/1.19/1.19.json"),
+                        root.resolve("versions/1.19/1.19.jar"), mappings, mappingInput),
+                List.of(classes, report, methodHashFile(report)));
+        // Reports may not live inside the recursively cleared class output either.
+        protectInputs(List.of(report, methodHashFile(report)), List.of(classes));
         Files.deleteIfExists(report);
         Files.deleteIfExists(methodHashFile(report));
         // Clear only this task's previous generated class, before validating inputs.
@@ -133,15 +160,7 @@ public final class ForgeNativeChatParity {
     }
 
     static void derive(Path named, Path donorJar, Path output, Path report, Path expectedMethodHash) throws Exception {
-        // Resolve existing aliases before either generated path is cleaned up.
-        // A symlinked output parent can otherwise make deletion remove an input.
-        for (Path input : List.of(named, donorJar, expectedMethodHash)) {
-            for (Path generated : List.of(output, report)) {
-                require(!input.toAbsolutePath().normalize().equals(generated.toAbsolutePath().normalize())
-                                && !(Files.exists(input) && Files.exists(generated) && Files.isSameFile(input, generated)),
-                        "Cannot overwrite input game artifact or parity input");
-            }
-        }
+        protectInputs(List.of(named, donorJar, expectedMethodHash), List.of(output, report));
         Files.deleteIfExists(report);
         Files.deleteIfExists(output);
         byte[] original, donor;

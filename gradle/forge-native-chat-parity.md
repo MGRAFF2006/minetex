@@ -27,6 +27,8 @@ affected named Gradle client run. Only these two installation files are read:
 
 These are pinned to Mojang's [public version metadata](https://piston-meta.mojang.com/v1/packages/14bbfb25fb1c1c798e3c9b9482b081a78d1f3a9d/1.19.json),
 selected from its [version manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json).
+Keep the prepared installation outside the generated `forge/build/1.19/native-chat-parity/` namespace. Canonical ancestor/alias checks run before contract reports or cleanup; inputs nested beneath generated outputs are rejected.
+
 The helper performs no network, installation, Mavenizer CLI, recursive cache
 lookup or writes to the installation/global caches. Absent/stale input rejects
 the affected run. `compileJava`, `build`, `assemble` and publication do not
@@ -250,3 +252,22 @@ can export native files, but eagerly prepares server/libraries and does not
 parse `--offline`/`--cache-only`. The prepared installation is the narrower
 read-only provider. Adding another FG MinecraftDependency also changes existing
 run task names through dependency-count logic, so this repair avoids it.
+
+## Final safety correction after the runtime checkpoint
+
+Independent review of `ed873365919f50c8c5e5b99f2e8c85f995af7575` reproduced
+prepared-input deletion when the installation was nested in the recursively
+cleared donor class directory. The root correction adds canonical/ancestor and
+filesystem-identity checks before validate/extract/derive cleanup, and a Gradle
+installation/output namespace guard before the earliest contract report or
+stale-report cleanup. It rejects input aliases inside the generated tree too.
+
+The real helper CLI now preserves every input across ten additional extract/
+validate overlap cases. Five cases execute the actual production Gradle guard
+closure, including nested roots, symlinks and a hardlinked report; disjoint
+roots pass. Existing stale-output cleanup, 96 vectors, preservation, four
+derive alias cases and the published getter/syntax checks pass unchanged.
+These are fresh local JDK17/cache-only checks. The seven game runs above were
+not repeated after this fail-closed safety guard; production/fixture Java and
+method-graft behavior are unchanged. Independent final review and CI must cover
+the descendant that contains this correction.

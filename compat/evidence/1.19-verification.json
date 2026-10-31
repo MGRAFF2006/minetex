@@ -130,5 +130,18 @@
     "Exact pinned FG7.0.29/Renamer1.0.14 internal public getter contract; changed inputs reject the development repair.",
     "No older target, third-party renderer, book or sign proof."
   ],
-  "provenance_limit": "The exported full source inventory is the initial 756b66d mirror, not final a85a7ec. All60 selected production/fixture Java files match final a85a7ec and frozen2c4/1b; final runtime/policy reports identify a85a7ec, but the final remote full tooling inventory was not exported."
+  "provenance_limit": "The exported full source inventory is the initial 756b66d mirror, not final a85a7ec. All60 selected production/fixture Java files match final a85a7ec and frozen2c4/1b; final runtime/policy reports identify a85a7ec, but the final remote full tooling inventory was not exported.",
+  "post_runtime_safety_correction": {
+    "scope": "Reject overlapping prepared inputs and generated paths before all cleanup/report writes. Production/fixture Java and method-graft behavior unchanged.",
+    "fresh_local_checks": {
+      "extract_validate_input_overlap_cases": 10,
+      "actual_production_gradle_namespace_cases": 5,
+      "synthetic_vectors": 96,
+      "derive_alias_cases": 4,
+      "untouched_raw_methods": 4,
+      "published_getters_and_script_syntax": "PASS"
+    },
+    "game_clients_rerun": false,
+    "evidence": "gradle/forge-native-chat-parity.md#final-safety-correction-after-the-runtime-checkpoint"
+  }
 }
