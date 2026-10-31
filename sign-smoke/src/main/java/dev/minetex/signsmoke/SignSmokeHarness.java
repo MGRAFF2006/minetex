@@ -20,6 +20,8 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -27,7 +29,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -48,7 +53,14 @@ import org.joml.Vector4f;
 
 /** First world slice only: rendering, native fallback and server source, not a full sign support gate. */
 public final class SignSmokeHarness {
-    private enum Case { FIT, PLAIN, DENSE, REFUSED_WITH_VALID, PLAIN_OVERWIDE }
+    private enum Case {
+        FIT, PLAIN, DENSE, REFUSED_WITH_VALID, PLAIN_OVERWIDE,
+        FIT_RED, FIT_BLACK, FIT_UNLIT, FIT_NIGHT, FIT_FAR, FIT_SCOPE, FIT_THIRD,
+        INVALID, UNSUPPORTED, OVERSIZED, OBFUSCATED
+    }
+    private static final Case[] WORLD_CASES = {Case.FIT, Case.PLAIN, Case.DENSE, Case.REFUSED_WITH_VALID, Case.PLAIN_OVERWIDE};
+    private static final Case[] DETAIL_CASES = {Case.FIT_RED, Case.FIT_BLACK, Case.FIT_UNLIT, Case.FIT_NIGHT,
+            Case.FIT_FAR, Case.FIT_SCOPE, Case.FIT_THIRD, Case.INVALID, Case.UNSUPPORTED, Case.OVERSIZED, Case.OBFUSCATED};
     private static final String[] NAMES = {"standing", "wall", "hanging", "wall-hanging"};
     private static final String[] FORMULAS = {"\\frac1i", "x^2", "\\int x", "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}"};
     private static final String OVERWIDE = "x+".repeat(8) + "x";
@@ -70,6 +82,28 @@ public final class SignSmokeHarness {
     private static CompletableFuture<?> serverWork;
 
     private SignSmokeHarness() {}
+
+    public static boolean enabled() {
+        return !"1".equals(System.getenv("MINETEX_SIGN_LIFETIME"))
+                && !"1".equals(System.getenv("MINETEX_SIGN_INTERACTION"));
+    }
+
+    private static boolean details() { return "1".equals(System.getenv("MINETEX_SIGN_DETAILS")); }
+    private static Case[] cases() { return details() ? DETAIL_CASES : WORLD_CASES; }
+    private static boolean fit() {
+        return switch (currentCase()) {
+            case FIT, FIT_RED, FIT_BLACK, FIT_UNLIT, FIT_NIGHT, FIT_FAR, FIT_SCOPE, FIT_THIRD -> true;
+            default -> false;
+        };
+    }
+    private static boolean scope() { return currentCase() == Case.FIT_SCOPE || currentCase() == Case.FIT_THIRD; }
+    private static boolean glowing() { return currentCase() != Case.FIT_UNLIT && currentCase() != Case.FIT_NIGHT; }
+    private static DyeColor dye() {
+        return currentCase() == Case.FIT_RED ? DyeColor.RED : currentCase() == Case.FIT_BLACK ? DyeColor.BLACK : DyeColor.WHITE;
+    }
+    private static double distance() {
+        return currentCase() == Case.FIT_FAR || currentCase() == Case.FIT_BLACK || scope() ? 17 : DISTANCES[angle()];
+    }
 
     public static void tick(Minecraft minecraft) {
         if (started || initializing || !minecraft.isGameLoadFinished() || minecraft.gui.overlay() != null) { return; }
@@ -166,6 +200,11 @@ public final class SignSmokeHarness {
             case 3 -> {
                 if (!serverWork.isDone()) { return; }
                 serverWork.join();
+                if (scope()) {
+                    if (!minecraft.player.getMainHandItem().is(Items.SPYGLASS)) { return; }
+                    minecraft.options.keyUse.setDown(true);
+                    minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
+                }
                 double feetY = eyeTarget.y - minecraft.player.getEyeHeight();
                 minecraft.player.absSnapTo(eyeTarget.x, feetY, eyeTarget.z, yaw(), 0);
                 advance(4);
@@ -175,8 +214,11 @@ public final class SignSmokeHarness {
                 if (rows.size() != 8) { return; }
                 require(minecraft.level.getBlockEntity(pos) instanceof SignBlockEntity sign && matches(sign),
                         "client block entity still retains exact raw source after actual rendering");
-                require(minecraft.gameRenderer.mainCamera().position().distanceTo(eyeTarget) < 0.03,
-                        "actual camera reached staged eye position");
+                if (currentCase() != Case.FIT_THIRD) {
+                    require(minecraft.gameRenderer.mainCamera().position().distanceTo(eyeTarget) < 0.03,
+                            "actual camera reached staged eye position");
+                }
+                require(!scope() || minecraft.player.isScoping(), "native spyglass use reached actual client state");
                 require(minecraft.options.fov().get() == 70, "fixed FOV70");
                 checkRows(minecraft, rows);
                 capture(minecraft, rows);
@@ -186,16 +228,22 @@ public final class SignSmokeHarness {
                 require(FormulaGlyphs.signCount() == 0 && FormulaGlyphs.retiredSignCount() == 0,
                         "ordinary real disconnect retired and drained sign resources");
                 require(!FormulaGlyphs.signFrames().mayAdmit(), "world teardown stopped sign admission");
-                require(captures == 64 && new HashSet<>(CAPTURED).size() == 64, "all 64 distinct planned world captures completed");
-                write(sibling("-world-slice.json"), "{\n  \"scope\": \"world-slice\",\n  \"minecraft\": \"26.3\",\n  \"captures\": [\n    "
+                int expected = details() ? 88 : 64;
+                require(captures == expected && new HashSet<>(CAPTURED).size() == expected, "all distinct planned world captures completed");
+                String profile = details() ? "details" : "world-slice";
+                write(sibling("-" + profile + ".json"), "{\n  \"scope\": \"" + profile + "\",\n  \"minecraft\": \"26.3\",\n  \"captures\": [\n    "
                         + String.join(",\n    ", CAPTURED.stream().map(name -> "\"" + name + "\"").toList()) + "\n  ]\n}\n");
-                write(evidence.resolveSibling(evidence.getFileName() + ".world-slice.passed"),
-                        "WORLD_SLICE PASS: exact26.3; natural startup; software backend recorded; four server-created sign variants; "
+                write(evidence.resolveSibling(evidence.getFileName() + "." + profile + ".passed"),
+                        details() ? "DETAILS_SLICE PASS: exact26.3; four variants/both faces; native dye/darkening/world light; "
+                        + "red glow; black glow beyond16m; unlit day/night; ordinary far outline suppression; actual first/third-person "
+                        + "spyglass outline policy; malformed/unsupported/oversized/obfuscated complete raw fallback. "
+                        + "Captures require visual review; no beyond4m readability claim. Other sign acceptance modes remain separate.\n"
+                        : "WORLD_SLICE PASS: exact26.3; natural startup; software backend recorded; four server-created sign variants; "
                         + "both faces; FIT1/2/4m and oblique; actual submitted FCS/native bounds/outline/native texture ink/screenshot ink; "
                         + "plain/dense/refused-with-valid/plain-overwide native fallback; raw server contents; ordinary disconnect. "
                         + "NOT VERIFIED: editors, filtering, invalid/unsupported/oversized cases, reload/chunk unload, "
                         + "non-glow/lighting, budget/late-retired-font, direct panorama/failure, installed production.\n");
-                log("WORLD_SLICE PASS captures=" + captures + "; broader sign acceptance remains unverified");
+                log((details() ? "DETAILS_SLICE" : "WORLD_SLICE") + " PASS captures=" + captures + "; broader sign acceptance remains unverified");
                 advance(99);
                 minecraft.execute(minecraft::stop);
             }
@@ -204,8 +252,10 @@ public final class SignSmokeHarness {
                 serverWork.join();
                 int views = currentCase() == Case.FIT ? 8 : 2;
                 if (++view < views) { move(minecraft); }
-                else if (++caseIndex < NAMES.length * Case.values().length) { install(minecraft); }
+                else if (++caseIndex < NAMES.length * cases().length) { install(minecraft); }
                 else {
+                    minecraft.options.keyUse.setDown(false);
+                    if (minecraft.player.isUsingItem()) { minecraft.gameMode.releaseUsingItem(minecraft.player); }
                     minecraft.disconnectFromWorld(Component.literal("MineTeX sign world fixture complete"));
                     advance(5);
                 }
@@ -214,8 +264,8 @@ public final class SignSmokeHarness {
         }
     }
 
-    private static int variant() { return caseIndex / Case.values().length; }
-    private static Case currentCase() { return Case.values()[caseIndex % Case.values().length]; }
+    private static int variant() { return caseIndex / cases().length; }
+    private static Case currentCase() { return cases()[caseIndex % cases().length]; }
     private static int face() { return currentCase() == Case.FIT ? view / 4 : view; }
     private static int angle() { return currentCase() == Case.FIT ? view % 4 : 1; }
 
@@ -223,12 +273,20 @@ public final class SignSmokeHarness {
         String label = face == 0 ? "Front" : "Back";
         String formula = "\\(" + FORMULAS[variant()] + "\\)";
         return switch (currentCase()) {
-            case FIT -> new String[]{label, formula, "", ""};
+            case FIT, FIT_RED, FIT_BLACK, FIT_UNLIT, FIT_NIGHT, FIT_FAR, FIT_SCOPE, FIT_THIRD, OBFUSCATED -> new String[]{label, formula, "", ""};
             case PLAIN -> new String[]{label, "plain 2", "", ""};
             case DENSE -> new String[]{formula, "row 2", "row 3", "row 4"};
             case REFUSED_WITH_VALID -> new String[]{"\\(" + OVERWIDE + "\\)", "\\(x^2\\)", "", ""};
             case PLAIN_OVERWIDE -> new String[]{"Plain first line keeps native clipping and wrapping ".repeat(3), label, "", ""};
+            case INVALID -> new String[]{label, "\\(\\frac{a}{\\)", "", ""};
+            case UNSUPPORTED -> new String[]{label, "\\(\\input{bad}\\)", "", ""};
+            case OVERSIZED -> new String[]{label, "\\(" + "x".repeat(513) + "\\)", "", ""};
         };
+    }
+
+    private static Component component(int face, int row) {
+        var text = Component.literal(source(face)[row]);
+        return currentCase() == Case.OBFUSCATED && row == 0 ? text.withStyle(ChatFormatting.OBFUSCATED) : text;
     }
 
     private static BlockState block() {
@@ -244,14 +302,17 @@ public final class SignSmokeHarness {
     private static void install(Minecraft minecraft) {
         serverWork = onServer(minecraft, () -> {
             ServerPlayer player = serverPlayer(minecraft);
+            player.level().dimensionType().defaultClock().ifPresent(clock -> {
+                player.level().clockManager().setTotalTicks(clock, currentCase() == Case.FIT_NIGHT ? 18000 : 6000);
+                player.level().clockManager().setPaused(clock, true);
+            });
             player.level().setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
             player.level().setBlock(pos, block(), 2);
             require(player.level().getBlockEntity(pos) instanceof SignBlockEntity, "server created correct sign block entity");
             SignBlockEntity sign = (SignBlockEntity) player.level().getBlockEntity(pos);
             for (int face = 0; face < 2; face++) {
-                SignText.Mutable text = SignText.EMPTY.asMutable().setColor(DyeColor.WHITE).setTextGlowing(true);
-                String[] lines = source(face);
-                for (int row = 0; row < 4; row++) { text.setLine(row, Component.literal(lines[row])); }
+                SignText.Mutable text = SignText.EMPTY.asMutable().setColor(dye()).setTextGlowing(glowing());
+                for (int row = 0; row < 4; row++) { text.setLine(row, component(face, row)); }
                 sign.setText(text.asImmutable(), face == 0 ? SignTextSlot.FRONT : SignTextSlot.BACK);
             }
             require(matches(sign), "actual server stores exact raw sign messages on both faces");
@@ -263,7 +324,9 @@ public final class SignSmokeHarness {
     private static boolean matches(SignBlockEntity sign) {
         if (!sign.getBlockState().is(block().getBlock())) { return false; }
         for (int face = 0; face < 2; face++) {
-            List<Component> messages = sign.getText(face == 0 ? SignTextSlot.FRONT : SignTextSlot.BACK).getMessages(false);
+            SignText text = sign.getText(face == 0 ? SignTextSlot.FRONT : SignTextSlot.BACK);
+            if (text.getColor() != dye() || text.hasGlowingText() != glowing()) { return false; }
+            List<Component> messages = text.getMessages(false);
             String[] lines = source(face);
             for (int row = 0; row < 4; row++) {
                 if (!messages.get(row).getString().equals(lines[row])) { return false; }
@@ -281,12 +344,17 @@ public final class SignSmokeHarness {
 
     private static void move(Minecraft minecraft) {
         double radians = angle() == 3 ? Math.toRadians(35) : 0;
-        double distance = DISTANCES[angle()];
+        double distance = distance();
+        minecraft.options.setCameraType(currentCase() == Case.FIT_THIRD ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
+        minecraft.options.keyUse.setDown(false);
+        if (minecraft.player.isUsingItem()) { minecraft.gameMode.releaseUsingItem(minecraft.player); }
         eyeTarget = faceCenter().add(Math.sin(radians) * distance, 0, (face() == 0 ? 1 : -1) * Math.cos(radians) * distance);
         serverWork = onServer(minecraft, () -> {
             ServerPlayer player = serverPlayer(minecraft);
             player.teleportTo(eyeTarget.x, eyeTarget.y - player.getEyeHeight(), eyeTarget.z);
             player.absSnapRotationTo(yaw(), 0);
+            player.setItemInHand(InteractionHand.MAIN_HAND, scope() ? new ItemStack(Items.SPYGLASS) : ItemStack.EMPTY);
+            player.inventoryMenu.broadcastChanges();
             return true;
         });
         advance(3);
@@ -306,11 +374,20 @@ public final class SignSmokeHarness {
             for (int index = 0; index < 4; index++) {
                 SignSubmitTrace.Row row = rows.get(face * 4 + index);
                 require(row.face() == face && row.index() == index, "actual native front/back row order");
-                require(!row.shadow() && row.mode() == Font.DisplayMode.POLYGON_OFFSET && row.light() == 15728880 && row.outline() != 0,
-                        "native glowing sign light, polygon-offset main text and nearby outline remain active");
+                int dark = AbstractSignRenderer.getDarkColor(SignText.EMPTY.withColor(dye()).withGlowingText(glowing()));
+                int expectedOutline = glowing() && (dye() == DyeColor.BLACK || row.nativeOutline()) ? dark : 0;
+                require(!row.shadow() && row.mode() == Font.DisplayMode.POLYGON_OFFSET
+                                && row.light() == (glowing() ? 15728880 : row.nativeLight())
+                                && row.color() == (glowing() ? dye().getTextColor() : dark) && row.outline() == expectedOutline,
+                        "actual submissions preserve native dye/darkening/glow/world light/outline/display mode");
+                if (currentCase() == Case.FIT_FAR || currentCase() == Case.FIT_BLACK || currentCase() == Case.FIT_THIRD) {
+                    require(!row.nativeOutline(), "native distance/perspective suppresses ordinary outline beyond16m");
+                } else if (currentCase() == Case.FIT_SCOPE) {
+                    require(row.nativeOutline(), "actual first-person spyglass restores native outline beyond16m");
+                }
                 formulaCount += row.formulas().size();
-                if (currentCase() != Case.FIT) {
-                    List<FormattedCharSequence> split = minecraft.font.split(Component.literal(source(face)[index]), width);
+                if (!fit()) {
+                    List<FormattedCharSequence> split = minecraft.font.split(component(face, index), width);
                     FormattedCharSequence nativeLine = split.isEmpty() ? FormattedCharSequence.EMPTY : split.getFirst();
                     require(SignSubmitTrace.tokens(row.text()).equals(SignSubmitTrace.tokens(nativeLine)),
                             "case requires complete raw face: actual submitted text/styles equal independent native split");
@@ -325,7 +402,7 @@ public final class SignSmokeHarness {
                     previous = bounds;
                 }
             }
-            require(currentCase() == Case.FIT ? formulaCount == 1 : formulaCount == 0,
+            require(fit() ? formulaCount == 1 : formulaCount == 0,
                     "case positively requires exactly one formula per face, or complete native raw fallback; actual=" + formulaCount);
         }
         require(FormulaGlyphs.signCount() <= 128 && FormulaGlyphs.signBytes() <= 8L * 1024 * 1024, "observed session stays within sign budget");
@@ -333,7 +410,7 @@ public final class SignSmokeHarness {
 
     private static void capture(Minecraft minecraft, List<SignSubmitTrace.Row> rows) {
         List<PixelBox> boxes = new ArrayList<>();
-        if (currentCase() == Case.FIT) {
+        if (fit()) {
             Matrix4f projection = minecraft.gameRenderer.mainCamera().getViewRotationProjectionMatrix(new Matrix4f());
             for (SignSubmitTrace.Row row : rows) {
                 if (row.face() != face()) { continue; }
@@ -342,11 +419,26 @@ public final class SignSmokeHarness {
             require(boxes.size() == 1, "visible side has exactly one projected formula box");
         }
         String name = NAMES[variant()] + "-" + currentCase().name().toLowerCase(Locale.ROOT).replace('_', '-')
-                + "-" + (face() == 0 ? "front" : "back") + "-" + (angle() == 3 ? "2m-oblique" : (int) DISTANCES[angle()] + "m");
+                + "-" + (face() == 0 ? "front" : "back") + "-" + (angle() == 3 ? "2m-oblique" : (int) distance() + "m");
+        StringBuilder trace = new StringBuilder("case=" + name + "\ncamera="
+                + minecraft.gameRenderer.mainCamera().position() + "\nproseSize=native\n");
+        for (SignSubmitTrace.Row row : rows) {
+            trace.append("face=").append(row.face()).append(" row=").append(row.index())
+                    .append(" x=").append(row.x()).append(" y=").append(row.y())
+                    .append(" bounds=").append(row.bounds()).append(" formulas=").append(row.formulas())
+                    .append(" color=").append(row.color()).append(" light=").append(row.light())
+                    .append(" outline=").append(row.outline()).append(" nativeLight=").append(row.nativeLight())
+                    .append(" nativeOutline=").append(row.nativeOutline()).append('\n');
+        }
+        write(sibling("-" + name + ".rows.txt"), trace.toString());
         capturing = true;
         Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
             try (image) {
-                for (PixelBox box : boxes) { requireScreenInk(image, box); }
+                // The base profile proves white visible ink at1/2/4m. Detail profiles compare
+                // native lighting/color/outline submissions; their captures need visual review.
+                if (currentCase() == Case.FIT) {
+                    for (PixelBox box : boxes) { requireScreenInk(image, box); }
+                }
                 image.writeToFile(sibling("-" + name + ".png"));
                 log("captured " + name + "; projected formula ink boxes=" + boxes);
             } catch (IOException error) { throw new IllegalStateException("Cannot save sign world capture", error); }

@@ -2,6 +2,7 @@ package dev.minetex.signsmoke.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.minetex.signsmoke.SignSubmitTrace;
+import dev.minetex.signsmoke.SignLifetimeSmokeHarness;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.util.FormattedCharSequence;
@@ -16,6 +17,8 @@ abstract class SignSubmitTraceMixin {
     private void minetexSignSmoke$submitted(PoseStack pose, float x, float y, FormattedCharSequence text,
             boolean shadow, Font.DisplayMode mode, int light, int color, int background, int outline,
             CallbackInfo callback) {
-        SignSubmitTrace.submitted(pose, x, y, text, shadow, mode, light, color, background, outline);
+        if (!SignLifetimeSmokeHarness.enabled()) {
+            SignSubmitTrace.submitted(pose, x, y, text, shadow, mode, light, color, background, outline);
+        }
     }
 }

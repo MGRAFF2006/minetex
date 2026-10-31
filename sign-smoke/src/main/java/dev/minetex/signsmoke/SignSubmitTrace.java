@@ -37,7 +37,7 @@ public final class SignSubmitTrace {
     }
 
     public static void beginSign(SignRenderState state) {
-        CONTEXTS.push(new Context(state.blockPos));
+        CONTEXTS.push(new Context(state.blockPos, state.lightCoords, state.drawOutline));
     }
 
     public static void endSign() {
@@ -74,7 +74,8 @@ public final class SignSubmitTrace {
             }
         }
         ROWS.add(new Row(context.pos, index / 4, index % 4, x, y, text, shadow, mode, light,
-                outline, bounds, new Matrix4f(pose.last().pose()), List.copyOf(formulas)));
+                outline, bounds, new Matrix4f(pose.last().pose()), List.copyOf(formulas), color,
+                context.nativeLight, context.nativeOutline));
     }
 
     public static void uploaded(Identifier id, AbstractTexture texture) {
@@ -128,13 +129,19 @@ public final class SignSubmitTrace {
 
     private static final class Context {
         private final BlockPos pos;
+        private final int nativeLight;
+        private final boolean nativeOutline;
         private int nextRow;
-        private Context(BlockPos pos) { this.pos = pos; }
+        private Context(BlockPos pos, int nativeLight, boolean nativeOutline) {
+            this.pos = pos;
+            this.nativeLight = nativeLight;
+            this.nativeOutline = nativeOutline;
+        }
     }
 
     public record Token(int codepoint, Style style) {}
     public record Glyph(float left, float top, float right, float bottom) {}
     public record Row(BlockPos pos, int face, int index, float x, float y, FormattedCharSequence text,
             boolean shadow, Font.DisplayMode mode, int light, int outline, ScreenRectangle bounds,
-            Matrix4fc pose, List<Glyph> formulas) {}
+            Matrix4fc pose, List<Glyph> formulas, int color, int nativeLight, boolean nativeOutline) {}
 }
