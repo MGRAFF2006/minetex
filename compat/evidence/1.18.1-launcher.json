@@ -1,0 +1,50 @@
+{
+  "minecraft": "1.18.1",
+  "forge": "1.18.1-39.1.2",
+  "root_fix": "41736bf455da22fb46dfb34e1925240f0ccf258b",
+  "runtime_cherry_pick": "04a9cc2e02561a3ee3c874f670eb744e66e83ade",
+  "flag": "--add-exports=cpw.mods.bootstraplauncher/cpw.mods.bootstraplauncher=ALL-UNNAMED",
+  "scope": "Forge client run only, exact1182/1181 allowlist; public append preserves inherited userdev options",
+  "actual_bootstrap_layer": "boot",
+  "actual_probe_report_sha256": "f19876585c078672f32e055774be8dbfc8bca3c21196c5b34b6c06ee2e75d357",
+  "captured_javaexec_sha256": "b97846d2c69e04766cbb587eb0d0817c45b0e76a698aa33475cfba00970a7fd2",
+  "actual_probe_status": "PASS actual captured topology: narrow export fixes ordinary lookup",
+  "baseline_exit": 7,
+  "only_package_export_exit": 0,
+  "jvm_private_lookup_accessible": false,
+  "bootstrap_main_or_returned_handle_invoked_in_probe": false,
+  "inherited_vendor_argument_tokens": 10,
+  "ordered_module_artifacts": 7,
+  "vendor_program_arguments_ignore_merge_forceExit_preserved": true,
+  "captures": {
+    "status": "PASS exact1181 smoke/normal10args, baseline1182unchanged13args, negative119absent",
+    "cases": [
+      {
+        "case": "smoke1181",
+        "export_count": 1,
+        "vendorargs_preserved": true,
+        "game_started": false
+      },
+      {
+        "case": "normal1181",
+        "export_count": 1,
+        "vendorargs_preserved": true,
+        "game_started": false
+      },
+      {
+        "case": "baseline1182",
+        "export_count": 1,
+        "vendorargs_preserved": true,
+        "game_started": false
+      },
+      {
+        "case": "negative119",
+        "export_count": 0,
+        "vendorargs_preserved": true,
+        "game_started": false
+      }
+    ]
+  },
+  "capture_limit": "Expected-stop public JVM argument provider records materialized run arguments before JVM launch. Actual clients run without it.",
+  "actual_game_result": "Genuine installed production, Fabric named and Forge named/full verifier PASS; all three captures identical. Run-only flag and final rebuild leave all three mod/fixture artifact hashes unchanged."
+}

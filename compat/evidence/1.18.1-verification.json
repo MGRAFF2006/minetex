@@ -1,5 +1,5 @@
 {
-  "status": "PRIVATE_RUNTIME_VERIFIED_PENDING_PARENT_REVIEW_CI_AND_PUBLICATION",
+  "status": "RUNTIME_VERIFIED_PENDING_FINAL_REVIEW_AND_CI",
   "minecraft": "1.18.1",
   "forge": "1.18.1-39.1.2",
   "java": 17,
@@ -9,7 +9,7 @@
   "root_launcher_commit": "41736bf455da22fb46dfb34e1925240f0ccf258b",
   "parent_base": "5041687e43bae1b95bbb0792de0a7b0c7523d442",
   "main_ancestor_used": "430b4bcd525f03703d167652b1f8f39473a6a0cf",
-  "implementation_delta": "No selected production/fixture/shared/core/loader Java changed from verified1.18.2. Exact private metadata, TWO composite-module predicates and root-authored exact client-export allowlist only.",
+  "implementation_delta": "No selected production/fixture/shared/core/loader Java changed from verified1.18.2. Exact target metadata, TWO composite-module predicates and root-authored exact client-export allowlist only.",
   "late_reviewed_docs_merge": "287949939495b36a2f747cb78599ab1d3784dbd6; five1182/compat docs+JSON only merged after all game jobs; runtime/source inventory remains04a9cc2",
   "capabilities": {
     "raw_source": "Actual native Component/list/ID73/addedTime identity, source/style and fresh-ID replacement/rescale retained",
@@ -209,12 +209,24 @@
     },
     "no_new_VM_resize_extension": true
   },
-  "independent_reviews": "Parent-owned pending; no child review/CI/PR/support expansion claim",
-  "push_PR_watch": false,
+  "independent_reviews": "Final exact-head behavior and bug/evidence review is a separate merge gate; no self-review substitutes for it.",
   "owner": {
     "agent": "minetex-legacy-backport",
     "runtime": "T3 Code / Codex / OpenAI",
     "model": "gpt-6.1-sol",
     "reasoning": "high"
+  },
+  "source_only_integration": {
+    "record": "1.18.1-integration.json",
+    "base": "06416182eb6788a6e5778d5b2b2b6ae91410c325",
+    "source_merge": "111e10a5dc33f6202446f78afc78dac9a42c1cc0",
+    "selected_inputs_byte_identical": true,
+    "merged_head_runtime_claim": false
+  },
+  "public_evidence": {
+    "capture": "1.18.1-chat.png",
+    "runtime": "1.18.1-runtime.json",
+    "launcher": "1.18.1-launcher.json",
+    "height_parity": "1.18.1-height-parity.json"
   }
 }
