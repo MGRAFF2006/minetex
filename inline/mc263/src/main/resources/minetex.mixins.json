@@ -8,7 +8,10 @@
     "ChatComponentMixin",
     "BookViewScreenMixin",
     "BookScreenLifecycleMixin",
-    "BookLifecycleMixin"
+    "BookLifecycleMixin",
+    "SignRendererMixin",
+    "SignLifecycleMixin",
+    "SignWorldRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1
