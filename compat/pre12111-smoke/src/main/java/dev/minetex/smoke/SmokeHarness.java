@@ -23,16 +23,16 @@ import net.minecraft.util.FormattedCharSequence;
 /** Automated, isolated-client fixture. Included only in smoke runs. */
 public final class SmokeHarness {
     private static final List<Component> FIXTURES = List.of(
-            Component.literal("Plain text stays plain. Prices: $5 and $10."),
-            Component.literal("Euler: \\(e^{i\\pi}+1=0\\)"),
-            Component.literal("Fraction \\(\\frac{1}{2}\\) and root $$\\sqrt{2}$$ inline."),
-            Component.literal("Series: \\(\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}\\)"),
-            Component.literal("Invalid stays raw: \\(\\badcommand{x}\\); unfinished \\(x+1"),
-            Component.literal("Styled and clickable: \\(a^2+b^2=c^2\\)")
+            SmokeText.literal("Plain text stays plain. Prices: $5 and $10."),
+            SmokeText.literal("Euler: \\(e^{i\\pi}+1=0\\)"),
+            SmokeText.literal("Fraction \\(\\frac{1}{2}\\) and root $$\\sqrt{2}$$ inline."),
+            SmokeText.literal("Series: \\(\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}\\)"),
+            SmokeText.literal("Invalid stays raw: \\(\\badcommand{x}\\); unfinished \\(x+1"),
+            SmokeText.literal("Styled and clickable: \\(a^2+b^2=c^2\\)")
                     .withStyle(Style.EMPTY.withColor(ChatFormatting.AQUA)
                             .withClickEvent(SmokePlatform.suggestCommand("/say original"))
-                            .withHoverEvent(SmokePlatform.showText(Component.literal("Original hover text")))),
-            Component.literal("Wrapping keeps this equation whole: \\(\\frac{x+1}{\\sqrt{x^2+1}}\\) "
+                            .withHoverEvent(SmokePlatform.showText(SmokeText.literal("Original hover text")))),
+            SmokeText.literal("Wrapping keeps this equation whole: \\(\\frac{x+1}{\\sqrt{x^2+1}}\\) "
                     + "with enough surrounding words to exercise vanilla chat wrapping.\n"
                     + "A second line: \\(\\alpha+\\beta=\\gamma\\)."));
     private static final List<String> ORIGINAL_TEXT = FIXTURES.stream().map(Component::getString).toList();
@@ -58,15 +58,15 @@ public final class SmokeHarness {
         log("reached natural TitleScreen");
         started = true;
         SmokeAudio.mute(minecraft);
-        minecraft.options.narrator().set(NarratorStatus.OFF);
-        minecraft.options.guiScale().set(2);
+        SmokeOptions.narrator(minecraft, NarratorStatus.OFF);
+        SmokeOptions.guiScale(minecraft, 2);
         minecraft.resizeDisplay();
-        minecraft.options.chatWidth().set(1.0);
-        minecraft.options.chatScale().set(1.0);
-        minecraft.options.chatHeightUnfocused().set(1.0);
-        minecraft.options.chatOpacity().set(1.0);
-        minecraft.options.chatLineSpacing().set(0.0);
-        minecraft.options.textBackgroundOpacity().set(0.7);
+        SmokeOptions.chatWidth(minecraft, 1.0);
+        SmokeOptions.chatScale(minecraft, 1.0);
+        SmokeOptions.chatHeightUnfocused(minecraft, 1.0);
+        SmokeOptions.chatOpacity(minecraft, 1.0);
+        SmokeOptions.chatLineSpacing(minecraft, 0.0);
+        SmokeOptions.textBackgroundOpacity(minecraft, 0.7);
         minecraft.setScreen(new SmokeScreen());
         populatePlain(minecraft);
         log("initialized real chat fixtures");
@@ -84,16 +84,16 @@ public final class SmokeHarness {
         } else if (frames == 20) {
             checkGpuTextures(minecraft);
             checkActualRowBounds(minecraft);
-            minecraft.options.chatWidth().set(0.25);
-            minecraft.options.guiScale().set(3);
+            SmokeOptions.chatWidth(minecraft, 0.25);
+            SmokeOptions.guiScale(minecraft, 3);
             minecraft.resizeDisplay();
             chat(minecraft).rescaleChat();
             checkStoredAndSplitLines(minecraft);
             log("preserved source and formulas through narrow chat and GUI rescale");
         } else if (frames == 40) {
             checkActualRowBounds(minecraft);
-            minecraft.options.chatWidth().set(1.0);
-            minecraft.options.guiScale().set(2);
+            SmokeOptions.chatWidth(minecraft, 1.0);
+            SmokeOptions.guiScale(minecraft, 2);
             minecraft.resizeDisplay();
             chat(minecraft).rescaleChat();
             checkStoredAndSplitLines(minecraft);
@@ -179,10 +179,10 @@ public final class SmokeHarness {
     /** Calls the real private draw extractor, which calculates spacing separately from pagination. */
     private static void checkActualRowBounds(Minecraft minecraft) {
         Style formulaStyle = formulaFonts(SmokeMessages.lines(chat(minecraft))).get(0);
-        SmokeBounds formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
+        SmokeBounds formula = SmokeGeometry.bounds(minecraft.font, SmokeText.literal("\ufffc")
                 .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true);
         SmokeBounds ordinary = SmokeGeometry.bounds(minecraft.font,
-                Component.literal("M").getVisualOrderText(), 0, 0, 0xffffffff, true);
+                SmokeText.literal("M").getVisualOrderText(), 0, 0, 0xffffffff, true);
         double formulaCenter = (formula.top() + formula.bottom()) / 2.0;
         double ordinaryCenter = (ordinary.top() + ordinary.bottom()) / 2.0;
         require(Math.abs(formulaCenter - ordinaryCenter) <= 1.0,
@@ -204,8 +204,8 @@ public final class SmokeHarness {
 
     private static void populatePlain(Minecraft minecraft) {
         chat(minecraft).clearMessages(false);
-        chat(minecraft).addMessage(Component.literal("Plain spacing baseline one"));
-        chat(minecraft).addMessage(Component.literal("Plain spacing baseline two"));
+        chat(minecraft).addMessage(SmokeText.literal("Plain spacing baseline one"));
+        chat(minecraft).addMessage(SmokeText.literal("Plain spacing baseline two"));
     }
 
     private static int plainRowGap() {
