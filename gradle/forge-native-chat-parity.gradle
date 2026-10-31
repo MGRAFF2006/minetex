@@ -175,6 +175,10 @@ def contract = tasks.register('verifyForgeNativeChatContract') {
         if (tasks.names.any { it.startsWith('runClientFor') }) {
             throw new GradleException('Native chat parity requires the one default MinecraftDependency run identity')
         }
+        def gameProducers = gameArtifacts.artifactFiles.buildDependencies.getDependencies(tasks.named('runClient').get())*.path
+        if (!gameProducers.empty) {
+            throw new GradleException("The external game-only artifact view unexpectedly carries task producers: ${gameProducers}")
+        }
         def forbidden = [compileTool, requirePrepared, validatePrepared, readableMappings,
                          extractDonor, donorJar, remappedDonor, deriveGame]*.name as Set
         def ancestors = { task ->
@@ -204,6 +208,9 @@ def contract = tasks.register('verifyForgeNativeChatContract') {
         report.text = JsonOutput.prettyPrint(JsonOutput.toJson([
             forgegradle: '7.0.29', renamer: '1.0.14', reverse: donor.reverse.get(),
             only_mapping: minecraft.dependency.toObf.get(), mapping_files: donor.map.files*.absolutePath,
+            original_game_view_producers: gameProducers,
+            unfiltered_runtime_producers: configurations.runtimeClasspath.incoming.artifacts.artifactFiles.buildDependencies
+                    .getDependencies(tasks.named('runClient').get())*.path,
             donor_input: donor.input.get().asFile.absolutePath,
             single_dependency_run_identity: 'runClient',
             independent_normal_roots: ['compileJava', 'assemble', 'build', 'check'],
