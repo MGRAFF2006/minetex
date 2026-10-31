@@ -33,24 +33,25 @@ class PreparationGuardTest(unittest.TestCase):
                               capture_output=True, text=True)
 
     def test_completed_stage(self):
-        self.archive(self.stage / 'decompile.jar')
+        # Matches the output path recorded in successful 1.18.1/1.18.2 logs.
+        self.archive(self.log.parent / 'decompile.jar')
         self.assertEqual(self.run_guard().returncode, 0)
 
-    def test_kernel_kill_rejected_even_with_stale_published_output(self):
-        self.archive(self.stage / 'decompile.jar')
+    def test_kernel_kill_rejected_even_with_valid_partial_output(self):
+        self.archive(self.log.parent / 'decompile.jar')
         # Actual failure footer from the 1.18 ForgeFlower exit-137 log.
         self.log.write_text('Process returned non-zero exit value: 137\n')
         self.assertNotEqual(self.run_guard().returncode, 0)
 
-    def test_only_partial_work_archive_is_not_completion(self):
-        self.archive(self.log.parent / 'decompile.jar')
+    def test_sibling_archive_does_not_replace_configured_output(self):
+        self.archive(self.stage / 'decompile.jar')
         self.assertNotEqual(self.run_guard().returncode, 0)
 
     def test_missing_output_rejected(self):
         self.assertNotEqual(self.run_guard().returncode, 0)
 
     def test_java_heap_and_failed_method_rejected(self):
-        self.archive(self.stage / 'decompile.jar')
+        self.archive(self.log.parent / 'decompile.jar')
         for message in ['java.lang.OutOfMemoryError: Java heap space',
                         "method couldn't be decompiled"]:
             with self.subTest(message=message):
@@ -58,7 +59,7 @@ class PreparationGuardTest(unittest.TestCase):
                 self.assertNotEqual(self.run_guard().returncode, 0)
 
     def test_invalid_or_empty_archive_rejected(self):
-        output = self.stage / 'decompile.jar'
+        output = self.log.parent / 'decompile.jar'
         output.write_bytes(b'truncated ZIP')
         self.assertNotEqual(self.run_guard().returncode, 0)
         self.archive(output, name='META-INF/MANIFEST.MF')
