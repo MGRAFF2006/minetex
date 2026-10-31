@@ -1,0 +1,140 @@
+{
+  "minecraft": "1.18.2",
+  "forge": "1.18.2-40.3.12",
+  "java": 17,
+  "status": "PASS private build/runtime checkpoint; root acceptance, independent final reviews and CI pending; not published",
+  "executed_source_head": "35ae9f0d087f974778bdb34eb68826f432023a6f",
+  "base_frozen_pr29": "cba494d1eb0550daf058e2c1af000ed4a5030279",
+  "authoritative_main_merged": "430b4bcd525f03703d167652b1f8f39473a6a0cf",
+  "root_launcher_fix_original": "31a49337fd681db43c9deff88321e59d424ef6b7",
+  "source_inventory_sha256": "0cb3c27281ab39c13d3551552466733e016a2e94b167a3150405acfe2b6aef9c",
+  "regression_inventory_sha256": "410a08d662db70d6d9d1e696e2f2219f036b3f13e38b937bf236d231dd65b6c2",
+  "required_clients": {
+    "status": "PASS all three exact clients and full verifier",
+    "minecraft": "1.18.2",
+    "gui_signature_tag_attachment": false,
+    "options_api": "real Options/direct native fields; no OptionInstance",
+    "clients": [
+      {
+        "mode": "fabric",
+        "png_sha256": "b9a2ca54470f538199d070b400952e6da5beb3ae0bce6e7683eaf10b373ee8ff",
+        "native_fields_and_metadata": true
+      },
+      {
+        "mode": "forge",
+        "png_sha256": "b9a2ca54470f538199d070b400952e6da5beb3ae0bce6e7683eaf10b373ee8ff",
+        "native_fields_and_metadata": true
+      },
+      {
+        "mode": "forge-production",
+        "png_sha256": "b9a2ca54470f538199d070b400952e6da5beb3ae0bce6e7683eaf10b373ee8ff",
+        "native_fields_and_metadata": true
+      }
+    ]
+  },
+  "regressions": {
+    "trigger": "shared literal factory and direct option setter delegates; assertions/geometry/message bridges unchanged",
+    "status": "PASS fresh119 all3 and1193 Fabric; frozen image and shipping119 artifact equality",
+    "clients": [
+      {
+        "minecraft": "1.19",
+        "mode": "fabric",
+        "png_sha256": "9abf3efc0d592f0787603dc3e0c43666f79af638d5b7f82601bc5d268f01eeff",
+        "frozen_baseline_equal": true
+      },
+      {
+        "minecraft": "1.19",
+        "mode": "forge",
+        "png_sha256": "9abf3efc0d592f0787603dc3e0c43666f79af638d5b7f82601bc5d268f01eeff",
+        "frozen_baseline_equal": true
+      },
+      {
+        "minecraft": "1.19",
+        "mode": "forge-production",
+        "png_sha256": "9abf3efc0d592f0787603dc3e0c43666f79af638d5b7f82601bc5d268f01eeff",
+        "frozen_baseline_equal": true
+      },
+      {
+        "minecraft": "1.19.3",
+        "mode": "fabric",
+        "png_sha256": "fd945794f46cfe1e4afb53b4fd8dd2813cd11ab7a6346c05c8b9254d2469f5a9",
+        "frozen_baseline_equal": true
+      }
+    ]
+  },
+  "artifact_hashes": {
+    "minetex-production-smoke-forge-1.18.2-0.1.0-srg.jar": "f0497839c92479d2c9f320aa86a19d7457eaf53392ac293c24687c6a110e51e6",
+    "minetex-forge-1.18.2-0.1.0-srg.jar": "8826ad35a470fb0233cea1af409c9623e1b8599d123cdf28fad8ca81c54e248a",
+    "minetex-fabric-1.18.2-0.1.0.jar": "ace3faf923f954868c74d45beeacd6e444ffa58aff6b6b0b903dea890095768c"
+  },
+  "preclient_proof": {
+    "dual_vanilla_forge_audits": 10,
+    "genuine_installed_vs_named_complete_height_parity": true,
+    "internal_decompiler_errors": 0,
+    "full_module_paths": 5,
+    "byte_oracle_entries": 317,
+    "all_selected_source_resources_core_loader_root_probe_hashes_verified": true,
+    "startup_wrapper_cases": 35,
+    "viewport_cases": 13,
+    "default_helper_checks": 88,
+    "old_helper_checks": 86,
+    "spacing_hook_checks": 34,
+    "main_fixture_AP_SRG_package_core_notices_fixture_exclusion": true
+  },
+  "capabilities": {
+    "raw_source": "real native Component/list/record/ID73/addedTime retained, copied and rescaled",
+    "gui_signature_tag_attachment": false,
+    "limitation": "GuiMessage has no stored signature/tag attachment; this proves no GUI-attached signature preservation and makes no claim about other transport APIs",
+    "options": "actual Options identity and saved direct field values; no OptionInstance in this target"
+  },
+  "intentional_native_correction": "Both exact native variants delete nonzero IDs before skipping raw reinsertion on refresh; skip only that deletion during refresh, fresh removal forwards original this/ID exactly once with uncaught original exceptions",
+  "launcher_proof": {
+    "actual_bootstrap_layer": "boot",
+    "ordinary_lookup_red_without_export": true,
+    "narrow_export_green_with_IMPL_LOOKUP_inaccessible": true,
+    "scope": "Forge client run only, exact1.18.2",
+    "flag": "--add-exports=cpw.mods.bootstraplauncher/cpw.mods.bootstraplauncher=ALL-UNNAMED",
+    "smoke_normal_export_count": 1,
+    "vendor_args_preserved_in_order": 13,
+    "warm119_negative_absent": true,
+    "production_fabric_and_fixture_hashes_unchanged": true
+  },
+  "preserved_reds": [
+    "initial fixture task selection used wrong property; split smoke/production invocations",
+    "spacing audit assumed119 count; actual1182 has3render+1style+1untouchedheight read",
+    "named Forge stopped before game at unexported BootstrapLauncher1.0.0 public main; exact capture and actual Slime lookup localized and root-only run flag fixed"
+  ],
+  "visual_inspection": {
+    "individual_captures": [
+      "1.18.2/fabric",
+      "1.18.2/forge",
+      "1.18.2/forge-production",
+      "1.19/fabric",
+      "1.19/forge",
+      "1.19/forge-production",
+      "1.19.3/fabric"
+    ],
+    "result": "all required source/math/style/raw-fallback/wrapping rows visible; no clipping; exact frozen regression hashes"
+  },
+  "evidence": {
+    "local_root": "/tmp/minetex-1182-final-export",
+    "bundle": "/tmp/minetex-1182-final-export.tgz",
+    "bundle_sha256": "f9380f6b1421c591d30d227467ee6d8029823b5ec487dee444847adcfcffb8b0",
+    "manifest_files": 144,
+    "uncompressed_owned_bytes": 4283604,
+    "jars": "exactly3 owned mod/fixture artifacts; no game/tool binaries or full-class javap exports"
+  },
+  "sandbox": {
+    "id": "bx_qf4z8hwn",
+    "state": "stopped",
+    "memoryGB": 8,
+    "holdsCreatorLogins": false,
+    "stoppedAt": "2026-10-31T02:31:47.722Z",
+    "snapshotAvailable": true,
+    "snapshotVerifiedAt": "2026-10-31T02:31:47.645Z",
+    "lastSnapshotStatus": "completed",
+    "ttlSeconds": 3600
+  },
+  "process_audit": "zero java/javac/Xvfb before explicit stop; snapshot/cache preserved; no second window/VM/resize",
+  "publication": "no push, PR, watch or public support claim; parent owns next decision"
+}
