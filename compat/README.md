@@ -24,6 +24,7 @@
 | 1.19.4 | 17 | Build and client verified | Build, named client and packaged SRG client verified (45.4.5) |
 | 1.19.3 | 17 | Build and client verified | Build, named client and packaged SRG client verified (44.1.23) |
 | 1.19.2 | 17 | Build and client verified | Build, named client and packaged SRG client verified (43.5.2) |
+| 1.19.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (42.0.9) |
 
 Verified on 2026-10-30 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
@@ -33,7 +34,7 @@ The accepted Forge preparation had zero heap failures and failed methods.
 Minecraft 1.21.2 and 1.20.5 are Fabric-only; their catalog entries exclude Forge.
 Natural title-screen startup and generated resource metadata were separately
 verified for every declared loader on 1.21.11, 1.21.10, 1.21.4, 1.21.1, 1.21, 1.20.6
-and 1.20.5, plus both loaders and the installed Forge SRG client on 1.20.4, 1.20.3, 1.20.2, 1.20.1, 1.20, 1.19.4, 1.19.3 and 1.19.2.
+and 1.20.5, plus both loaders and the installed Forge SRG client on 1.20.4, 1.20.3, 1.20.2, 1.20.1, 1.20, 1.19.4, 1.19.3, 1.19.2 and 1.19.1.
 The shared-fixture regression also refreshed Fabric 1.21.5 natural startup. The remaining
 captures establish chat rendering; their natural-startup refresh is pending.
 
@@ -134,7 +135,7 @@ Minecraft 1.20.2 also reuses these Java adapters. Its
 named Forge and installed Forge 48.1.0 clients. Forge 48's development loader
 requires main/core output and the three bundled math/font JARs in one mod group;
 the ordinary JVM classpath alone did not expose them to the game. This binding
-is enabled only for exact 1.20.2, 1.20.1, 1.20, 1.19.4, 1.19.3 and 1.19.2. The production launcher also honors its profile's
+is enabled only for exact 1.20.2, 1.20.1, 1.20, 1.19.4, 1.19.3, 1.19.2 and 1.19.1. The production launcher also honors its profile's
 client filename exclusion without changing client bytes or profile arguments.
 
 Minecraft 1.20.1 reuses the production adapters and adds a
@@ -185,3 +186,12 @@ Both named clients and installed Forge 43.5.2 passed with identical visible
 [executed recipe](mc1192-production-smoke/README.md).
 The [fresh 1.19.3 regression](evidence/1.19.2-regression.json) covers both default
 bridges in all three modes and matches the frozen images.
+
+Minecraft 1.19.1 reuses the unchanged 1.19.2 production and fixture Java,
+including its native caller pose and transformed viewport guard. Only exact
+metadata and the two legacy Forge binding selectors changed. Both named clients
+and installed Forge 42.0.9 passed with identical visible captures; see the
+[executed recipe](mc1191-production-smoke/README.md),
+[capture](evidence/1.19.1-chat.png) and [runtime report](evidence/1.19.1-runtime.json).
+Exact vanilla/Forge bytecode audits, callback/viewport probes, environment
+inheritance and the complete core/math/font byte oracle passed before clients.
