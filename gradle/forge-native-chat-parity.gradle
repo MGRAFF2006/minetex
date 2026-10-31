@@ -34,7 +34,14 @@ def compileTool = tasks.register('compileForgeNativeChatParityTool', JavaCompile
 }
 def helperClasspath = files(compileTool.flatMap { it.destinationDirectory }, tools)
 def helperLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
-def originalGame = configurations.runtimeClasspath.incoming.artifacts.resolvedArtifacts.map { artifacts ->
+// Filter before mapping the provider: otherwise even a discarded :core:jar
+// artifact makes querying this value during run dependency discovery illegal.
+def gameArtifacts = configurations.runtimeClasspath.incoming.artifactView {
+    componentFilter { id ->
+        id instanceof ModuleComponentIdentifier && id.group == 'net.minecraftforge' && id.module == 'forge'
+    }
+}.artifacts
+def originalGame = gameArtifacts.resolvedArtifacts.map { artifacts ->
     def found = artifacts.findAll {
         def id = it.id.componentIdentifier
         id instanceof ModuleComponentIdentifier && id.group == 'net.minecraftforge' && id.module == 'forge'
