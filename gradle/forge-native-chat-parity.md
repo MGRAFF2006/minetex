@@ -2,9 +2,10 @@
 
 This build-only repair is limited to Minecraft1.19, Forge1.19-41.1.0,
 ForgeGradle7.0.29 and Renamer1.0.14. **Game verification is pending.** The
-current checkpoint proves the helper on synthetic Java17 inputs and checks the
-published getter signatures/Gradle syntax; it does not establish Minecraft or
-loaded Forge task parity.
+checkpoint proves the helper on synthetic Java17 inputs and checks the
+published getter signatures/Gradle syntax. The private validation branch also
+passed the actual loaded FG/RenameJar/producer/map contract after two bounded
+configuration corrections; Minecraft runtime proof is still pending.
 
 The saved source localization identifies ForgeFlower1.5.605.4 in
 MCP1.19-20220607.102129 as the first wrong producer. Upstream bytecode divides
@@ -57,6 +58,10 @@ uses `getMap().setFrom(...)`, replacing the constructor's main.toSrg convention.
 The executable pinned contract positively requires only the actual main.toObf
 file, reverse=true and the selected thin donor input. It checks that
 `compileJava`/`assemble`/`build`/`check` have no parity producer dependencies.
+Registration and `provider.configure(...)` are separate calls: a trailing
+closure on the varargs registration is otherwise a second constructor argument.
+Applied scripts also need each loaded plugin's public classloader to obtain
+its exact task/interface type; direct imports are not visible to that script.
 
 The helper requires both focus paths to read spacing and divide before return,
 the known narrow instruction/member set, and compatible member accessibility,
@@ -133,10 +138,12 @@ symlink, a direct input path, a hardlink and a report-parent alias; input bytes
 must remain unchanged. The old guard deleted the temporary sentinel through
 the parent symlink; the corrected helper rejects all four cases before deletion.
 
-## Next compute gate (not executed)
+## Validation recipe
 
 After parent integration of the exact private1.19 source and serial8GiB handoff,
-first run the pinned task contract and producer graph without a client:
+first run the pinned task contract and producer graph without a client. The
+loaded contract and missing/stale/valid prepared-input cases passed during the
+authorized window; donor derivation and client gates follow separately:
 
 ```sh
 ./gradlew --no-daemon --max-workers=1 -Pminecraft_version=1.19 \
@@ -152,6 +159,15 @@ exact named Forge RED/GREEN case at saved spacing.5 and the unchanged Fabric/
 installed SRG controls with all existing native assertions. Independently
 compare the MineTeX distributable hash before/after; helper success is not
 shipping-artifact or client proof.
+
+For the complete three-mode verifier, set
+`MINETEX_FORGE_NATIVE_CLIENT_ROOT=/verified/official/installation` when calling
+`bash scripts/verify-version.sh 1.19`. Only that target's named Forge invocation
+receives one quoted `-PforgeNativeClientRoot=...` argument. Builds, Fabric and
+other targets receive none. An absent/empty value preserves the affected-run
+failure. `python3 scripts/test-native-client-routing.py` captures the real
+verifier's commands with a spaced path, missing/empty input and unaffected
+targets, without running Gradle, Xvfb or games; all five cases passed.
 
 Build-owned reports are in `forge/build/1.19/native-chat-parity/`:
 `prepared-input.json`, `native-input.json`, `derived-game.json`, `task-contract.json`,
