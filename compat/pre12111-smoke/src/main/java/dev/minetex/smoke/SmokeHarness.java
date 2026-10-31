@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
@@ -16,11 +15,8 @@ import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.GuiMessage;
-import net.minecraft.client.GuiMessageTag;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MessageSignature;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -40,10 +36,7 @@ public final class SmokeHarness {
                     + "with enough surrounding words to exercise vanilla chat wrapping.\n"
                     + "A second line: \\(\\alpha+\\beta=\\gamma\\)."));
     private static final List<String> ORIGINAL_TEXT = FIXTURES.stream().map(Component::getString).toList();
-    private static final Component SIGNED = Component.literal("Signed source retained: \\(x^2\\)");
-    private static final MessageSignature SIGNATURE = new MessageSignature(new byte[256]);
-    private static final byte[] SIGNATURE_BYTES = SIGNATURE.bytes().clone();
-    private static List<GuiMessage> stored = List.of();
+    private static List<?> stored = List.of();
     private static boolean started;
     private static boolean capturing;
     private static int frames;
@@ -105,8 +98,7 @@ public final class SmokeHarness {
             chat(minecraft).rescaleChat();
             checkStoredAndSplitLines(minecraft);
         } else if (frames == 60) {
-            List<Style> oldFonts = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
-                    .map(GuiMessage.Line::content).toList());
+            List<Style> oldFonts = formulaFonts(SmokeMessages.lines(chat(minecraft)));
             chat(minecraft).clearMessages(false);
             require(access(minecraft).minetexSmoke$messages().isEmpty(), "clear removes raw message records");
             require(access(minecraft).minetexSmoke$lines().isEmpty(), "clear removes rendered chat lines");
@@ -129,33 +121,34 @@ public final class SmokeHarness {
     private static void populate(Minecraft minecraft) {
         chat(minecraft).clearMessages(false);
         FIXTURES.forEach(chat(minecraft)::addMessage);
-        chat(minecraft).addMessage(SIGNED, SIGNATURE, GuiMessageTag.chatNotSecure());
+        SmokeMessages.addSource(chat(minecraft));
         stored = List.copyOf(access(minecraft).minetexSmoke$messages());
     }
 
     private static void checkStoredAndSplitLines(Minecraft minecraft) {
-        List<GuiMessage> current = access(minecraft).minetexSmoke$messages();
+        List<?> current = access(minecraft).minetexSmoke$messages();
         require(current.equals(stored), "resplitting does not replace stored records");
         require(current.size() == FIXTURES.size() + 1, "all fixture messages are stored");
         for (int index = 0; index < FIXTURES.size(); index++) {
             Component original = FIXTURES.get(index);
             String originalText = ORIGINAL_TEXT.get(index);
-            require(current.stream().anyMatch(message -> message.content() == original
-                            && message.content().getString().equals(originalText)),
+            require(current.stream().anyMatch(message -> SmokeMessages.content(message) == original
+                            && SmokeMessages.content(message).getString().equals(originalText)),
                     "raw component retained: " + originalText);
         }
-        GuiMessage signed = current.stream().filter(message -> message.content() == SIGNED).findFirst().orElseThrow();
-        require(SmokeMessages.signature(signed) == SIGNATURE && Arrays.equals(SIGNATURE.bytes(), SIGNATURE_BYTES),
-                "message signature and its bytes remain unchanged");
-        require(signed.content().getString().equals("Signed source retained: \\(x^2\\)"),
-                "signed content retains original delimiters");
+        Object source = current.stream().filter(message -> SmokeMessages.content(message) == SmokeMessages.SOURCE)
+                .findFirst().orElseThrow();
+        require(SmokeMessages.sourceMetadataIntact(source),
+                "native source metadata remains unchanged");
+        require(SmokeMessages.content(source).getString().equals(SmokeMessages.SOURCE_TEXT),
+                "source content retains original delimiters");
         List<Style> fonts = formulaFonts(current.stream()
                 .flatMap(message -> split(minecraft, message, 2000).stream()).toList());
         require(fonts.size() == 8, "actual ChatComponent wrapping produces all eight equation glyphs");
         require(fonts.stream().allMatch(font -> SmokeFont.exists(font)),
                 "all equation glyphs resolve to MineTeX sources");
 
-        GuiMessage styled = current.stream().filter(message -> message.content() == FIXTURES.get(5))
+        Object styled = current.stream().filter(message -> SmokeMessages.content(message) == FIXTURES.get(5))
                 .findFirst().orElseThrow();
         Style expected = FIXTURES.get(5).getStyle();
         split(minecraft, styled, 2000).forEach(line -> line.accept((index, style, codepoint) -> {
@@ -166,18 +159,18 @@ public final class SmokeHarness {
             }
             return true;
         }));
-        GuiMessage wrapping = current.stream().filter(message -> message.content() == FIXTURES.get(6))
+        Object wrapping = current.stream().filter(message -> SmokeMessages.content(message) == FIXTURES.get(6))
                 .findFirst().orElseThrow();
         List<FormattedCharSequence> narrow = split(minecraft, wrapping, 100);
         List<FormattedCharSequence> wide = split(minecraft, wrapping, 2000);
         require(narrow.size() > wide.size(), "vanilla wraps surrounding text at narrow widths");
         require(formulaFonts(narrow).size() == 2 && formulaFonts(wide).size() == 2,
                 "wrapping keeps both formulas intact");
-        GuiMessage invalid = current.stream().filter(message -> message.content() == FIXTURES.get(4))
+        Object invalid = current.stream().filter(message -> SmokeMessages.content(message) == FIXTURES.get(4))
                 .findFirst().orElseThrow();
         require(plain(split(minecraft, invalid, 2000)).equals(ORIGINAL_TEXT.get(4)),
                 "invalid and unfinished math retain exact original text");
-        GuiMessage currency = current.stream().filter(message -> message.content() == FIXTURES.get(0))
+        Object currency = current.stream().filter(message -> SmokeMessages.content(message) == FIXTURES.get(0))
                 .findFirst().orElseThrow();
         require(plain(split(minecraft, currency, 2000)).equals(ORIGINAL_TEXT.get(0)),
                 "single-dollar currency remains ordinary text");
@@ -185,8 +178,7 @@ public final class SmokeHarness {
 
     /** Calls the real private draw extractor, which calculates spacing separately from pagination. */
     private static void checkActualRowBounds(Minecraft minecraft) {
-        Style formulaStyle = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
-                .map(GuiMessage.Line::content).toList()).get(0);
+        Style formulaStyle = formulaFonts(SmokeMessages.lines(chat(minecraft))).get(0);
         SmokeBounds formula = SmokeGeometry.bounds(minecraft.font, Component.literal("\ufffc")
                 .setStyle(formulaStyle).getVisualOrderText(), 0, 0, 0xffffffff, true);
         SmokeBounds ordinary = SmokeGeometry.bounds(minecraft.font,
@@ -242,20 +234,18 @@ public final class SmokeHarness {
 
     private record RecordedLine(int y, SmokeBounds bounds, boolean formula) {}
 
-    private static List<FormattedCharSequence> split(Minecraft minecraft, GuiMessage message, int width) {
+    private static List<FormattedCharSequence> split(Minecraft minecraft, Object message, int width) {
         ChatComponent temporary = new ChatComponent(minecraft) {
             @Override public int getWidth() { return width; }
         };
-        temporary.addMessage(message.content(), SmokeMessages.signature(message), message.tag());
-        List<FormattedCharSequence> lines = new ArrayList<>(((ChatAccessor) temporary).minetexSmoke$lines().stream()
-                .map(GuiMessage.Line::content).toList());
+        SmokeMessages.copy(temporary, message);
+        List<FormattedCharSequence> lines = new ArrayList<>(SmokeMessages.lines(temporary));
         java.util.Collections.reverse(lines);
         return lines;
     }
 
     private static void checkGpuTextures(Minecraft minecraft) {
-        List<Style> fonts = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
-                .map(GuiMessage.Line::content).toList());
+        List<Style> fonts = formulaFonts(SmokeMessages.lines(chat(minecraft)));
         long uploaded = fonts.stream().map(SmokeFont::id)
                 .distinct().filter(id -> minecraft.getTextureManager().getTexture(id) instanceof DynamicTexture).count();
         require(uploaded >= 4, "actual chat rendering uploads multiple formula textures to the GPU");
@@ -270,7 +260,7 @@ public final class SmokeHarness {
                 Files.createDirectories(screenshot.getParent());
                 image.writeToFile(screenshot);
                 Files.writeString(screenshot.resolveSibling(screenshot.getFileName() + ".passed"),
-                        "PASS Minecraft " + SmokeFont.version() + ": real chat rendering, raw/signature preservation, "
+                        "PASS Minecraft " + SmokeFont.version() + ": real chat rendering, raw/native source metadata preservation, "
                         + "invalid fallback, currency, style metadata, wrapping, actual draw-row glyph bounds, "
                         + "GUI rescale, clear/repopulate and spacing reset, "
                         + "GPU texture upload. Screenshot: " + screenshot + "\n");
