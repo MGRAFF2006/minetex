@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "command": "bash scripts/verify-compilation.sh 26.3",
+  "scripts": "unmodified tracked verify-compilation.sh and verify-documents.sh",
+  "inputs": "unmodified tracked original 12pt/booktabs full-document.tex and original error/loop inputs",
+  "engine": "Tectonic 0.17.0",
+  "resources": "only cached; existing cache and 78 existing public assets",
+  "graphics": {
+    "fabric": {
+      "backend": "Vulkan",
+      "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+    },
+    "forge": {
+      "backend": "Vulkan",
+      "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+    }
+  },
+  "visual_review": "all 18 states per loader inspected; includes seven compiler states",
+  "independent_final_review": "pending with parent"
+}

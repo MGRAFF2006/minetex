@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.minetex.inlinesmoke.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["InlineSmokeClientMixin", "BookViewAccessor", "BookEditAccessor", "ChatAccessor", "TextStateAccessor", "TextureManagerTraceMixin"],
+  "injectors": { "defaultRequire": 1 },
+  "minVersion": "0.8.7"
+}

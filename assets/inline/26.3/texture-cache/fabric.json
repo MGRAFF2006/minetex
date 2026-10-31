@@ -1,0 +1,6 @@
+{
+  "sessions": 128,
+  "fresh_fonts": 128,
+  "unique_texture_keys": 64,
+  "unbaked_retirement": "passed"
+}

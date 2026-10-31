@@ -1,0 +1,44 @@
+{
+  "source_commit": "a81dfa215d5b86b2db28e5d26698b1dc7fba8c26",
+  "implementation": "26.3 book and lectern reading only; signs remain separate",
+  "tests": {
+    "core": 8,
+    "document": 17
+  },
+  "inline_clients": "Fabric and Forge passed all 28 states, integrated world/server and teardown",
+  "reader_clients": "Fabric and Forge passed; original cached precompiled PDF",
+  "compiler_clients": "Fabric and Forge passed unmodified original scripts/verify-compilation.sh 26.3 with original 12pt/booktabs inputs",
+  "compiler_input_variant": "Historical 11pt/no-booktabs attempt is rejected diagnostic only; accepted proof uses original tracked 12pt inputs",
+  "original_12pt_script": "passed unmodified on both loaders; hashes and full fresh reader/compiler captures in compiler-original/",
+  "warm_chat_package_regressions": [
+    "26.3 Fabric/Forge passed",
+    "26.1 Fabric/Forge passed; book overlay absent"
+  ],
+  "graphics": {
+    "fabric": {
+      "backend": "Vulkan",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+    },
+    "forge": {
+      "backend": "Vulkan",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+    }
+  },
+  "visual_review": "all 28 inline states per loader, prior 11 reader states, and 18 fresh original reader/compiler states per loader inspected",
+  "limits": [
+    "large forced-Unicode GUI can place vanilla navigation below viewport",
+    "native movement tutorial toast can cover library Refresh",
+    "no OpenGL support claim"
+  ],
+  "review": "parent independent feature/bug review pending; required local verification green",
+  "attribution": {
+    "agent": "minetex-inline-books",
+    "runtime": "T3 Code/Codex/OpenAI",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  },
+  "current_integration_source_commit": "f17c6bc360b568b6bdbabe4ab8c8506b09e32854",
+  "original_compiler_regression": "compiler-original/compilation-verified.json"
+}

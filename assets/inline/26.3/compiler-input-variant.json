@@ -1,0 +1,29 @@
+{
+  "variant": "11pt/no-booktabs",
+  "recipe": {
+    "font": "12pt -> 11pt",
+    "packages": "remove booktabs only",
+    "table_rules": "toprule/midrule/bottomrule -> hline",
+    "other_source_changes": false
+  },
+  "files": {
+    "full-document.tex": {
+      "original_sha256": "c188393fb7a85c250d6196d0cd9fc0de4c377414793eb1ff2cdf631ffd70f8e7",
+      "variant_sha256": "b9286c5e71791aebbb65dc2064abeba21bb31b4fbbf3b3939361f4a4aea8d7e7"
+    },
+    "compile-error.tex": {
+      "original_sha256": "d48d29c35d0adf4299d395ca43c82153425d9c424b7a6eb5c332dcca075e54e0",
+      "variant_sha256": "5b9ab79810ccbb1e14f30e63da1e98b0bcb2fde559bc13cb4a723a3332a82e46"
+    },
+    "compile-loop.tex": {
+      "original_sha256": "b9fef7523adcff05e7ac6c9d1e3ba500a85cc8f0d477b1075a9bbbad31d188fd",
+      "variant_sha256": "82b6de5d720eb4292c81ae34fd276ebf6503a860cfa0ed627b300824e64b78fd"
+    },
+    "sample-image.png": {
+      "original_sha256": "b6eee5dd8936a14d3d67d5e75579d486ab5cc96c0fffed434d622cb0a9611cdf",
+      "variant_sha256": "b6eee5dd8936a14d3d67d5e75579d486ab5cc96c0fffed434d622cb0a9611cdf"
+    }
+  },
+  "status": "rejected historical diagnostic, not accepted proof",
+  "superseded_by": "compiler-original/compilation-verified.json"
+}

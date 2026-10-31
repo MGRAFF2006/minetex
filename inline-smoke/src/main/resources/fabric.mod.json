@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "minetex-inline-smoke",
+  "version": "1.0.0",
+  "name": "MineTeX inline book verification fixture",
+  "environment": "client",
+  "mixins": ["minetex-inline-smoke.mixins.json"],
+  "depends": { "minetex": "*", "minecraft": "26.3", "java": ">=25" }
+}

@@ -1,0 +1,28 @@
+{
+  "minecraft": "26.3",
+  "scope": "read-only inline books and lecterns; signs unverified",
+  "loaders": {
+    "fabric": {
+      "artifact": "fabric/build/26.3/libs/minetex-fabric-26.3-0.1.0.jar",
+      "sha256": "2ece9e95d5107897354ba3d6a7443cf1c946b614c7b8ef7a908e56e8ddf0c38a",
+      "client_smoke": "passed",
+      "world": "integrated test world",
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    },
+    "forge": {
+      "artifact": "forge/build/26.3/libs/minetex-forge-26.3-0.1.0.jar",
+      "sha256": "e3ab39180b00a577cc66c54a8a0ee0f2ff4923f5118f1f123434b85527cdbf89",
+      "client_smoke": "passed",
+      "world": "integrated test world",
+      "renderer": {
+        "backend": "Vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "driver": "1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)"
+      }
+    }
+  }
+}

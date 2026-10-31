@@ -1,0 +1,12 @@
+{
+  "source_commit": "a81dfa215d5b86b2db28e5d26698b1dc7fba8c26",
+  "archive_sha256": "083b7d7192cfa2f930f4db9116627af4ca2958f8413c93736772d74e93205abe",
+  "archive_bytes": 17512659,
+  "native_binaries_exported": false,
+  "visual_checks": {
+    "Fabric": "all 28 inline states and 11 reader states",
+    "Forge": "all 28 inline states and 11 reader states"
+  },
+  "final_independent_review": "pending with parent",
+  "private_full_logs": "retained in private frozen proof archives"
+}
