@@ -16,6 +16,8 @@ import tomllib
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--repo', required=True, type=Path)
 parser.add_argument('--out', required=True, type=Path)
+parser.add_argument('--expect-bootstrap-export', action='store_true',
+                    help='Expect the separately proved exact 1.17.1 client export')
 args = parser.parse_args()
 repo = args.repo.resolve()
 assert shutil.disk_usage(repo).free >= 10 * 1024**3, 'Preserve host 10 GiB'
@@ -37,9 +39,15 @@ assert {k: v for k, v in catalog.items() if k != '1.17.1'} == old_catalog
 old_forge = baseline('forge/build.gradle').decode()
 old_predicate = "'1.19', '1.18.2', '1.18.1', '1.18'])"
 assert old_forge.count(old_predicate) == 2
-assert (repo / 'forge/build.gradle').read_text() == old_forge.replace(
+expected_forge = old_forge.replace(
     old_predicate, "'1.19', '1.18.2', '1.18.1', '1.18', '1.17.1'])")
-# Full-file equality above also binds the unchanged Bootstrap/parity conditions.
+if args.expect_bootstrap_export:
+    old_export = "in ['1.18.2', '1.18.1', '1.18'])"
+    assert expected_forge.count(old_export) == 1
+    expected_forge = expected_forge.replace(
+        old_export, "in ['1.18.2', '1.18.1', '1.18', '1.17.1'])")
+assert (repo / 'forge/build.gradle').read_text() == expected_forge
+# Full-file equality binds both module selectors, the exact export scope and parity gate.
 selection = {}
 for group, java_count, resource_count in [('source_set', 8, 1), ('smoke_set', 19, 2),
                                            ('production_smoke_set', 21, 5)]:
@@ -114,7 +122,8 @@ report = dict(status='PASS', scope='ACTUAL_LOCAL_PRIVATE_PREPARATION_NOT_REMOTE_
               production_java_unchanged=True, named_java_unchanged=True,
               production_fixture_changed_java=['compat/mc1204-production-smoke/src/main/java/dev/minetex/smoke/production/ProductionProbe.java'],
               mixin_delta='Only targetJAVA_16/minVersion0.8.4; all other JSON values identical',
-              forge_delta='ONLY_TWO_COMPOSITE_PREDICATE_ADDITIONS',
+              forge_delta=('TWO_COMPOSITE_PREDICATES_AND_PROVED_CLIENT_EXPORT'
+                           if args.expect_bootstrap_export else 'ONLY_TWO_COMPOSITE_PREDICATE_ADDITIONS'),
               prototype_selected=False, full_actual_local_input_count=len(vector), inputs=vector,
               limits=['No JDK16/Gson2.8.0/native API/Gradle/Boat/client proof',
                       'This local vector is not an executed remote source-provenance export',
