@@ -1,0 +1,221 @@
+{
+  "status": "RUNTIME_VERIFIED_PENDING_FINAL_REVIEW_AND_CI",
+  "minecraft": "1.18",
+  "forge": "1.18-38.0.17",
+  "forge_installer_sha1": "7dadd12a1654d801fe1d3ad810b3a9f8228a7e57",
+  "gradle_java": 25,
+  "client_java": "Temurin17.0.21+9",
+  "executed_code_head": "d0217abb44179929f21816d0063b1c074addcc7e",
+  "executed_code_tree": "70c1a0fa03854610a6f2e9526973b9914d8dcd1d",
+  "documentation_boundary": "This record and image are a docs/evidence-only descendant; no game run is claimed for a later documentation HEAD. All65 recorded runtime input paths remain byte-identical to executed code.",
+  "selected_Java_counts": {
+    "production": 8,
+    "named_fixture": 19,
+    "production_fixture": 21
+  },
+  "selected_resources_counts": {
+    "production": 1,
+    "named_fixture": 2,
+    "production_fixture": 5
+  },
+  "Java_change_from_verified_1181_family": false,
+  "real_clients": [
+    "Fabric named",
+    "Forge named",
+    "genuine installed Forge production/SRG"
+  ],
+  "full_verifier": "scripts/verify-version.sh1.18 PASS; normal build, core check, both clients, packaged metadata/core/notices/fixture exclusion and SRG guards",
+  "runtime_assertions": [
+    "NaturalTitleScreen before fixture replacement; rejectLoadingErrorScreen/missingpackmetadata",
+    "Actual rawComponent/nativeList/ID73/addedTime/source/style identity through resize/reflow; fresh same-ID replacement and refresh",
+    "NativeOptions identity/value preserved; plain/formula/clear pagecases0/.5/1; focusedstyle lookup",
+    "Actual native draw/centering/wrapping/visibleGUIviewport/ordinaryspacing andclear/fontcleanup"
+  ],
+  "visuals": {
+    "file": "1.18-chat.png",
+    "individually_inspected_modes": [
+      "forge-production",
+      "fabric",
+      "forge"
+    ],
+    "all_dimensions": [
+      1280,
+      720
+    ],
+    "all_png_sha256": "993e7b276e9146f1b96d9b05c5e762f6fd20fac2453903a5c0b14dd87f9f9854",
+    "bytes_each": 57061,
+    "result": "All equations/source/style/fallback/wrapping rows visible; no offscreen chat or row overlap"
+  },
+  "artifacts": {
+    "minetex-fabric-1.18-0.1.0.jar": "2ba0e4e35a0db6c37d618a5e6c61164e8c815a24a5a657e8f3c9778d9349f15f",
+    "minetex-forge-1.18-0.1.0-srg.jar": "7179e1a1eb7fdcac256a4111b8c54854e23a19251c4d60245518b08fb35bf2ed",
+    "minetex-production-smoke-forge-1.18-0.1.0-srg.jar": "6ffc04d4475b400001fb376697fdc56e44171de65e316e20e2742cc23c002761"
+  },
+  "genuine_runtime_record": {
+    "file": "1.18-runtime.json",
+    "sha256": "c1a45d7d6a0dcc522e47249296e6fcb54a8b8fdfa1fc7da36b74f004c5c55711",
+    "independent_loaded_ModFile_hash": true,
+    "expected_artifact_hash_not_injected": true,
+    "production": true,
+    "naming": "srg"
+  },
+  "native_gates": {
+    "stages": [
+      "actual vanilla binary mapped byLoom",
+      "Mavenizer prepared/recompiled namedForge",
+      "genuine installedSRG with production handler/SecureJar path resolution"
+    ],
+    "full_height_parity": {
+      "bundle_path": "reports/1.18-resolved-height-parity.json",
+      "sha256": "c6f432c60d591426a33656a6561b5870ca67ed5c0100b3e9aa82678f10df58be",
+      "comparison": "Complete canonical opcode/nonCPoperand/constant/branch target AND mapping-resolved owner/name/descriptor equality across3stages",
+      "mapping_rows_path": "reports/1.18-height-selected-mapping-rows.json",
+      "mapping_rows_sha256": "c5909c7258fda2b494cf754a47b2478a68a66fc4ea520efbf0e79d92000b02b6"
+    },
+    "other_gates": "actualinitial/later/draw/font/matrix/GUI/spacingreads3render+1style+1untouchedheight andnativeID refresh flow positive; AP/refmaps/criticalmappedrefs; fivepath317entry completecore/math/font byteoracle; actualviewport13; originalwrapper35; bridge88/86; hook34",
+    "callback_review": {
+      "status": "PASS_STATIC_PRECLIENT_WIRING_IDENTITY; RUNTIME_UNKNOWN",
+      "minecraft": "1.18",
+      "callbackManifestSha256": "6005da3f3e603d9a0f8965afd4a295ee8bcf7f87397d537d89e3faf64d97a109",
+      "independentReview": {
+        "agent": "/root/legacy118_callback_identity_review",
+        "result": "Callback wiring/source+compiledwrapper/helper semantics CLEAR_STATIC; two resolvercallee bodies missing in initialbundle"
+      },
+      "gapResolution": {
+        "twoBodiesSha256": "13e44c1b33a6b75d1bc77fe85aae2d1be2a1b883b20d9311722e86d29a3e51f0",
+        "jarConstructorMethodSha256": "8b31f59466094b7fba947292ed0d840f4526d111ad9fe8fb6126a0f5296d5a2f",
+        "providerInternalMethodSha256": "d81d5cc7cb38cbb2670ba0a9f78ecd25d303c5732faed614d73b03b22858e92e",
+        "appendixSha256": "f89eeb36601b3e274d271c9a5f0a7084b42dc3d3c4d45d7dbb66c79d0c3e1f1c",
+        "parentReview": "Jar orderedfilter/toArray retains encounter order; original BiPredicate+validPaths forwarded to UFSP. Provider ordered toAbsolutePath/normalize maps retain order, forwards samefilter andarray to UnionFS; originalbundleprovesreverse plusfirstfilteredread. Actualclass/hashbindingsselectpatchedMinecraft/Gui/Util; ChatuniqueSRGbase."
+      },
+      "startupProbeOutputSha256": "24f67a48bf8c2e680c3e714add8f9431cb0e38abdcb0e1874fe863e222e81c57",
+      "probeScope": "35 actualsource checks/stubs, notnativeweaving",
+      "limits": [
+        "Staticcachedhandler/selectedmethodsnotactualruntimeclassdump",
+        "NativeMixinweaving/naturalTitle/errorguardsnotrunyet",
+        "BasefirstbroadreportSUPERSEDED; no falsegenuineForgeclaim"
+      ],
+      "approvedNext": "Finishfinalscopedcaptures+sourceinventory/resource/modulechecks, thenexistingexact3modeproofunderoriginalwindow/reserve",
+      "owner": "/root"
+    },
+    "identity_correction": "Initial base-first broad native reports are retainedSUPERSEDED. ActualMinecraft/Gui/Util selected from Forgepatched client via proven actual handler/UnionFS resolution; ChatComponent uniquely in baseSRG. No class rewrite.",
+    "limits": "Static callback reports EXTRACTED until independent wiring review plus parent2callee supplement closure. Subsequent3actualclients passed weaving/naturalTitle/error runtime guards; this is not independent final exactHEAD review."
+  },
+  "launcher": {
+    "root_flag_commit": "d0217abb44179929f21816d0063b1c074addcc7e",
+    "scope": "Public exactclient export allowlist1.18.2/1.18.1/1.18 only; no JDKprivateinvoke opening/globalflag",
+    "probe_bundle_path": "1.18-forge-named-bootstrap-red/actual-bootstrap-export-probe.json",
+    "probe_sha256": "f6f8588b8d85b740a56116397198f6bc690e7c4beef99e492740b580a073e749",
+    "actual_result": "Bootstrap0.1.17 BOOTmodule; actualSlime ordinarylookup RED\u2192onlynarrowpackageexport GREEN; IMPL_LOOKUP inaccessible; main/handle never invoked",
+    "final_scoped_captures": [
+      "1.18smoke/normal exactly1export+10vendorJVMtokens/7modules retained",
+      "1.18.1positive exactly1export/10vendorargs unchanged",
+      "1.18.2positive exactly1export/13vendorargs unchanged",
+      "1.19negative noexport"
+    ],
+    "capture_contract_path": "1.18-forge-named-bootstrap-red/final-capture-contract.json",
+    "capture_contract_sha256": "20fcbef3ac171098fc5d96239d3e4e3e0340b24b8ee3feb15040a6af7b6db6cd",
+    "real_clients_used_capture_provider": false
+  },
+  "preparation": {
+    "normal_build_exit": 0,
+    "normal_build_duration": "2m56s",
+    "monitor_elapsed_seconds": 184.54098898300003,
+    "corrective_preparation_attempts": 1,
+    "fresh_internal_log": {
+      "path": "/home/user/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches/forge/.global/mcp/1.18-20211130.085255/forge/f43e18e4932cd3070d6640a33c77433f682ac6e0/decompile/log.txt",
+      "sha256": "36fa25deba3fdc050bea4067e8b5eec9a42e611ffbc3e562be1557079d6791d9",
+      "bytes": 16899495
+    },
+    "configured_nested_source_archive": {
+      "path": "/home/user/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches/forge/.global/mcp/1.18-20211130.085255/forge/f43e18e4932cd3070d6640a33c77433f682ac6e0/decompile/decompile.jar",
+      "sha256": "9ea074a5c0ea699b4cda2ef61e0c8f7715a1afc62d525afcf7672a924eda1994",
+      "bytes": 7065999,
+      "java_entries": 4203
+    },
+    "reviewed_guard_code": "1fc538b52404d44558336a1d49a530a895950d9d",
+    "guard_tests": 7,
+    "acceptance_limit": "Guard supplements completed normal producer, fresh log/ZIP integrity and actual native/runtime gates; it does not independently prove source completeness or cache metadata.",
+    "guard_history": {
+      "original_aa3": "Known OOM/failed-method text detection did not reject the kernel-kill exit137 footer; no acceptance based on that old guard",
+      "blocked_intermediate": "cf685b12d16fffe41cda3a77fdc45ea2f9da8d97",
+      "blocked_issue": "Wrong sibling <hash>/decompile.jar output path; independent review blocked it before activation",
+      "activated_corrected_commit": "1fc538b52404d44558336a1d49a530a895950d9d",
+      "actual_configured_output": "<hash>/decompile/decompile.jar",
+      "checks": "Nonzero exit footer, missing/invalid ZIP and no Java entries rejected; seven tests passed. These are partial-output guards, not completeness proof."
+    }
+  },
+  "resource_history": {
+    "original8GiB": "KernelglobalOOM killed actualFFPID39908/exit137; notJavaheapOutOfMemoryError; original13payload bundle immutable",
+    "never_run": "512MiB parentheap proposal retired without execution",
+    "parent_hold_error": "Earlier12GiB threshold was over-conservative parenterror; firstlarge hold is not capacityfailure; corrected fixedprofile requirement8GiB. Originalhold7/9payload records preserved.",
+    "successful_capacity": "SAME sandboxLARGE16GiB8vCPU with original Gradle900MiB/Mavenizer1GiB/FF4GiB, initial32MiB/CPU2/worker1; actualjcmd measured all maxima/CPU2",
+    "sample_count": 92,
+    "sample_period_seconds": 2,
+    "actual_kernel_job_scope_peak_bytes": 5794603008,
+    "minimum_sampled_VM_MemAvailable_bytes": 8548110336,
+    "post_child_exit_scope_samples": 3,
+    "final_scope_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "limits": "Scoped kernelpeak includes descendants/pagecache; sampledVMavailable is not instantaneous globalpeak or a guarantee for othertargets.",
+    "original_failed_subtree": "Recoverablymoved intact outsideMCPglob to /home/user/artifacts/1.18-oom-quarantine/f43e18e4932cd3070d6640a33c77433f682ac6e0; preserved in snapshot"
+  },
+  "export": {
+    "bundle_path": "/tmp/minetex-118-execution-export.tgz",
+    "bundle_sha256": "cb58f940aff6d5a4868126f45f463a72200d3e16fc93cd422d71942de48d53b7",
+    "payloads": 190,
+    "manifest_files": 1,
+    "manifest_sha256": "539d9b0679ed129048c02ba4aba751ee4428af89b167a574aa0e10768c373b2d",
+    "all_payload_hashes_audited": true,
+    "full_final_remote_inventory_exported": false,
+    "missing_remote_file": "/home/user/artifacts/118-capacity-execution/source-provenance.json",
+    "missing_file_actual_sha256": "398f51bb3241ffcac612637b62c0c18e6c62d5aa8bf54ee99e9fc15382c255fa",
+    "cause": "Exporter selected1.18-capacity-execution monitoring folder but omitted distinct118-capacity-execution inventory/helper folder.",
+    "available_actual_records": [
+      {
+        "bundle_path": "1.18-capacity-execution/input-inventory-before-build.json",
+        "sha256": "af5072580e7241f0153a49faf59084f04501e95ded010dc0bdd7ab46742ee416",
+        "scope": "Actual prebuild1fc full65path/hash inventory plus capacityrecipe hashes; BEFORE rootclientflag commitd021"
+      },
+      {
+        "bundle_path": "reports/1.18-preclient-passed.json",
+        "sha256": "53df0f6238cab1e1c1c737a872ea5ff34003f1a71cc59b676245870c8b2209c7",
+        "scope": "Actual finald021 preclientPASS/hash summary pins398f, not a fullpath/hash list"
+      },
+      {
+        "bundle_path": "reports/1.18-postexecution-input-attestation.json",
+        "sha256": "103be160b4d13970f775cdbc7e19a1d84cb13646ac4e6b77e9b91be495634984",
+        "scope": "Actual postexecutiond02165source+45recipe checksPASS and398f hash summary; NOT full final path/hash lists"
+      }
+    ],
+    "local_expected_bindings": {
+      "file": "1.18-local-expected-inputs.json",
+      "sha256": "d888b86838d847f8725f0400362d389bc2dfec1c96f770ebe76d140647815078",
+      "scope": "Locally reconstructed expected65bindings, explicitly NOT actual remote398f inventory"
+    },
+    "other_missing_receipts": "Actual88/86bridge outputs and34hook log also remain in omitted folder. Actual35wrapper output separately exported/reviewed; preclient/runtime summaries record all gates passing.",
+    "recovery": "ONE supportedstopped snapshot pull --path ownedfolder failedHTTP404(chunk1). Cachedpartiallayer localnamefilter hit tarEOF/no requestedfiles recovered. No resume or networkretry; no reconstructed398f file.",
+    "recovery_manifest": null
+  },
+  "stop": {
+    "id": "bx_qf4z8hwn",
+    "state": "stopped",
+    "type": "large",
+    "memoryGB": 16,
+    "vcpu": 8,
+    "stoppedAt": "2026-10-31T05:00:41.994Z",
+    "snapshotAvailable": true,
+    "snapshotVerifiedAt": "2026-10-31T05:00:38.150Z",
+    "lastSnapshotStatus": "completed",
+    "holdsCreatorLogins": false
+  },
+  "no_owned_Java_Xvfb_before_stop": true,
+  "capability_limits": [
+    "Chat only; documents/signs not verified on this target",
+    "GUIComponent/list/ID/time/source/style preservation; noGUI-attached signature/tag preservation claim and no transport claim",
+    "UnchangedJava: no newer game suite run; scoped captures are not gameclient regressions"
+  ],
+  "final_independent_review": "Parent-owned pending exactdocumentationHEAD",
+  "CI": "Not run for private1.18 target",
+  "publication": "No push/PR/watch/support promotion by implementation child",
+  "publication_scope": "Exact 1.18 chat layer, stacked on verified 1.18.1; full final remote inventory export gap remains explicit. No older floor, GUI-signature/tag, transport, legacy book/sign or merged-main runtime claim."
+}
