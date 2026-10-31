@@ -1,0 +1,322 @@
+import groovy.json.JsonOutput
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.FileCollection
+import org.gradle.process.CommandLineArgumentProvider
+import java.util.zip.ZipFile
+
+// Exact 1.19 run-only repair. Never attach these tasks/inputs to compilation or publication.
+// Applied scripts have a separate compilation classloader. Obtain the exact
+// public task/interface types from their loaded plugin, without private access.
+def slimeRunType = plugins.getPlugin('net.minecraftforge.gradle').class.classLoader
+        .loadClass('net.minecraftforge.gradle.internal.SlimeLauncherRunTask')
+def renameJarType = extensions.getByName('renamer').class.classLoader
+        .loadClass('net.minecraftforge.renamer.gradle.RenameJar')
+def parityDir = layout.buildDirectory.dir('native-chat-parity')
+def preparedRoot = providers.gradleProperty('forgeNativeClientRoot').map { file(it) }
+def preparedClient = preparedRoot.map { new File(it, 'versions/1.19/1.19.jar') }
+def preparedVersion = preparedRoot.map { new File(it, 'versions/1.19/1.19.json') }
+// Keep the explicit installation outside every generated namespace, before
+// even contract reports or stale-output cleanup can touch that namespace.
+def checkPreparedNamespace = { File installation, File generated ->
+    def source = installation.canonicalFile.toPath()
+    def destination = generated.canonicalFile.toPath()
+    if (source.startsWith(destination) || destination.startsWith(source)) {
+        throw new GradleException('Prepared installation and native parity outputs must be disjoint')
+    }
+    def inputs = ['versions/1.19/1.19.json', 'versions/1.19/1.19.jar'].collect { new File(installation, it).toPath() }
+    if (java.nio.file.Files.exists(generated.toPath())) {
+        java.nio.file.Files.walk(destination).withCloseable { paths ->
+            paths.forEach { output ->
+                def resolved = output.toFile().canonicalFile.toPath()
+                if (source.startsWith(resolved) || resolved.startsWith(source)) {
+                    throw new GradleException('Prepared installation aliases native parity output namespace')
+                }
+                inputs.each { input ->
+                    if (java.nio.file.Files.exists(input) && java.nio.file.Files.exists(output)
+                            && java.nio.file.Files.isSameFile(input, output)) {
+                        throw new GradleException('Prepared input aliases native parity output')
+                    }
+                }
+            }
+        }
+    }
+}
+def guardPreparedNamespace = {
+    if (preparedRoot.isPresent()) checkPreparedNamespace(preparedRoot.get(), parityDir.get().asFile)
+}
+def tools = configurations.create('forgeNativeChatParityTool') {
+    canBeConsumed = false
+    transitive = false
+}
+dependencies {
+    forgeNativeChatParityTool 'org.ow2.asm:asm:9.10.1'
+    forgeNativeChatParityTool 'org.ow2.asm:asm-tree:9.10.1'
+    forgeNativeChatParityTool 'org.ow2.asm:asm-commons:9.10.1'
+}
+def compileTool = tasks.register('compileForgeNativeChatParityTool', JavaCompile) {
+    source rootProject.file('scripts/java/ForgeNativeChatParity.java')
+    classpath = tools
+    destinationDirectory = parityDir.map { it.dir('tool') }
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(17) }
+    options.release = 17
+}
+def helperClasspath = files(compileTool.flatMap { it.destinationDirectory }, tools)
+def helperLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+// Filter before mapping the provider: otherwise even a discarded :core:jar
+// artifact makes querying this value during run dependency discovery illegal.
+def gameArtifacts = configurations.runtimeClasspath.incoming.artifactView {
+    componentFilter { id ->
+        id instanceof ModuleComponentIdentifier && id.group == 'net.minecraftforge' && id.module == 'forge'
+    }
+}.artifacts
+def originalGame = gameArtifacts.resolvedArtifacts.map { artifacts ->
+    def found = artifacts.findAll {
+        def id = it.id.componentIdentifier
+        id instanceof ModuleComponentIdentifier && id.group == 'net.minecraftforge' && id.module == 'forge'
+    }
+    if (found.size() != 1 || found[0].id.componentIdentifier.version != '1.19-41.1.0'
+            || found[0].variant.attributes.getAttribute(fg.attributes.mappingsChannel) != 'official'
+            || found[0].variant.attributes.getAttribute(fg.attributes.mappingsVersion) != '1.19') {
+        throw new GradleException('Native chat parity requires the exact official1.19 Forge1.19-41.1.0 game artifact')
+    }
+    found[0].file
+}
+def derivedGame = parityDir.zip(originalGame) { directory, original -> directory.file("game/${original.name}") }
+def donorClasses = parityDir.map { it.dir('donor-classes') }
+def extractionReport = parityDir.map { it.file('native-input.json') }
+def nativeMethodHash = parityDir.map { it.file('native-input.json.method.sha256') }
+def derivedReport = parityDir.map { it.file('derived-game.json') }
+def clearReports = {
+    guardPreparedNamespace()
+    ['prepared-input.json', 'native-input.json', 'native-input.json.method.sha256', 'derived-game.json', 'run-binding.json'].each {
+        parityDir.get().file(it).asFile.delete()
+    }
+}
+def toObf = configurations.detachedConfiguration()
+toObf.transitive = false
+toObf.dependencies.addLater(minecraft.dependency.toObf.map { dependencies.create(it) })
+def readableMappings = renamer.convert('formatForgeNativeChatMappings', minecraft.dependency.toObf, 'srg')
+
+def requirePrepared = tasks.register('requireForgeNativeChatInput') {
+    doLast {
+        if (!preparedRoot.isPresent() || !preparedClient.get().isFile() || !preparedVersion.get().isFile()) {
+            clearReports()
+            throw new GradleException('Forge1.19 named run requires -PforgeNativeClientRoot=<verified official installation>; no automatic downloads')
+        }
+    }
+}
+def validatePrepared = tasks.register('validateForgeNativeChatInput', JavaExec) {
+    dependsOn(requirePrepared, compileTool)
+    classpath = helperClasspath
+    javaLauncher = helperLauncher
+    mainClass = 'ForgeNativeChatParity'
+    maxHeapSize = '128m'
+    inputs.files(preparedClient, preparedVersion)
+    outputs.file(parityDir.map { it.file('prepared-input.json') })
+    doFirst { clearReports() }
+    argumentProviders.add({ -> ['validate', preparedRoot.get().absolutePath,
+            parityDir.get().file('prepared-input.json').asFile.absolutePath] } as CommandLineArgumentProvider)
+}
+readableMappings.configure { dependsOn(validatePrepared) }
+def extractDonor = tasks.register('extractForgeNativeChatDonor', JavaExec) {
+    dependsOn(validatePrepared)
+    classpath = helperClasspath
+    javaLauncher = helperLauncher
+    mainClass = 'ForgeNativeChatParity'
+    maxHeapSize = '128m'
+    inputs.files(preparedClient, preparedVersion, toObf)
+    inputs.file(readableMappings.flatMap { it.output })
+    outputs.dir(donorClasses)
+    outputs.file(extractionReport)
+    outputs.file(nativeMethodHash)
+    argumentProviders.add({ -> ['extract', preparedRoot.get().absolutePath,
+            readableMappings.get().output.get().asFile.absolutePath,
+            donorClasses.get().asFile.absolutePath, extractionReport.get().asFile.absolutePath,
+            toObf.singleFile.absolutePath] } as CommandLineArgumentProvider)
+}
+def donorJar = tasks.register('prepareForgeNativeChatDonor', Jar) {
+    dependsOn(extractDonor)
+    destinationDirectory = parityDir
+    archiveFileName = 'native-chat-obfuscated.jar'
+    from(donorClasses) { include '**/*.class' }
+}
+// The public extension's classes(...) automatically adds its task to assemble.
+// Register the public pinned task directly so a normal build never needs input.
+def remappedDonor = tasks.register('renameForgeNativeChatDonor', renameJarType, renamer)
+remappedDonor.configure {
+    from(donorJar)
+    reverse = true
+    mappings minecraft.dependency.toObf
+    output = parityDir.map { it.file('native-chat-named.jar') }
+    // Resolve inherited obfuscated members against the original native binary.
+    // The ordinary Java/Minecraft compile configuration is never changed.
+    libraries.setFrom(preparedClient, configurations.compileClasspath.filter { it != originalGame.get() })
+}
+def deriveGame = tasks.register('deriveForgeNativeChatGame', JavaExec) {
+    dependsOn(compileTool, extractDonor)
+    classpath = helperClasspath
+    javaLauncher = helperLauncher
+    mainClass = 'ForgeNativeChatParity'
+    maxHeapSize = '192m'
+    inputs.file(originalGame)
+    inputs.file(remappedDonor.flatMap { it.output })
+    inputs.file(nativeMethodHash)
+    outputs.file(derivedGame)
+    outputs.file(derivedReport)
+    argumentProviders.add({ -> ['derive', originalGame.get().absolutePath,
+            remappedDonor.get().output.get().asFile.absolutePath,
+            derivedGame.get().asFile.absolutePath, derivedReport.get().asFile.absolutePath,
+            nativeMethodHash.get().asFile.absolutePath] } as CommandLineArgumentProvider)
+}
+
+// Parent-approved PINNED INTERNAL-CONTRACT exception. These public getters live
+// in an internal FG package; a plugin change must fail rather than guess a hook.
+def checkRunContract = { run ->
+    def components = project.buildscript.configurations.classpath.incoming.resolutionResult.allComponents.findAll {
+        def id = it.id
+        id instanceof ModuleComponentIdentifier && id.group == 'net.minecraftforge' && id.module == 'forgegradle'
+    }
+    if (components.size() != 1 || components[0].id.version != '7.0.29'
+            || !slimeRunType.isInstance(run)
+            || run.class.superclass.name != 'net.minecraftforge.gradle.internal.SlimeLauncherExec'
+            || !(run.getMinecraftClasspath() instanceof ConfigurableFileCollection)
+            || !(run.getRuntimeClasspath() instanceof ConfigurableFileCollection)) {
+        throw new GradleException('Native chat parity requires the exact ForgeGradle7.0.29 SlimeLauncherExec task contract')
+    }
+    ['getMinecraftClasspath', 'getRuntimeClasspath'].each { name ->
+        def getter = slimeRunType.getMethod(name)
+        if (getter.parameterCount != 0 || getter.returnType != ConfigurableFileCollection
+                || !java.lang.reflect.Modifier.isPublic(getter.modifiers)) {
+            throw new GradleException("Native chat parity getter contract changed: ${name}")
+        }
+    }
+}
+def contract = tasks.register('verifyForgeNativeChatContract') {
+    doLast {
+        guardPreparedNamespace()
+        checkRunContract(tasks.named('runClient').get())
+        def donor = remappedDonor.get()
+        if (!renameJarType.isInstance(donor) || !donor.reverse.get()
+                || donor.map.files*.canonicalFile != [toObf.singleFile.canonicalFile]
+                || minecraft.dependency.toObf.get() == minecraft.dependency.toSrg.get()
+                || donor.input.get().asFile != donorJar.get().archiveFile.get().asFile) {
+            throw new GradleException('Native chat parity requires the public pinned reverse RenameJar task')
+        }
+        if (tasks.names.any { it.startsWith('runClientFor') }) {
+            throw new GradleException('Native chat parity requires the one default MinecraftDependency run identity')
+        }
+        def gameProducers = gameArtifacts.artifactFiles.buildDependencies.getDependencies(tasks.named('runClient').get())*.path
+        if (!gameProducers.empty) {
+            throw new GradleException("The external game-only artifact view unexpectedly carries task producers: ${gameProducers}")
+        }
+        def forbidden = [compileTool, requirePrepared, validatePrepared, readableMappings,
+                         extractDonor, donorJar, remappedDonor, deriveGame]*.name as Set
+        def ancestors = { task ->
+            def pending = new ArrayDeque(task.taskDependencies.getDependencies(task))
+            def result = [] as Set
+            while (!pending.empty) {
+                def current = pending.removeFirst()
+                if (result.add(current)) { pending.addAll(current.taskDependencies.getDependencies(current)) }
+            }
+            result
+        }
+        ['compileJava', 'assemble', 'build', 'check'].each { name ->
+            ancestors(tasks.named(name).get()).each { current ->
+                if (current.project == project && forbidden.contains(current.name)) {
+                    throw new GradleException("Normal ${name} unexpectedly depends on native parity task ${current.path}")
+                }
+            }
+        }
+        [[validatePrepared, readableMappings], [readableMappings, extractDonor],
+         [extractDonor, donorJar], [donorJar, remappedDonor], [remappedDonor, deriveGame]].each { pair ->
+            if (!ancestors(pair[1].get()).contains(pair[0].get())) {
+                throw new GradleException("Native parity producer dependency missing: ${pair[0].name} before ${pair[1].name}")
+            }
+        }
+        def report = parityDir.get().file('task-contract.json').asFile
+        report.parentFile.mkdirs()
+        report.text = JsonOutput.prettyPrint(JsonOutput.toJson([
+            forgegradle: '7.0.29', renamer: '1.0.14', reverse: donor.reverse.get(),
+            only_mapping: minecraft.dependency.toObf.get(), mapping_files: donor.map.files*.absolutePath,
+            original_game_view_producers: gameProducers,
+            unfiltered_runtime_producers: configurations.runtimeClasspath.incoming.artifacts.artifactFiles.buildDependencies
+                    .getDependencies(tasks.named('runClient').get())*.path,
+            donor_input: donor.input.get().asFile.absolutePath,
+            single_dependency_run_identity: 'runClient',
+            independent_normal_roots: ['compileJava', 'assemble', 'build', 'check'],
+            producer_order: [validatePrepared, readableMappings, extractDonor, donorJar, remappedDonor, deriveGame]*.name])) + '\n'
+    }
+}
+deriveGame.configure { dependsOn(contract) }
+// Inspect declared provider dependencies before producer input finalization.
+requirePrepared.configure { dependsOn(contract) }
+compileTool.configure { dependsOn(contract) }
+
+def hasGameClass = { File root ->
+    if (root.isDirectory()) { return new File(root, 'net/minecraft/client/gui/components/ChatComponent.class').isFile() }
+    if (!root.isFile() || !root.name.endsWith('.jar')) { return false }
+    new ZipFile(root).withCloseable { it.getEntry('net/minecraft/client/gui/components/ChatComponent.class') != null }
+}
+def replaceGame = { FileCollection original ->
+    def roots = original.files.toList()
+    def game = originalGame.get().canonicalFile
+    if (roots.count { it.canonicalFile == game } != 1
+            || roots.findAll { hasGameClass(it) }.collect { it.canonicalFile } != [game]) {
+        throw new GradleException("Expected the one proven Forge game root in each original run collection; expected=${game}; roots=${roots*.canonicalPath}")
+    }
+    roots.collect { it.canonicalFile == game ? derivedGame.get().asFile : it }
+}
+def originalMinecraft = objects.fileCollection()
+def originalRuntime = objects.fileCollection()
+def binding = tasks.register('verifyForgeNativeChatRunBinding') {
+    dependsOn(contract, deriveGame, providers.provider {
+        tasks.named('runClient').get() // populate the snapshots before dependency discovery
+        [originalMinecraft, originalRuntime]
+    })
+    doLast {
+        def run = tasks.named('runClient').get()
+        checkRunContract(run)
+        def describe = { FileCollection collection ->
+            def roots = collection.files.toList()
+            [from: collection instanceof ConfigurableFileCollection
+                    ? collection.from.collect { [type: it.class.name, value: it.toString()] } : [],
+             paths: roots*.canonicalPath,
+             game_matches: roots.count { it.canonicalFile == originalGame.get().canonicalFile },
+             chat_owners: roots.findAll { hasGameClass(it) }*.canonicalPath]
+        }
+        def diagnostic = parityDir.get().file('run-snapshot-diagnostic.json').asFile
+        diagnostic.parentFile.mkdirs()
+        diagnostic.text = JsonOutput.prettyPrint(JsonOutput.toJson([
+            original_minecraft: describe(originalMinecraft), original_runtime: describe(originalRuntime),
+            configured_minecraft: describe(run.getMinecraftClasspath()), configured_runtime: describe(run.getRuntimeClasspath())])) + '\n'
+        def expectedMinecraft = replaceGame(originalMinecraft)
+        def expectedRuntime = replaceGame(originalRuntime)
+        if (run.getMinecraftClasspath().files.toList() != expectedMinecraft
+                || run.getRuntimeClasspath().files.toList() != expectedRuntime
+                || derivedGame.get().asFile.name != originalGame.get().name) {
+            throw new GradleException('Native chat parity run replacement changed another game root/path/order/basename')
+        }
+        def report = parityDir.get().file('run-binding.json').asFile
+        report.parentFile.mkdirs()
+        report.text = JsonOutput.prettyPrint(JsonOutput.toJson([
+            forgegradle: '7.0.29', internal_contract: 'SlimeLauncherRunTask public collections',
+            original: originalGame.get().absolutePath, derived: derivedGame.get().asFile.absolutePath,
+            minecraft_before: originalMinecraft.files*.absolutePath, minecraft_after: expectedMinecraft*.absolutePath,
+            runtime_before: originalRuntime.files*.absolutePath, runtime_after: expectedRuntime*.absolutePath])) + '\n'
+    }
+}
+// FG registers and populates this task in its earlier afterEvaluate callback.
+// configureEach runs before its registration action and captures empty roots.
+afterEvaluate {
+    tasks.named('runClient').configure { run ->
+        checkRunContract(run)
+        // Snapshot provider roots, not the mutable collections themselves; avoid a
+        // self-reference and keep all existing producer dependencies/order intact.
+        originalMinecraft.setFrom(new ArrayList(run.getMinecraftClasspath().from))
+        originalRuntime.setFrom(new ArrayList(run.getRuntimeClasspath().from))
+        run.getMinecraftClasspath().setFrom(providers.provider { replaceGame(originalMinecraft) })
+        run.getRuntimeClasspath().setFrom(providers.provider { replaceGame(originalRuntime) })
+        run.dependsOn(binding, originalMinecraft, originalRuntime)
+    }
+}

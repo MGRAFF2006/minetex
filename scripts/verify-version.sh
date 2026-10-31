@@ -42,10 +42,15 @@ narrator:0
 pauseOnLostFocus:false
 maxFps:30
 OPTIONS
+    native_client_args=()
+    if [[ "$minecraft_version" == '1.19' && "$loader" == 'forge' \
+            && -n "${MINETEX_FORGE_NATIVE_CLIENT_ROOT:-}" ]]; then
+        native_client_args+=("-PforgeNativeClientRoot=$MINETEX_FORGE_NATIVE_CLIENT_ROOT")
+    fi
     LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 300s \
         xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' \
         ./gradlew ":$loader:runClient" -Psmoke -Pminecraft_version="$minecraft_version" \
-            --max-workers=1 --no-daemon > "$evidence_dir/$loader.log" 2>&1
+            "${native_client_args[@]}" --max-workers=1 --no-daemon > "$evidence_dir/$loader.log" 2>&1
     python3 - "$evidence_dir" "$loader" <<'PY'
 from pathlib import Path
 import sys

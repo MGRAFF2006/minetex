@@ -1,0 +1,147 @@
+{
+  "minecraft": "1.19",
+  "forge": "1.19-41.1.0",
+  "executed_source_head": "a85a7ec3e4dc1bcffc77748b25a1f342013676ec",
+  "status": "PASS runtime; independent final review and CI separate",
+  "clients": {
+    "minecraft": "1.19",
+    "loaders": {
+      "fabric": {
+        "artifact": "fabric/build/1.19/libs/minetex-fabric-1.19-0.1.0.jar",
+        "client_smoke": "passed"
+      },
+      "forge": {
+        "artifact": "forge/build/1.19/libs/minetex-forge-1.19-0.1.0-srg.jar",
+        "client_smoke": "passed",
+        "packaged_runtime": "passed"
+      }
+    }
+  },
+  "regressions": {
+    "status": "PASS",
+    "source_head": "a85a7ec3e4dc1bcffc77748b25a1f342013676ec",
+    "clients": [
+      {
+        "minecraft": "1.19",
+        "mode": "fabric",
+        "png_sha256": "9abf3efc0d592f0787603dc3e0c43666f79af638d5b7f82601bc5d268f01eeff",
+        "matches_frozen_baseline": true
+      },
+      {
+        "minecraft": "1.19",
+        "mode": "forge",
+        "png_sha256": "9abf3efc0d592f0787603dc3e0c43666f79af638d5b7f82601bc5d268f01eeff",
+        "matches_frozen_baseline": true
+      },
+      {
+        "minecraft": "1.19",
+        "mode": "forge-production",
+        "png_sha256": "9abf3efc0d592f0787603dc3e0c43666f79af638d5b7f82601bc5d268f01eeff",
+        "matches_frozen_baseline": true
+      },
+      {
+        "minecraft": "1.19.1",
+        "mode": "fabric",
+        "png_sha256": "3b69bdfea52ecbe9d1dfba437797959177cd75c76a664d07f4bf0404113add83",
+        "matches_frozen_baseline": true
+      },
+      {
+        "minecraft": "1.19.1",
+        "mode": "forge",
+        "png_sha256": "3b69bdfea52ecbe9d1dfba437797959177cd75c76a664d07f4bf0404113add83",
+        "matches_frozen_baseline": true
+      },
+      {
+        "minecraft": "1.19.1",
+        "mode": "forge-production",
+        "png_sha256": "3b69bdfea52ecbe9d1dfba437797959177cd75c76a664d07f4bf0404113add83",
+        "matches_frozen_baseline": true
+      },
+      {
+        "minecraft": "1.19.3",
+        "mode": "fabric",
+        "png_sha256": "fd945794f46cfe1e4afb53b4fd8dd2813cd11ab7a6346c05c8b9254d2469f5a9",
+        "matches_frozen_baseline": true
+      }
+    ],
+    "shipping_artifacts_unchanged": {
+      "forge/build/1.19/libs/minetex-forge-1.19-0.1.0-srg.jar": "6f441df4eb6238b0d02827db756123f2b83586510e55b0ec24b18904bafadd5a",
+      "fabric/build/1.19/libs/minetex-fabric-1.19-0.1.0.jar": "071d4b8731e67929649bad5b13f179a54dc4694448602fb06ca874521a702495",
+      "forge/build/1.19.1/libs/minetex-forge-1.19.1-0.1.0-srg.jar": "5c18bf5910fcc30c5705abc42b66bb89c5dc47bb31f90ca9b0cfcd18a503217b",
+      "fabric/build/1.19.1/libs/minetex-fabric-1.19.1-0.1.0.jar": "4debe044f90a0cd186fb985109e31895199a5e6be129e3397fd350e16c95df5c",
+      "forge/build/1.19.3/libs/minetex-forge-1.19.3-0.1.0-srg.jar": "7d54318e12111f957de5b8ab1a3b42583b4c6a39e45f95f7ce5b332434912be5",
+      "fabric/build/1.19.3/libs/minetex-fabric-1.19.3-0.1.0.jar": "f437ff6c25d09dfa21c730492feb540f5a0e9457f759c57beda193084da5e555"
+    },
+    "selected_java_unchanged": 60,
+    "original_named_game_unchanged": "a62732c43d515068b973e3544cd6281e8cde9d26ca223d2a10405b3d845a8a09",
+    "loaded_source_uri": "union:/home/user/minetex/forge/build/1.19/native-chat-parity/game/forge-1.19-41.1.0.jar%23176!/",
+    "loaded_derived_sha256": "86a9602f05fe303d97a0ebf1bd41b0c01db1f70b62d975c1ddfb3a44304493a6",
+    "comparison_red": "preserved frozen1b named RED, saved.5 expected14/actual20; no fresh baseline swap"
+  },
+  "derived_game": {
+    "changed_entry": "net/minecraft/client/gui/components/ChatComponent.class",
+    "derived_class_sha256": "40b249e89a693d01733347605b5c5a6ec8077e4d9cc6a0a58feb1a970ba4f9ab",
+    "derived_sha256": "86a9602f05fe303d97a0ebf1bd41b0c01db1f70b62d975c1ddfb3a44304493a6",
+    "forge": "1.19-41.1.0",
+    "minecraft": "1.19",
+    "native_control_flow": "both focus paths read spacing and divide before return",
+    "native_method_sha256": "f56f9814c26501510c1dfe358b8d8185277b4cd2d5335fed3b0c31d6b08d314e",
+    "original_class_sha256": "9f3fe47bae180b7b672763df538574f9e0c88dc38e74244615db93b23013e7ba",
+    "original_sha256": "a62732c43d515068b973e3544cd6281e8cde9d26ca223d2a10405b3d845a8a09",
+    "remapped_donor_class_sha256": "9b6a8c2457792dadf31a1930a225711ce9f49db48a13efce3294245a5463ecc6"
+  },
+  "task_contract": {
+    "forgegradle": "7.0.29",
+    "renamer": "1.0.14",
+    "reverse": true,
+    "only_mapping": "net.minecraft:mappings_official:1.19-20220607.102129:map2obf@tsrg.gz",
+    "mapping_files": [
+      "/home/user/minetex/.gradle/mavenizer/repo/net/minecraft/mappings_official/1.19-20220607.102129/mappings_official-1.19-20220607.102129-map2obf.tsrg.gz"
+    ],
+    "original_game_view_producers": [],
+    "unfiltered_runtime_producers": [
+      ":core:jar"
+    ],
+    "donor_input": "/home/user/minetex/forge/build/1.19/native-chat-parity/native-chat-obfuscated.jar",
+    "single_dependency_run_identity": "runClient",
+    "independent_normal_roots": [
+      "compileJava",
+      "assemble",
+      "build",
+      "check"
+    ],
+    "producer_order": [
+      "validateForgeNativeChatInput",
+      "formatForgeNativeChatMappings",
+      "extractForgeNativeChatDonor",
+      "prepareForgeNativeChatDonor",
+      "renameForgeNativeChatDonor",
+      "deriveForgeNativeChatGame"
+    ]
+  },
+  "proof_archive": {
+    "sha256": "88fdaabc69ee015f99222572283483a354662a3421a7815a9fc711e1ff4bd6a8",
+    "regular_files": 93,
+    "own_mod_fixture_jars": 3,
+    "game_or_dependency_jars_exported": false
+  },
+  "limits": [
+    "GUI records have no signature/tag attachments; no online signed-chat transport proof.",
+    "Exact pinned FG7.0.29/Renamer1.0.14 internal public getter contract; changed inputs reject the development repair.",
+    "No older target, third-party renderer, book or sign proof."
+  ],
+  "provenance_limit": "The exported full source inventory is the initial 756b66d mirror, not final a85a7ec. All60 selected production/fixture Java files match final a85a7ec and frozen2c4/1b; final runtime/policy reports identify a85a7ec, but the final remote full tooling inventory was not exported.",
+  "post_runtime_safety_correction": {
+    "scope": "Reject overlapping prepared inputs and generated paths before all cleanup/report writes. Production/fixture Java and method-graft behavior unchanged.",
+    "fresh_local_checks": {
+      "extract_validate_input_overlap_cases": 12,
+      "actual_production_gradle_namespace_cases": 6,
+      "synthetic_vectors": 96,
+      "derive_alias_cases": 4,
+      "untouched_raw_methods": 4,
+      "published_getters_and_script_syntax": "PASS"
+    },
+    "game_clients_rerun": false,
+    "evidence": "gradle/forge-native-chat-parity.md#final-safety-correction-after-the-runtime-checkpoint"
+  }
+}

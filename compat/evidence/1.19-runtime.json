@@ -1,0 +1,8 @@
+{
+  "minecraft": "1.19",
+  "forge": "1.19-41.1.0",
+  "production": true,
+  "naming": "srg",
+  "artifact_sha256": "6f441df4eb6238b0d02827db756123f2b83586510e55b0ec24b18904bafadd5a",
+  "artifact_path": "/tmp/minetex-srg-client-7t9wdm5a/mods/minetex-forge-1.19-0.1.0-srg.jar"
+}
