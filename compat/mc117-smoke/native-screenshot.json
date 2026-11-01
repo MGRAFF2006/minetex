@@ -1,0 +1,130 @@
+{
+  "status": "PASS_READ_ONLY_NATIVE_DIMENSION_PROOF_NOT_CLIENT_VERIFIED",
+  "minecraft": "1.17",
+  "official_client": {
+    "scope": "READ_ONLY_OFFICIAL_ARTIFACT_INSPECTION_NOT_GAME_EXECUTION",
+    "url": "https://piston-data.mojang.com/v1/objects/1cf89c77ed5e72401b869f66410934804f3d6f52/client.jar",
+    "bytes": 19536133,
+    "official_sha1": "1cf89c77ed5e72401b869f66410934804f3d6f52",
+    "actual_sha1": "1cf89c77ed5e72401b869f66410934804f3d6f52",
+    "sha256": "14122287d4e4256c2d65ec8c0ccfa3b56448495fa3ccabc87d0f0eeb4fa1c30f",
+    "verified_version_metadata_sha1": "0d9ace8a2ecfd1f4c782786f4b985a499240ff12"
+  },
+  "mapping_sha256": "191b957aaa40b294402feef29651ae7a9f1263ec22c5382f3b8fa0a4918b0471",
+  "takeScreenshot_class_sha256": "30e7f5570fc45f42e09d62f06fe43e1f45e9cd7180221630f92a901698507e66",
+  "takeScreenshot_method_sha256": "6b31cbb9ad38d719bf6df5ad6c382444fbc57de73353e0751ef2bf0714b87c35",
+  "flow": {
+    "descriptor": "public static NativeImage takeScreenshot(int,int,RenderTarget)",
+    "first_six_instructions": [
+      {
+        "offset": 0,
+        "opcode": "aload_2",
+        "operand": ""
+      },
+      {
+        "offset": 1,
+        "opcode": "getfield",
+        "operand": "#114                // Field doy.c:I"
+      },
+      {
+        "offset": 4,
+        "opcode": "istore_0",
+        "operand": ""
+      },
+      {
+        "offset": 5,
+        "opcode": "aload_2",
+        "operand": ""
+      },
+      {
+        "offset": 6,
+        "opcode": "getfield",
+        "operand": "#116                // Field doy.d:I"
+      },
+      {
+        "offset": 9,
+        "opcode": "istore_1",
+        "operand": ""
+      }
+    ],
+    "dimension_source": "Unconditional target.width/height overwrite of both integerlocals before NativeImage(width,height,false); incoming window dimensions are ignored. Target color texture bound, downloadTexture(0,true), flipY, return same image.",
+    "conditional_branches": 0,
+    "exception_handlers": 0,
+    "ON_OSX_reference": false,
+    "target_fields_public": true
+  },
+  "caller": {
+    "KeyboardHandler.keyPress": "offsets272/275 getWindow/getWidth,282/285 getWindow/getHeight,292 getMainRenderTarget,301 Screenshot.grab(File,int,int,RenderTarget,Consumer)",
+    "Screenshot.grab": "Both overloads and queued rendercall lambda forward original int,int,target unchanged to _grab; _grab passes bothints+same target once to takeScreenshot.",
+    "physical_dimensions": "Window.getWidth/getHeight return framebufferWidth/Height (q/r), populated by GLFW.glfwGetFramebufferSize. getScreenWidth/Height use o/p; GUI-scaled getters use s/t.",
+    "resize_and_OSX": "Minecraft.resizeDisplay uses GUI-scaled sizes only for Screen.resize. The main-target resize call receives physical Window.getWidth/Height plus ON_OSX; base RenderTarget.createBuffers stores its input sizes into public target.width/height before clear(flag). ON_OSX reaches GlStateManager._clear(mask,flag), not a dimension branch in screenshot.",
+    "limits": "No OSX machine/native GL capture was run. This proves exact static controlflow and physicalpixel source only.",
+    "queued_call_binding": {
+      "bootstrap_index": 0,
+      "entry": "  0: #57 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\n    Method arguments:\n      #47 ()V\n      #50 REF_invokeStatic dvx.c:(Ljava/io/File;Ljava/lang/String;IILdoy;Ljava/util/function/Consumer;)V\n      #47 ()V",
+      "entry_sha256": "feea8ff9d65f676ee56e5df1860d16c0c71fa4c507a6e0ed4f6d43f2c5dc47bf",
+      "same_Screenshot_class_sha256": "30e7f5570fc45f42e09d62f06fe43e1f45e9cd7180221630f92a901698507e66"
+    }
+  },
+  "embedded_version": {
+    "id": "1.17",
+    "pack_version": {
+      "resource": 7,
+      "data": 7
+    },
+    "entry_sha256": "ddd47b5817edd3bb7ba31aca8839b69b63b59c6936887d79412f9783f1dbca8d"
+  },
+  "full_method_only_evidence": {
+    "path": "/tmp/minetex-117-prep/native-screenshot-evidence.json",
+    "sha256": "d905b2bd6e7a3c27f75bb0ea2f6a51876957dcb1520629ade71a7552c362a23f"
+  },
+  "method_inputs": {
+    "net.minecraft.client.Screenshot": {
+      "obfuscated": "dvx",
+      "class_sha256": "30e7f5570fc45f42e09d62f06fe43e1f45e9cd7180221630f92a901698507e66",
+      "selected_methods_path": "/tmp/minetex-117-prep/Screenshot-methods.txt",
+      "selected_methods_sha256": "57bcbaa5b0c25de5016b1bd643dafcdd0aa0c506ef3b24a9853c29d05549829b",
+      "selected_method_count": 5
+    },
+    "net.minecraft.client.KeyboardHandler": {
+      "obfuscated": "dvm",
+      "class_sha256": "7d56cfccd9cc3159b067f8454fdd723d8c4463340db97250121b5261983c1679",
+      "selected_methods_path": "/tmp/minetex-117-prep/KeyboardHandler-methods.txt",
+      "selected_methods_sha256": "dba5036b06ecf65110ca7530e7e456e6dde9d42a747b6c7bfba2b8f76caf5a6c",
+      "selected_method_count": 1
+    },
+    "net.minecraft.client.Minecraft": {
+      "obfuscated": "dvo",
+      "class_sha256": "f7e73f4f2d3320b4ecb6c4cd2bf08da76245c9cefc9b3e39dd14cdf19a9b0f8b",
+      "selected_methods_path": "/tmp/minetex-117-prep/Minecraft-methods.txt",
+      "selected_methods_sha256": "d4c3326ebffb7ad1fbcfab6d55e975b79467ff98c12a30d90538154906f08655",
+      "selected_method_count": 3
+    },
+    "com.mojang.blaze3d.platform.Window": {
+      "obfuscated": "dpq",
+      "class_sha256": "1e348bb4ff531c0ff3dd5f6a9b3cbf8f7e954498512c26de079c165d27f17522",
+      "selected_methods_path": "/tmp/minetex-117-prep/Window-methods.txt",
+      "selected_methods_sha256": "ceeeecd570322f4599fe6702264f1656ca33ecab9b82fb25fc589d05bbf27c36",
+      "selected_method_count": 7
+    },
+    "com.mojang.blaze3d.pipeline.RenderTarget": {
+      "obfuscated": "doy",
+      "class_sha256": "6be268f2bd58fb95d195bececf96f06086916b29746794de236f30ee7884a02a",
+      "selected_methods_path": "/tmp/minetex-117-prep/RenderTarget-methods.txt",
+      "selected_methods_sha256": "de6c21f14c31885e26b4cc436dbebd7354220e7f51df26d7212c26c22a48e8a7",
+      "selected_method_count": 4
+    }
+  },
+  "inspection_recipe": {
+    "path": "/tmp/minetex-117-prep/inspect-native.py",
+    "sha256": "9a2fd22ed2619470e7ac2ecabdc0fab06422bc6164a0726d0ec4fb56ac71eeca"
+  },
+  "evidence_recipe": {
+    "path": "/tmp/minetex-117-prep/screenshot-evidence.py",
+    "sha256": "540528f32046907c7b3e8f1f0152e8d2d118701d820f6f22ca14fd0768db2f27"
+  },
+  "limits": [
+    "No native/game execution, graphics/OSX machine test, AP/weaving or target client",
+    "Full game JAR/class/upstream source not committed; only owned method-local evidence retained under separate/tmp"
+  ]
+}

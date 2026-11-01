@@ -793,5 +793,40 @@
     "forge_srg": true,
     "smoke_platform": null,
     "forge_installer_sha1": "356db842e0f316d37f566dfa8e0742230c36b094"
+  },
+  "1.17": {
+    "java": 16,
+    "source_set": [
+      "compat/classic",
+      "compat/mc1214",
+      "compat/mc1206",
+      "compat/mc1204",
+      "compat/mc1194",
+      "compat/mc1192",
+      "compat/mc119",
+      "compat/mc1182",
+      "compat/mc1171-config"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke",
+      "compat/mc1206-smoke",
+      "compat/mc1204-smoke",
+      "compat/mc1201-smoke",
+      "compat/mc1194-smoke",
+      "compat/mc1193-smoke",
+      "compat/mc1192-smoke",
+      "compat/mc119-smoke",
+      "compat/mc1182-smoke",
+      "compat/mc1171-smoke",
+      "compat/mc117-smoke"
+    ],
+    "remap": true,
+    "smoke_platform": null,
+    "forge": null,
+    "loaders": [
+      "fabric"
+    ]
   }
 }

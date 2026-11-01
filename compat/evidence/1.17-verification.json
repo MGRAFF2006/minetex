@@ -1,0 +1,189 @@
+{
+  "status": "RUNTIME_VERIFIED_PENDING_INDEPENDENT_FINAL_REVIEW_AND_CI",
+  "executed_head": "03a0c98090ef7a1093e03461cda09300675a1c84",
+  "executed_tree": "29b4d6efc9879b9089209d1104da0ec1a94aa141",
+  "runtime": {
+    "status": "PASS_SINGLE_ACTUAL_FABRIC_CLIENT_AND_FULL_SELECTED_LOADER_VERIFIER",
+    "minecraft": "1.17",
+    "source_commit": "03a0c98090ef7a1093e03461cda09300675a1c84",
+    "artifact_sha256": "9729a174ed9f4743c93581044215b86bea4330b6eba1ce14490d22798fbc985c",
+    "PNG_sha256": "c33657e3976f72519d9062fd42852c190c5d65416d75bb8ada3e23d71fa5e656",
+    "dimensions": [
+      1280,
+      720
+    ],
+    "actual_client_java": "Temurin16.0.2+7",
+    "runtime_scope": "Fabric development classpath; shipping remapped artifact independently checked, not an installed packaged Fabric client",
+    "no_Forge_client": true
+  },
+  "host_export_audit": {
+    "status": "PASS_ALL_EXPORTED_REMOTE_BYTES_RETRIEVED_AND_INDEPENDENTLY_HASHED_BEFORE_STOP",
+    "archive_sha256": "8938aa9aabd7d1fa0edee56819df243cd3258f5b3a2e327942befd4bc60360df",
+    "manifest_sha256": "efe3565cc495afb34f9576f1de25e5ea5464970b0cc95a4ab31e2de4f4799bb4",
+    "payload_count": 102,
+    "actual_final_inventory_sha256": "50e536f3e66ac134ecc17c4eafc7659e7ba800e61f91923f3acf2f61c9c35ad8",
+    "actual_postexecution_inventory_sha256": "d59939f432586d33ea6a28f258dfded0985e45c8dee0cebc986f7649d36e16d0",
+    "actual_repository_inputs": 96,
+    "preclient_recipes": 27,
+    "postexecution_recipes": 28,
+    "all_96_current_executed_source_inputs_match": true,
+    "all_28_final_recipe_bytes_match": true,
+    "only_postclient_recipe_addition": "export-proof.py; no existing runtime/probe recipe changed",
+    "all_required_nonempty": 87,
+    "explicit_zero_output_receipt": "viewport-compile.log with exit0 actual command",
+    "visible_capture_individually_inspected": true
+  },
+  "confirmed_stop": {
+    "id": "bx_qf4z8hwn",
+    "state": "stopped",
+    "type": "default",
+    "memoryGB": 8,
+    "vcpu": 4,
+    "stoppedAt": "2026-11-01T13:46:20.809Z",
+    "snapshotAvailable": true,
+    "snapshotVerifiedAt": "2026-11-01T13:46:02.065Z",
+    "lastSnapshotStatus": "completed",
+    "holdsCreatorLogins": false,
+    "no_Java_Xvfb_at": "2026-11-01T13:46:20.237101+00:00"
+  },
+  "source_preclient_vector": {
+    "file": "/tmp/minetex-117-execution/final-export/final-input-inventory.json",
+    "sha256": "50e536f3e66ac134ecc17c4eafc7659e7ba800e61f91923f3acf2f61c9c35ad8"
+  },
+  "actual_postexecution_vector": {
+    "file": "/tmp/minetex-117-execution/final-export/postexecution-input-attestation.json",
+    "sha256": "d59939f432586d33ea6a28f258dfded0985e45c8dee0cebc986f7649d36e16d0"
+  },
+  "package_report": {
+    "file": "/tmp/minetex-117-execution/final-export/package-gates.json",
+    "sha256": "e396f57bd4b81bacbbe6288ebc9c7a0c37939dc09185f26189c02cfa0f07570a"
+  },
+  "height_report": {
+    "file": "/tmp/minetex-117-execution/final-export/height-parity.json",
+    "sha256": "4ae194f63858c78317e2819b116b2a7d80d078c5a0b69a385e9506d5c72bc108"
+  },
+  "callback_review": {
+    "file": "/tmp/minetex-117-execution/final-export/callback-reviewed.json",
+    "sha256": "25b95b821abe475a980d3908454f36cb5ab43e1b82686926ae4eb97613e75857"
+  },
+  "scope": "Fabric-only exact1.17, development-classpath realclient plus separatelyverifiedshippingremappedJAR, no installed packagedFabric orForge claim",
+  "no_newer_game_suite": true,
+  "no_source_change_during_execution": true,
+  "remaining": "Independent final reviews and required CI remain merge gates",
+  "required_root_free_bytes": 10737418240,
+  "actualJava": "Temurin16.0.2+7",
+  "actualGradle": "Temurin25.0.5+8",
+  "selected_counts": {
+    "productionJava": 8,
+    "namedJava": 19,
+    "productionResources": 1,
+    "namedResources": 2
+  },
+  "initial_build": {
+    "exit": 0,
+    "duration": "4m17s",
+    "wrapper": 32145,
+    "child": 32176,
+    "attempts": 1
+  },
+  "real_client_count": 1,
+  "core_tests": "UP-TO-DATE, not freshly run",
+  "runtime_assertions": [
+    "naturalTitle/loadingerror guards",
+    "rawList/Component/source/style/ID73/time, freshreplacement+rescale",
+    "Optionsidentity/pagesplain-formula-clear0/.5/1/focusedstyle",
+    "actualgeometry/viewport/wrap/GUIrescale/ordinaryspacing/clear-fontcleanup"
+  ],
+  "visual": {
+    "PNG_sha256": "c33657e3976f72519d9062fd42852c190c5d65416d75bb8ada3e23d71fa5e656",
+    "dimensions": [
+      1280,
+      720
+    ],
+    "individually_viewed": true,
+    "result": "All formula/ordinary/style/rawfallback/wrapping/source rows visible, no clipping/overlap"
+  },
+  "renderer": {
+    "actual_same_isolated_DISPLAY": ":99",
+    "renderer": "llvmpipe (LLVM20.1.2,256bits)",
+    "Mesa": "25.2.8",
+    "accelerated": false,
+    "host_desktop": false
+  },
+  "native": {
+    "height_instructions": 21,
+    "resolved_members": 11,
+    "full_owner_name_descriptor_constants_branches_equal": true,
+    "exact_vanilla_vs_Loom_stages": true,
+    "callback": "Both rawofficial/Loom initial+lateralcounts/Bsm/Optional/error-success/constructorTitle path positive; sourcewrapper35 explicitstubscope; actualclientlaterpassedweaving/startupguards",
+    "counts": "3render+1style+untouchedheight; nativebudget/refreshID/draw/font/matrix/GUIpositive",
+    "JDK16_receipts": {
+      "wrapper": 35,
+      "viewport": 13,
+      "hooks": 34,
+      "modernBridge": 88,
+      "oldBridge": 86,
+      "helper": 7
+    },
+    "class_origin_hash_index_scope": "Post-run hashindex of SAME preclient-pinned inputJARs, not runtime transformed-class dump"
+  },
+  "packaging": {
+    "shipping_artifact_sha256": "9729a174ed9f4743c93581044215b86bea4330b6eba1ce14490d22798fbc985c",
+    "artifact_bytes": 1019187,
+    "exact_main_metadata": "Minecraft1.17/Java>=16",
+    "dev_fixture_metadata": "Minecraft*/Java>=16; not support-rangeclaim",
+    "pack_format": 7,
+    "actual_Loader_Mixin_Gson": [
+      "0.20.1",
+      "0.17.5+mixin.0.8.7",
+      "2.8.0"
+    ],
+    "legacy_AP": false,
+    "refmap_expected": false,
+    "intermediary_annotation_and_critical_refs": "ActualTinyRemapper remapping verified; no legacyAP/refmap execution claim",
+    "core_byte_boundary": "RawdevJAR matches compiledcore; all4 remapped core classes byte-identical accepted1171Fabricshipping baseline/major52",
+    "libraries": "All originalnestedJLaTeXMath/font/notice entry bytes preserved",
+    "fixture_leak": false,
+    "duplicate_JAR_entries": false
+  },
+  "owned_diagnostic_RED_history": [
+    "Mappings.jar lookup compileClasspath StopIteration; corrected to actualsmokeRuntimeClasspath",
+    "Pre-remap versus remapped core rawbyte comparison false assumption; failedrecipe andallhashes retained, compare rawinput and acceptedshippingbytebaseline separately"
+  ],
+  "resource": {
+    "first_available_bytes": 6735151104,
+    "fixed_budget_bytes": 4294967296,
+    "sample_count": 109,
+    "nominal_interval_seconds": 2,
+    "initial_job_scope_peak_bytes": 1508995072,
+    "minimum_sampled_VM_available_bytes": 4369784832,
+    "observed_memory_events": "all0",
+    "actual_Gradle_max_heap": 943718400,
+    "actual_client_max_heap": 1073741824,
+    "actual_client_CPU": 2,
+    "limits": "Scoped/sampled measurements not a capacity guarantee; actualVM.flags receipts retained",
+    "no_Mavenizer_FF": true
+  },
+  "capability_limits": [
+    "Fabric development-classpath client, shippingremappedartifact checked separately; no genuine installedpackagedFabricclaim",
+    "No exactForge1.17 release/client/SRG/module317/Bootstrap requirement",
+    "Chat only; no oldbooks/signs/document or networktransport claim",
+    "NativeGUIComponent/list/ID/time/source/style proof; no GUI-attached signature/tag claim",
+    "No merged-head/runtimeclaim for later docs descendant"
+  ],
+  "review_CI_publication": "Prepared for public exact-version review; no later documentation-head client run is claimed",
+  "documentation_boundary": "Later docs/evidence descendant was not executed. Only selected README changes after runtime; new evidence lies outside executed selection. Actual exported preclient/postexecution vectors are unchanged original bytes.",
+  "host_disk_guard_history": {
+    "first_guard_failure_bytes": 10735108096,
+    "no_repository_write_before_failure": true,
+    "parent_disk_hold_released": true,
+    "release_manifest": "/tmp/minetex-preserved-cache/gradle-9.7.1-relocation-2026-11-01.json",
+    "fresh_free_before_apply": 10893475840
+  },
+  "pure_check_scope": {
+    "source_checker_at_executed_candidate": "PASS96 actual local inputs before project/runtime execution; parent independently replayed03a",
+    "docs_local_vector": "96currentpaths/hashes produced before new evidence paths were Git-staged; actualruntime source binding directly rechecked afterward",
+    "source_checker_global_delta_limit": "Source-preparation-only allowlist permits catalog/mc117-smoke, excludes later compat/evidence files. No claim it passes on final docs HEAD; locked tests left unchanged.",
+    "final_docs_pure_checks": "Direct95/96 unchanged actualexecutedinput comparison, README-only delta, byte-identical remotevectors, JSON parsing, original102+241payload hashes and150PNGimmutability, gitdiffcheck"
+  }
+}

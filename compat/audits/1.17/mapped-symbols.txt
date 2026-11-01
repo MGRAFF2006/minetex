@@ -1,0 +1,146 @@
+Exact Minecraft 1.17 official client mappings: selected declaration excerpts only.
+Names/descriptors are evidence; access, control flow, call counts and argument semantics are not.
+
+net.minecraft.client.gui.Font -> dwk:
+    java.util.function.Function fonts -> e
+    53:53:net.minecraft.client.gui.font.FontSet getFontSet(net.minecraft.resources.ResourceLocation) -> a
+    69:69:int drawShadow(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.util.FormattedCharSequence,float,float,int) -> a
+    126:126:int drawInBatch(net.minecraft.util.FormattedCharSequence,float,float,int,boolean,com.mojang.math.Matrix4f,net.minecraft.client.renderer.MultiBufferSource,boolean,int,int) -> a
+
+net.minecraft.client.gui.font.FontSet -> dyl:
+    37:46:void <init>(net.minecraft.client.renderer.texture.TextureManager,net.minecraft.resources.ResourceLocation) -> <init>
+    83:85:void close() -> close
+    102:102:com.mojang.blaze3d.font.GlyphInfo getGlyphInfo(int) -> a
+    117:117:net.minecraft.client.gui.font.glyphs.BakedGlyph getGlyph(int) -> b
+    137:141:net.minecraft.client.gui.font.glyphs.BakedGlyph getRandomGlyph(com.mojang.blaze3d.font.GlyphInfo) -> a
+    145:145:net.minecraft.client.gui.font.glyphs.BakedGlyph whiteGlyph() -> a
+
+com.mojang.blaze3d.font.GlyphInfo -> dop:
+    float getAdvance() -> getAdvance
+    7:7:float getAdvance(boolean) -> a
+
+net.minecraft.client.gui.font.glyphs.BakedGlyph -> dyo:
+    21:34:void <init>(net.minecraft.client.renderer.RenderType,net.minecraft.client.renderer.RenderType,net.minecraft.client.renderer.RenderType,float,float,float,float,float,float,float,float) -> <init>
+
+net.minecraft.client.Options -> dvs:
+    double chatOpacity -> r
+    double chatLineSpacing -> s
+    double textBackgroundOpacity -> t
+    double chatScale -> C
+    double chatWidth -> D
+    double chatHeightUnfocused -> E
+    double chatHeightFocused -> F
+    int guiScale -> ba
+    net.minecraft.client.NarratorStatus narratorStatus -> bc
+    563:565:void setSoundCategoryVolume(net.minecraft.sounds.SoundSource,float) -> a
+
+com.mojang.math.Matrix4f -> d:
+    28:29:void <init>() -> <init>
+    320:339:void setIdentity() -> b
+
+com.mojang.math.Vector4f -> l:
+    14:19:void <init>(float,float,float,float) -> <init>
+    57:57:float x() -> a
+    61:61:float y() -> b
+    69:69:float w() -> d
+    121:129:void transform(com.mojang.math.Matrix4f) -> a
+
+net.minecraft.network.chat.Component -> os:
+    net.minecraft.network.chat.Style getStyle() -> c
+    39:39:java.lang.String getString() -> getString
+    43:52:java.lang.String getString(int) -> a
+    java.util.List getSiblings() -> b
+    45:50:java.util.Optional lambda$getString$0(int,java.lang.StringBuilder,java.lang.String) -> a
+
+net.minecraft.network.chat.MutableComponent -> oy:
+    net.minecraft.network.chat.MutableComponent setStyle(net.minecraft.network.chat.Style) -> a
+    11:11:net.minecraft.network.chat.MutableComponent append(java.lang.String) -> c
+    net.minecraft.network.chat.MutableComponent append(net.minecraft.network.chat.Component) -> a
+
+net.minecraft.network.chat.TextComponent -> pf:
+    8:10:void <init>(java.lang.String) -> <init>
+
+net.minecraft.client.GuiMessage -> dvj:
+    8:12:void <init>(int,java.lang.Object,int) -> <init>
+    15:15:java.lang.Object getMessage() -> a
+    19:19:int getAddedTime() -> b
+    23:23:int getId() -> c
+
+net.minecraft.client.gui.components.ChatComponent -> dxa:
+    java.util.List allMessages -> e
+    java.util.List trimmedMessages -> i
+    42:137:void render(com.mojang.blaze3d.vertex.PoseStack,int) -> a
+    153:159:void clearMessages(boolean) -> a
+    162:163:void addMessage(net.minecraft.network.chat.Component) -> a
+    166:168:void addMessage(net.minecraft.network.chat.Component,int) -> a
+    171:199:void addMessage(net.minecraft.network.chat.Component,int,int,boolean) -> a
+    202:209:void rescaleChat() -> a
+    259:282:net.minecraft.network.chat.Style getClickedComponentStyleAt(double,double) -> b
+    290:292:void removeById(int) -> b
+    299:299:int getHeight() -> e
+    313:315:int getHeight(double) -> c
+    319:319:int getLinesPerPage() -> g
+
+net.minecraft.client.gui.components.ComponentRenderUtils -> dxd:
+    24:42:java.util.List wrapComponents(net.minecraft.network.chat.FormattedText,int,net.minecraft.client.gui.Font) -> a
+
+net.minecraft.client.gui.screens.LoadingOverlay -> ead:
+    java.util.function.Consumer onFinish -> r
+    49:57:void <init>(net.minecraft.client.Minecraft,net.minecraft.server.packs.resources.ReloadInstance,java.util.function.Consumer,boolean) -> <init>
+    69:156:void render(com.mojang.blaze3d.vertex.PoseStack,int,int,float) -> a
+
+net.minecraft.client.Minecraft -> dvo:
+    byte[] reserve -> q
+    285:1383:void <init>(net.minecraft.client.main.GameConfig) -> <init>
+    815:815:com.mojang.blaze3d.pipeline.RenderTarget getMainRenderTarget() -> f
+    853:853:java.util.concurrent.CompletableFuture reloadResourcePacks() -> j
+    859:883:java.util.concurrent.CompletableFuture reloadResourcePacks(boolean) -> e
+    956:994:void setScreen(net.minecraft.client.gui.screens.Screen) -> a
+    1054:1185:void runTick(boolean) -> f
+    1686:1808:void tick() -> q
+    2944:2944:com.mojang.blaze3d.platform.Window getWindow() -> aD
+
+net.minecraft.client.gui.Gui -> dwl:
+    176:406:void render(com.mojang.blaze3d.vertex.PoseStack,float) -> a
+    1375:1375:net.minecraft.client.gui.components.ChatComponent getChat() -> d
+    1379:1379:int getGuiTicks() -> e
+
+net.minecraft.client.gui.screens.Screen -> eap:
+    106:109:void render(com.mojang.blaze3d.vertex.PoseStack,int,int,float) -> a
+    380:391:void init(net.minecraft.client.Minecraft,int,int) -> b
+    399:399:void init() -> b
+    485:486:void resize(net.minecraft.client.Minecraft,int,int) -> a
+    574:577:void updateNarrationState(net.minecraft.client.gui.narration.NarrationElementOutput) -> a
+
+net.minecraft.client.gui.screens.ChatScreen -> dzm:
+    22:33:void <init>(java.lang.String) -> <init>
+    37:55:void init() -> b
+    59:64:void resize(net.minecraft.client.Minecraft,int,int) -> a
+    200:213:void render(com.mojang.blaze3d.vertex.PoseStack,int,int,float) -> a
+    226:232:void updateNarrationState(net.minecraft.client.gui.narration.NarrationElementOutput) -> a
+
+net.minecraft.SharedConstants -> ab:
+    181:184:com.mojang.bridge.game.GameVersion getCurrentVersion() -> b
+
+net.minecraft.DetectedVersion -> v:
+    76:76:java.lang.String getId() -> getId
+
+net.minecraft.client.Screenshot -> dvx:
+    32:33:void grab(java.io.File,int,int,com.mojang.blaze3d.pipeline.RenderTarget,java.util.function.Consumer) -> a
+    36:43:void grab(java.io.File,java.lang.String,int,int,com.mojang.blaze3d.pipeline.RenderTarget,java.util.function.Consumer) -> a
+    73:84:com.mojang.blaze3d.platform.NativeImage takeScreenshot(int,int,com.mojang.blaze3d.pipeline.RenderTarget) -> a
+
+com.mojang.blaze3d.pipeline.RenderTarget -> doy:
+    int width -> c
+    int height -> d
+
+com.mojang.blaze3d.platform.Window -> dpq:
+    425:425:int getWidth() -> k
+    429:429:int getHeight() -> l
+    441:441:int getScreenWidth() -> m
+    445:445:int getScreenHeight() -> n
+
+Official javabridge 1.1.23 sources entry com/mojang/bridge/game/GameVersion.java:
+    public interface GameVersion {
+        String getId();
+    }

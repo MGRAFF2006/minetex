@@ -30,8 +30,9 @@
 | 1.18.1 | 17 | Build and client verified | Build, named client and packaged SRG client verified (39.1.2) |
 | 1.18 | 17 | Build and client verified | Build, named client and packaged SRG client verified (38.0.17) |
 | 1.17.1 | 16 | Build and client verified | Build, named client and packaged SRG client verified (37.1.1) |
+| 1.17 | 16 | Build and client verified | No Forge release |
 
-Verified on 2026-10-30 and 2026-10-31 with eight passing core tests, a real client for every
+Verified between 2026-10-30 and 2026-11-01 with eight passing core tests, a real client for every
 declared loader in isolated Xvfb/software OpenGL, and exact-version metadata/
 bundled-jar checks. Targets with both loaders produced byte-identical captures.
 Verified client captures: [1.21.11](evidence/1.21.11-chat.png), [1.21.10](evidence/1.21.10-chat.png), [1.21.9](evidence/1.21.9-chat.png), [1.21.8](evidence/1.21.8-chat.png), [1.21.7](evidence/1.21.7-chat.png), [1.21.6](evidence/1.21.6-chat.png), [1.21.5](evidence/1.21.5-chat.png), [1.21.4](evidence/1.21.4-chat.png), [1.21.3](evidence/1.21.3-chat.png), [1.21.2](evidence/1.21.2-chat.png), [1.21.1](evidence/1.21.1-chat.png), [1.21](evidence/1.21-chat.png), [1.20.6](evidence/1.20.6-chat.png), [1.20.5](evidence/1.20.5-chat.png), [1.20.4 production Forge](evidence/1.20.4-chat.png).
@@ -262,3 +263,17 @@ passed with the original main and capture hashes. Complete actual preclient and
 postexecution input vectors are published with the evidence. The older GUI record
 and chat-only capability limits remain unchanged; this establishes exact 1.17.1,
 not an earlier Minecraft compatibility floor.
+
+
+Minecraft 1.17 is Fabric-only: the official Forge indexes contain no exact release.
+It reuses the 1.17.1 production Java and Java 16 resources, with one target-only
+screenshot helper for the native three-argument capture method. Native bytecode
+shows capture uses the render target's physical width and height; image ownership
+and existing chat assertions remain unchanged. Its single actual Java 16 Fabric
+client and full selected-loader verifier passed; see the [capture](evidence/1.17-chat.png),
+[verification](evidence/1.17-verification.json), [source binding](evidence/1.17-source-attestation.json)
+and [recipe](mc117-smoke/README.md). The shipping remapped artifact is checked
+separately from the development-classpath client; no installed packaged-client,
+Forge or newer-game regression claim is made. Complete actual preclient and
+postexecution input vectors are published. Exact 1.17 does not establish support
+for earlier versions, legacy books/signs or network transport.
