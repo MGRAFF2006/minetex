@@ -1,5 +1,5 @@
 {
-  "status": "PRIVATE_RUNTIME_VERIFIED_PENDING_PARENT_FINAL_REVIEW_CI_PUBLICATION",
+  "status": "RUNTIME_VERIFIED_PENDING_INDEPENDENT_FINAL_REVIEW_AND_CI",
   "executed_head": "03a0c98090ef7a1093e03461cda09300675a1c84",
   "executed_tree": "29b4d6efc9879b9089209d1104da0ec1a94aa141",
   "runtime": {
@@ -69,7 +69,7 @@
   "scope": "Fabric-only exact1.17, development-classpath realclient plus separatelyverifiedshippingremappedJAR, no installed packagedFabric orForge claim",
   "no_newer_game_suite": true,
   "no_source_change_during_execution": true,
-  "remaining": "Parent acceptance, exactHEAD independent final reviews, CI and publication",
+  "remaining": "Independent final reviews and required CI remain merge gates",
   "required_root_free_bytes": 10737418240,
   "actualJava": "Temurin16.0.2+7",
   "actualGradle": "Temurin25.0.5+8",
@@ -171,7 +171,7 @@
     "NativeGUIComponent/list/ID/time/source/style proof; no GUI-attached signature/tag claim",
     "No merged-head/runtimeclaim for later docs descendant"
   ],
-  "review_CI_publication": "Parent-owned pending; no push/PR/watch",
+  "review_CI_publication": "Prepared for public exact-version review; no later documentation-head client run is claimed",
   "documentation_boundary": "Later docs/evidence descendant was not executed. Only selected README changes after runtime; new evidence lies outside executed selection. Actual exported preclient/postexecution vectors are unchanged original bytes.",
   "host_disk_guard_history": {
     "first_guard_failure_bytes": 10735108096,

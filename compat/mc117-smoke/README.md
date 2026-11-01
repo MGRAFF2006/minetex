@@ -1,15 +1,21 @@
-# Private Minecraft 1.17 chat proof
+# Minecraft 1.17 chat proof
 
 Exact **Fabric-only1.17**, actual compiler/client **Temurin16.0.2+7**, Loader0.20.1,
 Mixin0.8.7 and Gson2.8.0 passed the normal build, native/package/helper gates and
-ONE canonical `scripts/verify-version.sh 1.17` client recipe. This is a private
-handoff pending parent acceptance, independent final review, CI and publication.
+one canonical `scripts/verify-version.sh 1.17` client recipe. Independent final
+review and required CI remain separate merge gates.
 
 Executed HEAD `03a0c98090ef7a1093e03461cda09300675a1c84`, tree
 `29b4d6efc9879b9089209d1104da0ec1a94aa141`. This later documentation is not a new
 runtime run. Only this selected README changes afterward; all runtime Java,
-resources, root/build/scripts remain identical. Exact1.17 has no Forge release;
+resources, root/build/scripts remain identical. The public compatibility overview
+and new evidence are outside that executed selection. Exact1.17 has no Forge release;
 no Forge pin/checksum/SRG/installed-production proof is invented.
+
+See the [capture](../evidence/1.17-chat.png), [verification](../evidence/1.17-verification.json),
+[actual preclient inventory](../evidence/1.17-input-inventory.json),
+[actual postexecution inventory](../evidence/1.17-postexecution-inputs.json) and
+[source attestation](../evidence/1.17-source-attestation.json).
 
 The target reuses8 production Java/1 resource and19 named Java/2 resources. Only
 its late SmokePlatform helper changes capture overload, using physical target
@@ -74,3 +80,11 @@ Same bx_qf4z8hwn was stopped13:46:20.809Z as default8GiB/4CPU after zero Java/Xv
 and complete audited export, before13:50:50 reserve cutoff. Snapshot/cache remain
 available. No newer game regression was justified or run. Parent owns final
 reviews/CI/publication; no push, PR, watch or next target by implementation child.
+
+
+The frozen source-preparation checker passed on executed source `03a0c98`. Its
+global diff allowlist deliberately excludes later evidence and overview files,
+so it is not reported as passing on this documentation HEAD. Final binding uses
+the actual exported 96-input vectors directly: 95 inputs are identical, with only
+this README changed. Runtime Java, resources, catalog, build files and tests are
+unchanged; the source attestation records the current README hash separately.

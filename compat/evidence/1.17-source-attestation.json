@@ -20,14 +20,15 @@
         "sha256": "c597c1e22b3bd36185f2ecd22e72bf90720872bd40895138e610c5a43a0cda0c"
       },
       "docs": {
-        "bytes": 5023,
-        "sha256": "a61a03bb4458986136dcf6a2bfe67ab009e32b6bfca542a1450619ea60b8494e"
+        "bytes": 5868,
+        "sha256": "1c5be867088eac29b922965d32c38ad70a8114d63cff057a44af5b6bee22268a"
       }
     }
   },
   "new_evidence": "Outside executed runtime selection; copies of actualremote vectors, runtime result, capture and owned verification/attestation",
   "local_docs_vector_sha256": "b271581f0c80f39db285126707b15cbb08fe1bfd9b11261575620fd9236c91ae",
-  "local_docs_vector_scope": "Local current checker, not a replacement for exported actual remote vectors",
+  "local_docs_vector_scope": "Historical local vector before private evidence staging, not a replacement for actual exported remote vectors and not the later public README bytes",
   "runtime_artifact_sha256": "9729a174ed9f4743c93581044215b86bea4330b6eba1ce14490d22798fbc985c",
-  "local_checker_scope": "Current96-file vector produced before evidence Git-stage. Source-preparation-only global diff allowlist excludes later evidence files, so no sourcechecker pass claimed at final docs HEAD. Final95/96 binding independently verified directly."
+  "local_checker_scope": "Source-preparation-only global diff allowlist excludes later evidence and public overview files. No sourcechecker pass claimed at docs HEAD. Final95/96 binding independently verified directly.",
+  "public_overview_outside_executed_selection": "compat/README.md"
 }
