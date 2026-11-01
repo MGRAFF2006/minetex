@@ -1,0 +1,33 @@
+{
+  "status": "DOCS_EVIDENCE_ONLY_DESCENDANT_NOT_EXECUTED",
+  "executed_head": "03a0c98090ef7a1093e03461cda09300675a1c84",
+  "executed_tree": "29b4d6efc9879b9089209d1104da0ec1a94aa141",
+  "actual_preclient_vector": {
+    "file": "1.17-input-inventory.json",
+    "sha256": "50e536f3e66ac134ecc17c4eafc7659e7ba800e61f91923f3acf2f61c9c35ad8"
+  },
+  "actual_postexecution_vector": {
+    "file": "1.17-postexecution-inputs.json",
+    "sha256": "d59939f432586d33ea6a28f258dfded0985e45c8dee0cebc986f7649d36e16d0"
+  },
+  "actual_remote_Git_HEAD": null,
+  "executed_input_count": 96,
+  "unchanged_executed_inputs": 95,
+  "docs_only_input_delta": {
+    "compat/mc117-smoke/README.md": {
+      "executed": {
+        "bytes": 6889,
+        "sha256": "c597c1e22b3bd36185f2ecd22e72bf90720872bd40895138e610c5a43a0cda0c"
+      },
+      "docs": {
+        "bytes": 5023,
+        "sha256": "a61a03bb4458986136dcf6a2bfe67ab009e32b6bfca542a1450619ea60b8494e"
+      }
+    }
+  },
+  "new_evidence": "Outside executed runtime selection; copies of actualremote vectors, runtime result, capture and owned verification/attestation",
+  "local_docs_vector_sha256": "b271581f0c80f39db285126707b15cbb08fe1bfd9b11261575620fd9236c91ae",
+  "local_docs_vector_scope": "Local current checker, not a replacement for exported actual remote vectors",
+  "runtime_artifact_sha256": "9729a174ed9f4743c93581044215b86bea4330b6eba1ce14490d22798fbc985c",
+  "local_checker_scope": "Current96-file vector produced before evidence Git-stage. Source-preparation-only global diff allowlist excludes later evidence files, so no sourcechecker pass claimed at final docs HEAD. Final95/96 binding independently verified directly."
+}

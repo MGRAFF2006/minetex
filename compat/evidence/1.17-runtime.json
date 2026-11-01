@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SINGLE_ACTUAL_FABRIC_CLIENT_AND_FULL_SELECTED_LOADER_VERIFIER",
+  "minecraft": "1.17",
+  "source_commit": "03a0c98090ef7a1093e03461cda09300675a1c84",
+  "artifact_sha256": "9729a174ed9f4743c93581044215b86bea4330b6eba1ce14490d22798fbc985c",
+  "PNG_sha256": "c33657e3976f72519d9062fd42852c190c5d65416d75bb8ada3e23d71fa5e656",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "actual_client_java": "Temurin16.0.2+7",
+  "runtime_scope": "Fabric development classpath; shipping remapped artifact independently checked, not an installed packaged Fabric client",
+  "no_Forge_client": true
+}

@@ -1,114 +1,76 @@
-# Private Minecraft 1.17 source candidate
+# Private Minecraft 1.17 chat proof
 
-**Source prepared only; no project build, real Java16 execution, AP/weaving or
-client verification is claimed.** This layer descends from frozen source audit
-`0f16ef9a52641c35f4205bdaecdde8fc645081c7`; the audit files remain historical and
-unchanged. A separate parent execution checkpoint is required before any cloud,
-Gradle or game work. No push, PR, watch or next target follows this checkpoint.
+Exact **Fabric-only1.17**, actual compiler/client **Temurin16.0.2+7**, Loader0.20.1,
+Mixin0.8.7 and Gson2.8.0 passed the normal build, native/package/helper gates and
+ONE canonical `scripts/verify-version.sh 1.17` client recipe. This is a private
+handoff pending parent acceptance, independent final review, CI and publication.
 
-Exact1.17 is Fabric-only: the [audit](../audits/1.17/README.md) records zero exact
-Forge releases in official metadata. The private catalog selects Java16, remap,
-`forge:null` and `loaders:['fabric']`; it omits Forge pins, installer/SRG fields and
-production-smoke sources. No Forge module selector, Bootstrap export allowlist,
-1.19 repair, root build, core or shared Java changes.
+Executed HEAD `03a0c98090ef7a1093e03461cda09300675a1c84`, tree
+`29b4d6efc9879b9089209d1104da0ec1a94aa141`. This later documentation is not a new
+runtime run. Only this selected README changes afterward; all runtime Java,
+resources, root/build/scripts remain identical. Exact1.17 has no Forge release;
+no Forge pin/checksum/SRG/installed-production proof is invented.
 
-The8 production Java files and JAVA_16 resource are reused unchanged from1.17.1.
-The named fixture remains19 Java plus2 resources; a late exact1.17 `SmokePlatform`
-overlay changes only its capture expression and descriptive comment. Existing
-event constructors, source/style/ID/Options/geometry assertions, native startup
-wrapper, Harness, Bounds, collectors and shared Probe remain unchanged. Main
-Fabric metadata is templated to exact1.17/Java>=16; the development fixture keeps
-its existing Minecraft wildcard and Java>=16. That wildcard is not a support-range
-claim. The local checker verifies a model expansion, not Gradle-processed output.
+The target reuses8 production Java/1 resource and19 named Java/2 resources. Only
+its late SmokePlatform helper changes capture overload, using physical target
+width/height proved from exact native Screenshot and caller bytecode. Consumer
+image identity/ownership/exceptions and event constructors are preserved. No
+shared Java, Probe, Harness, Bounds, collector, core, root or Forge flags change.
 
-## Positive native dimension evidence
+The real client passed naturalTitle/loading-error guards, actual raw list and
+Component/source/style/ID73/time preservation, fresh replacement and rescale,
+original Options and plain/formula/clear pagecases0/.5/1, focused style, native
+geometry/viewport/wrapping/GUI rescale, ordinary spacing and clear/font cleanup.
+The individually inspected1280x720 capture is fully visible, SHA256
+`c33657e3976f72519d9062fd42852c190c5d65416d75bb8ada3e23d71fa5e656`.
+The same isolated Xvfb DISPLAY reported software llvmpipe/LLVM20.1.2; no host GUI.
 
-The one authorized official client retrieval was stored only under separate
-`/tmp`. Its19,536,133 bytes match official SHA1
-`1cf89c77ed5e72401b869f66410934804f3d6f52` and SHA256
-`14122287d4e4256c2d65ec8c0ccfa3b56448495fa3ccabc87d0f0eeb4fa1c30f`.
-Existing cached JDK17 javap inspected method bytes; no native class was initialized
-or executed. [Owned provenance](native-screenshot.json) pins the JAR, class,
-mapping, selected-method and recipe hashes. Full method-only text and the owned
-report remain under `/tmp/minetex-117-prep`; no game class/JAR is committed.
+Shipping remapped FabricJAR SHA256:
+`9729a174ed9f4743c93581044215b86bea4330b6eba1ce14490d22798fbc985c`.
+This was a Fabric development-classpath client, not an installed packagedFabric
+run; shipping metadata/intermediary references/core/libraries/notices/no-fixture
+leakage were separately verified and the artifact hash stayed unchanged through
+the canonical normal build. LegacyMixinAP is false and no refmap is configured:
+actual TinyRemapper annotation/member/selector remapping was checked, not falsely
+reported as legacy annotation processing. Core tests were UP-TO-DATE, not rerun.
 
-Exact native `Screenshot.takeScreenshot(int,int,RenderTarget)` unconditionally
-replaces both integer locals with public `target.width`/`height` at offsets0..9.
-It allocates the NativeImage using those sizes, binds that target's color texture,
-downloads, flips and returns the same image. It has no dimension branch, catch or
-ON_OSX reference. Therefore the helper passes the authoritative physical texture
-sizes directly: `Screenshot.takeScreenshot(target.width,target.height,target)`.
-It calls capture once and the original consumer once with the returned image;
-consumer ownership/closure and uncaught exception behavior are preserved.
+Complete official-vanilla versus Loom-named height proof retains21 instructions,
+all resolved owner/name/descriptor, constants/non-CP operands and canonical
+branches, plus actual selected mapping rows. Callback review retains both raw
+and named constructor/later Consumer/Bsm bindings and actual Util error/success
+bodies; Title is created in the constructor, not assumed inside the callback.
+Source/stub wrapper35/hooks34/bridges88+86/helper7 and native-matrix viewport13
+passed actualJDK16; real weaving/startup/rendering were separately proved by the
+single client. Old GUI record preservation makes no GUI-attached signature/tag,
+network transport, legacy book/sign/document claim.
 
-The actual normal keyboard caller passes Window.getWidth/getHeight and the same
-main target through grab/_grab. Those Window getters use framebuffer fields
-populated by GLFW.glfwGetFramebufferSize, distinct from logical/window and GUI
-sizes. The queued forwarding lambda is bound by the actual BootstrapMethods#0
-entry, not inferred from its name. Minecraft resize passes GUI sizes only to the
-Screen and physical framebuffer sizes plus ON_OSX to target resize; the base
-RenderTarget forwards that flag to clear, not to a screenshot dimension branch.
-Using actual target fields also preserves the capture's own authoritative extent.
-No OSX machine, GL readback or visible capture has been tested here.
+Owned diagnostic REDs are preserved: a mapping-JAR lookup initially used the
+compile collection instead of actual smoke runtime; a package check initially
+compared pre-remap core bytes to remapped output. The corrected boundary proves
+rawdevJAR equals compile input and all4 remapped core bytes equal the accepted
+1.17.1 shipping baseline, with classmajor52. Every original nested math/font/notice
+entry is unchanged. No source/dependency fix or repeated client/cold build occurred.
 
-## Offline checks and local inventory
+Full owned proof: `/tmp/minetex-117-execution/117-final-export.tgz`,102 payloads
+plus manifest, bundle SHA256
+`8938aa9aabd7d1fa0edee56819df243cd3258f5b3a2e327942befd4bc60360df`,
+manifest `efe3565cc495afb34f9576f1de25e5ea5464970b0cc95a4ab31e2de4f4799bb4`.
+All payload sizes/hashes and87 required nonempty files were independently checked
+on the host BEFORE stop. The actual full remote preclient96-input/27-recipe vector
+and postexecution96-input/28-recipe vector are present as original bytes, not local
+reconstruction. All96 executed repository inputs and28 final recipe bytes replayed
+exactly. Only exporter was added after the client. The empty viewport compiler
+log has an actual exit0 command receipt. No upstream game/tool binary or full
+mapping/class dump was exported. Old1.18 inventory gap remains unchanged.
 
-```sh
-python3 compat/mc117-smoke/tests/test-screenshot-helper.py \
-  --repo . --java-home /path/to/existing/jdk17 \
-  --out /tmp/minetex-117-prep/helper-test.json
-python3 compat/mc117-smoke/tests/check-source.py \
-  --repo . --out /tmp/minetex-117-prep/local-input-inventory.json
-```
+Recipes/actual commands and helper outputs are in that immutable bundle. One
+normal Fabric build+smokecompile passed4m17s, then the full verifier made its
+normal non-smoke build and single client. Actual Gradle900MiB/client1GiB/CPU2
+flags were recorded. Initial109 samples retained the job scope/ancestors and
+three post-child-exit samples; observed events stayed zero. The1,508,995,072B
+job-scope peak is not a capacity guarantee for other targets.
 
-The test compiles and executes the actual helper with recording external API
-stubs, under cached Temurin17.0.20.1+1 with `--release16` (class major60). The
-unmodified one-argument helper fails against the exact three-argument API shape.
-Seven positive cases cover physical dimensions different from view/GUI extents,
-image identity and consumer-only closure, capture and consumer RuntimeException/
-Error identity with exactly-once counts, and original event construction/values.
-These are helper-boundary tests, not actual JDK16, native ABI, graphics or weaving
-proof. No actual game classes are on that test runtime classpath.
-
-The source checker binds the whole Fabric-only catalog delta, exact helper clone,
-unchanged production/named inputs, JAVA_16 configs and selected8/19 Java +1/2 resource
-counts. Its full path/size/hash vector discovers the actual local input count,
-including root/build/loader/core/verification files and owned tests/proof. The
-output is local source preparation evidence, not an executed remote inventory.
-No fixed110 count or copied1.17.1 runtime claim is used.
-
-## Closed future Fabric-only execution recipe
-
-Only after separate authorization, use the recorded Gradle runtime with an actual
-Java16 compiler/client, validate the full selected mirror, then normal public
-Fabric tasks:
-
-```sh
-./gradlew :fabric:build :fabric:smokeClasses -Psmoke \
-  -Pminecraft_version=1.17 --max-workers=1 --no-daemon
-# After all native/AP/resources/package/preclient gates:
-bash scripts/verify-version.sh 1.17
-```
-
-Before the client: actual effective Loader/Mixin/Gson, metadata/derived pack7,
-AP/refmaps/intermediary critical references, exact packaged core/math/fonts/notices
-and no fixture leakage; native vanilla versus Loom-mapped origins and complete
-resolved-member height/control flow; initial-versus-reload Consumer wiring,
-original-first/once/noCatch/per-instance behavior; font/matrix/draw/GUI caller,
-render/style/untouched-height reads, saved0/.5/1 page budgets and native fresh-ID
-versus refresh flow. This checkpoint inspected screenshot-related native methods
-only; it does not establish those other semantic gates or authorize hook changes.
-
-Then exact Fabric client/full selected-loader verifier: natural Title/error
-guards, actual raw list/Component/source/ID73/time/style/Options, replacement and
-rescale, focused style, ordinary spacing, glyph geometry/viewport/wrapping/clear,
-individual visible image inspection and real artifact hashes. No exact1.17 Forge,
-installed SRG, module317, Slime or Bootstrap proof is applicable. Chat only; no
-GUI-attached signature/tag, network transport or legacy book/sign/document claim.
-
-No newer game regression is justified by this target-only helper. Any actual
-shared repair needs a new scoped proposal and affected regression decision first.
-Before eventual stop, require actual complete final remote inventory bytes, every
-helper receipt and recipe/command, all original REDs, artifact/capture hashes and
-host byte/hash readback. Never substitute this local vector for a missing remote
-one. Preserve accepted assets/backings and keep large proof under separate `/tmp`.
+Same bx_qf4z8hwn was stopped13:46:20.809Z as default8GiB/4CPU after zero Java/Xvfb
+and complete audited export, before13:50:50 reserve cutoff. Snapshot/cache remain
+available. No newer game regression was justified or run. Parent owns final
+reviews/CI/publication; no push, PR, watch or next target by implementation child.
