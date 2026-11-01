@@ -1,0 +1,261 @@
+{
+  "status": "SOURCE_ONLY_AUDIT_FABRIC_ONLY_NO_IMPLEMENTATION_BUILD_RUNTIME_OR_SUPPORT_CLAIM",
+  "minecraft": "1.17",
+  "date": "2026-11-01",
+  "timezone": "Europe/Berlin",
+  "base": "51ae263e52b2cc5c4db453e2ed75edb2d983969f",
+  "base_tree": "0f5bb3de92d9a12ff42fcb66fa22fb6071a30938",
+  "owner": "minetex-legacy-backport",
+  "runtime": "T3 Code / Codex / OpenAI gpt-6.1-sol high",
+  "primary_urls": {
+    "forge_release": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.17.html",
+    "forge_promotions": "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json",
+    "forge_maven_versions": "https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml",
+    "mojang_manifest": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+    "mojang_version": "https://piston-meta.mojang.com/v1/packages/0d9ace8a2ecfd1f4c782786f4b985a499240ff12/1.17.json",
+    "mojang_mapping": "https://piston-data.mojang.com/v1/objects/227d16f520848747a59bef6f490ae19dc290a804/client.txt",
+    "java16_docs": "https://docs.minecraftforge.net/en/1.17.x/gettingstarted/",
+    "standalone_mcp_metadata": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/maven-metadata.xml",
+    "standalone_mcp_config": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.17-20210610.141446/mcp_config-1.17-20210610.141446.zip",
+    "javabridge_source": "https://libraries.minecraft.net/com/mojang/javabridge/1.1.23/javabridge-1.1.23-sources.jar",
+    "fabric_loader_source": "https://github.com/FabricMC/fabric-loader/tree/0.20.1"
+  },
+  "forge_exact_release_absent": {
+    "release_HTTP": 404,
+    "release_body_bytes": 154,
+    "release_body_sha256": "159640eaca17997561941d149a0e1775910601152acfb212644097ef92e491bf",
+    "promotion_exact_latest": null,
+    "promotion_exact_recommended": null,
+    "maven_version_count": 5096,
+    "maven_exact_prefix_match": "version.split(\"-\",1)[0] == \"1.17\"",
+    "maven_exact_matches": 0,
+    "nearby_1171_matches": 114,
+    "no_prefix_conflation": true,
+    "installer_pin": null,
+    "installer_checksum": null,
+    "installer_independent_sidecar": "Not applicable: no exact release coordinate; no guessed URL or1.17.1 artifact substituted",
+    "exact_userdev_MDK_FML_module_Bootstrap_contract": "Not applicable to parent-selected Fabric-only1.17; no exact Forge archive exists in audited release metadata. No119 repair/118x client export/grouped-module selector change proposed."
+  },
+  "official_version": {
+    "url": "https://piston-meta.mojang.com/v1/packages/0d9ace8a2ecfd1f4c782786f4b985a499240ff12/1.17.json",
+    "metadata_sha1": "0d9ace8a2ecfd1f4c782786f4b985a499240ff12",
+    "metadata_sha256": "537c6fa7e6ab13caa76ce2e84e4748882d36fcd5a076fa6903f894880e1df0f6",
+    "release_time": "2021-06-08T11:00:40+00:00",
+    "java": {
+      "component": "java-runtime-alpha",
+      "majorVersion": 16
+    },
+    "mapping": {
+      "sha1": "227d16f520848747a59bef6f490ae19dc290a804",
+      "size": 6431705,
+      "url": "https://piston-data.mojang.com/v1/objects/227d16f520848747a59bef6f490ae19dc290a804/client.txt",
+      "sha256": "191b957aaa40b294402feef29651ae7a9f1263ec22c5382f3b8fa0a4918b0471"
+    },
+    "gson_declared": "com.google.code.gson:gson:2.8.0",
+    "javabridge_declared": "com.mojang:javabridge:1.1.23",
+    "javabridge_artifact_sha1": "3e5084d916ba393dfd82928ec97663aeb10b2e2c",
+    "declarations_not_effective_resolution": true
+  },
+  "standalone_MCP_not_a_Forge_release_or_Fabric_requirement": {
+    "metadata_exact_versions": [
+      "1.17-20210610.141446",
+      "1.17-20210609.161209",
+      "1.17"
+    ],
+    "inspected_configuration": "1.17-20210610.141446",
+    "selected_entry": "config.json",
+    "entry_bytes": 7219,
+    "entry_sha256": "8a8bd50ad00c999131f20641528f13d01183644a19934c266bf31d1268314fb8",
+    "java_target": 16,
+    "decompile_coordinate": "net.minecraftforge:forgeflower:1.5.498.12",
+    "decompile_heap_declaration": [
+      "-Xmx4G"
+    ],
+    "rename_coordinate": "net.minecraftforge.lex:vignette:0.2.0.9",
+    "1171_rename_coordinate": "net.minecraftforge.lex:vignette:0.2.0.10",
+    "limits": "Config-only bounded source/archive-entry read. No decompiler/tool/game binaries fetched or executed. No userdev pins this standalone config for exact1.17; proposed Fabric Loom build does not use this MCP/FF/rename pipeline.",
+    "decompile_configuration_equal_1171": true
+  },
+  "inherited_selection": {
+    "reference": "Actual frozen1.17.1 catalog overlay selection at51ae",
+    "counts": {
+      "production": {
+        "java": 8,
+        "resources": 1
+      },
+      "named_fixture": {
+        "java": 19,
+        "resources": 2
+      },
+      "production_fixture": {
+        "java": 21,
+        "resources": 5
+      }
+    },
+    "selected_path_hash_vector_scratch": "/tmp/minetex-117-audit/inherited-selection.json",
+    "selected_vector_sha256": "bacab69f2605ddb4b4b63fa58bb9be77154219638713ad70af12ff0dc5de745f",
+    "production_fixture_scope": "Audited only as baseline; no exact1.17 Forge production fixture is proposed. Existing Java16 Probe/Gson repairs remain unchanged, not duplicated.",
+    "Fabric_Loom": "net.fabricmc.fabric-loom-remap1.19.3; officialMojangMappings",
+    "Fabric_Loader": "0.20.1",
+    "loader_declared_mixin": "0.17.5+mixin.0.8.7",
+    "loader_source_Java": "Java8 main baseline with Java17 MR entries; actual target Java16 launch remains untested",
+    "Mixin_resource_candidate": "Reuse accepted JAVA_16/minVersion0.8.4 minimum configs; actual Fabric runtime is not claimed to be ForgeMixin0.8.4",
+    "smoke_metadata_candidate": "Reuse accepted development fixture Java>=16/Minecraft wildcard; exact distributed main Minecraft template must expand1.17"
+  },
+  "native_source_API_comparison": {
+    "imported_blocks": 38,
+    "normalized_equal_blocks": 36,
+    "examined_including_mixin_targets": 44,
+    "normalization": "remove line-number ranges and obfuscated names; compare entire named member declaration blocks",
+    "differences": [
+      "Minecraft: additional unused byte[] reserve in1.17",
+      "Screenshot: four changed native capture signatures plus synthetic lambda; selected one-argument takeScreenshot is genuinely absent"
+    ],
+    "used_gap": {
+      "caller": "compat/mc1214-smoke/src/main/java/dev/minetex/smoke/SmokePlatform.java:25",
+      "existing_call": "consumer.accept(Screenshot.takeScreenshot(target));",
+      "exact_117_declaration": "NativeImage takeScreenshot(int,int,RenderTarget)",
+      "effect": "named fixture source cannot compile unchanged against exact1.17; production8 sources have no selected declaration gap",
+      "proposal": "small exact1.17 SmokePlatform overlay retaining existing ClickEvent/HoverEvent constructors and the consumer-owned NativeImage contract; use three-argument capture only after future exact native caller/dimension proof",
+      "dimension_limit": "Mappings expose Window.getWidth/getHeight/getScreenWidth/getScreenHeight and RenderTarget.width/height, but do not establish which dimensions Screenshot needs, its framebuffer override logic, or actual capture size. Do not substitute GUI-scaled dimensions or guess the body."
+    },
+    "candidate_production_reuse": "All8 production Java files show no used named-declaration gap; not compiled/native-body proof.",
+    "other_candidate_reuse": [
+      "Font fonts/getFontSet, FontSet ctor/single-getter/getGlyph/whiteGlyph, GlyphInfo CPU advance, BakedGlyph render-type ctor, old Matrix4f identity/Vector4f transform, boolean Font.drawInBatch and selected drawShadow declarations agree exactly with1.17.1.",
+      "Direct8 fixture option fields, pagination chatHeightFocused, mute setter, TextComponent/MutableComponent/Style/FormattedText, GuiMessage Object payload/intID/inttime and chat accessors/private overloaded methods agree. Retain original source/record identity, ID73, timestamps and all option/value/style checks; invent no signature/tag attachments.",
+      "LoadingOverlay Consumer field and ctor descriptor, Minecraft ctor/reloadResourcePacks, Screen/ChatScreen narration and Gui.render/getChat/getGuiTicks declarations agree. Existing constructor-scoped original-first callback wrapper remains only a candidate; no lifecycle-body or call-count claims.",
+      "Java16 hash/Gson fixture compatibility repairs already accepted in baseline; no duplicate repair or newer JSON API introduced."
+    ],
+    "external_version_API": {
+      "coordinate": "com.mojang:javabridge:1.1.23",
+      "source_entry": "com/mojang/bridge/game/GameVersion.java",
+      "source_entry_sha256": "280f61c65761595fc87c00c580fe6d1c413505838005893565fabfb99c3a248a",
+      "used_declaration": "String getId()",
+      "scope": "Positive official source declaration; exact resolved binary/access/compile remains a future gate."
+    },
+    "limits": [
+      "Official mappings contain no method bodies, modifiers/hierarchy, callback closure bodies, native instructions or invocation counts. Identical named declarations do not prove access, ABI compatibility, Mixin weaving or runtime semantics.",
+      "No exact1.17 Forge source is used. Cached1.17.1 Forge patches/ClientModLoader/ForgeIngameGui are historical reference only and do not establish exact1.17 Fabric behavior.",
+      "Initial-vs-later LoadingOverlay construction count/Consumer index and callback forwarding once/original Optional/original exceptions/per-instance flag require future exact vanilla/prepared-named bodies and probes; retain natural TitleScreen and loading-error guards.",
+      "Chat native wrap call and removeById receiver/call count, refresh bug versus fresh ID replacement, 3render+1style spacing reads plus untouched height, and native0/.5/1 pagination budgets require exact complete native bodies and runtime checks.",
+      "Native Gui.render blend/height-48 pose, boolean font draw mode, explicit matrix identity, drawShadow site/all args/return, real geometry and focused style hit test require exact native controlflow and rendered fixture proof.",
+      "Exact Screenshot caller/physical framebuffer dimensions, synchronous capture ownership/close and saved-image extent remain unproven."
+    ]
+  },
+  "architecture_proposal_NOT_implemented": {
+    "parent_decision": "Fabric-only exact1.17 after absent Forge release verified",
+    "future_catalog_shape_only": {
+      "java": 16,
+      "remap": true,
+      "forge": null,
+      "loaders": [
+        "fabric"
+      ]
+    },
+    "omit_Forge_fields": [
+      "forge_loader",
+      "forge_installer_sha1",
+      "forge_srg",
+      "production_smoke_set"
+    ],
+    "production": "Reuse accepted1171 selected8 Java plus JAVA_16 main resource unchanged as compile-only candidate. No core/common/renderer/geometry/Harness edit.",
+    "named_fixture": "Reuse accepted selected19 Java/resources except one late exact1.17 SmokePlatform overlay for Screenshot(int,int,RenderTarget). Preserve constructors, consumer ownership and native screenshot/error behavior. Do not choose width/height arguments before exact native Screenshot/caller proof.",
+    "root_changes": "None proposed. Existing optional-loader plumbing already handles Fabric-only1.21.2/1.20.5. No Forge binding/Bootstrap allowlist/parity edits.",
+    "shared_Java_change_justified": false,
+    "future_regression_scope": "Exact1.17 Fabric build/named client/full selected-loader verifier only. No newer game suite with target-only helper. If a real shared change becomes necessary, route normalized diff and affected scope first;1.17.1 Fabric is the immediate affected native family. No genuineForge production regression for a nonexistent exact release."
+  },
+  "closed_future_gates": [
+    "Parent source/implementation and separate bounded compute authorization; actual Java16 compiler/client, Gradle runtime separate, effective Fabric Loader/Mixin/Gson/dependency versions and exact main/dev metadata/resources",
+    "Actual Fabric compile/AP/refmap/intermediary critical members; packaged core/math/font byte identity/licenses/no fixture leakage; exact derived pack metadata",
+    "Native vanilla vs Loom-mapped class origin/hashes and full resolved owner/name/descriptor/opcode/nonCPoperand/constant/branch getHeight parity; no Forge/FF prepared stage or119 repair invented",
+    "Exact native initial vs later LoadingOverlay ctor count/Consumer binding, original-first exactly-once Optional/exception/per-instance semantics and later reload exclusion; source wrapper35 does not substitute weaving",
+    "Native drawShadow callsite/args/return, oldFont mode/matrix identity, native GUI pose, render/style/height read counts, page0/.5/1 budgets and native fresh-ID/refresh flow; reuse shipping hooks only if actual positive native flow matches",
+    "Native Screenshot(int,int,RenderTarget) body and actual caller physical/framebuffer dimension semantics; preserve NativeImage ownership/close and capture extent; no GUI-scaled dimensions by guess",
+    "Actual source/list/Component/ID73/time/style/Options identity, fresh replacement/rescale, focused style, real glyph centering/viewport13/wrapping/clear and ordinary spacing; full initial lifecycle/naturalTitle/error guards",
+    "One exact Fabric real client/full selected-loader verifier, actual artifact bytes, individual visible capture inspection and hashes. No installedForge/SRG/module317/Slime/Bootstrap gate applies to this Fabric-only target",
+    "Before eventualSTOP: export actual complete final remote path/hash vectors plus every helper output/recipe/command/artifact/capture; verify required files and host byte/hash readback, preserve every realRED"
+  ],
+  "capability_limits": [
+    "Source-only: no implementation/catalog/root edits, compile/AP/weaving/build/client/probe/Boat execution",
+    "Chat-only future candidate; no exact1.17 book/sign/document claim",
+    "Native GUIComponent/list/ID/time/source/style preservation as available; no GUI-attached signature/tag or network transport claim",
+    "Declarations do not prove access flags/ABI, method bodies, exact call counts, native semantics or runtime success"
+  ],
+  "evidence_payloads": {
+    "release-404.html": {
+      "bytes": 154,
+      "sha256": "159640eaca17997561941d149a0e1775910601152acfb212644097ef92e491bf",
+      "scratch_path": "/tmp/minetex-117-audit/release-404.html"
+    },
+    "promotions.json": {
+      "bytes": 4153,
+      "sha256": "0c7f92f5a531cdb8ef3b36411b017021b2355f7d09e5b6790ed380af3bede0b0",
+      "scratch_path": "/tmp/minetex-117-audit/promotions.json"
+    },
+    "forge-maven-metadata.xml": {
+      "bytes": 213366,
+      "sha256": "be5591368eb6cbf353e31435ac55486b428bc79a13e964ac68bb7ff121d4141c",
+      "scratch_path": "/tmp/minetex-117-audit/forge-maven-metadata.xml"
+    },
+    "version-manifest.json": {
+      "bytes": 278455,
+      "sha256": "61ef339c58e297c25b69c67f533a6addc73732751f54b8eec88429c4395148e4",
+      "scratch_path": "/tmp/minetex-117-audit/version-manifest.json"
+    },
+    "version.json": {
+      "bytes": 30311,
+      "sha256": "537c6fa7e6ab13caa76ce2e84e4748882d36fcd5a076fa6903f894880e1df0f6",
+      "scratch_path": "/tmp/minetex-117-audit/version.json"
+    },
+    "mcp-maven-metadata.xml": {
+      "bytes": 10989,
+      "sha256": "473c32ed71c3186cfd87e46c4f2aef2b8ef8c3488c3ce580dc90123b6366307f",
+      "scratch_path": "/tmp/minetex-117-audit/mcp-maven-metadata.xml"
+    },
+    "config.json": {
+      "bytes": 7219,
+      "sha256": "8a8bd50ad00c999131f20641528f13d01183644a19934c266bf31d1268314fb8",
+      "scratch_path": "/tmp/minetex-117-audit/config.json"
+    },
+    "mcp_config-1_17-20210610_141446_zip-fetch.json": {
+      "bytes": 998,
+      "sha256": "a1ed1f1998b1987ab020f6f583de18d1c45e68d265468d2f039e67e12ecf7147",
+      "scratch_path": "/tmp/minetex-117-audit/mcp_config-1_17-20210610_141446_zip-fetch.json"
+    },
+    "leaf/report.json": {
+      "bytes": 8356,
+      "sha256": "1c35e50163d8a11f5d78cfe1c2c1cd0449b20386692caee1b7d7b600b92330de",
+      "scratch_path": "/tmp/minetex-117-lifecycle/report.json"
+    },
+    "leaf/api-diff.json": {
+      "bytes": 2189,
+      "sha256": "8a661223d67c0aac6030eaef038f320bb5368b5ae87bc077bbd3f67278ab8f9c",
+      "scratch_path": "/tmp/minetex-117-lifecycle/api-diff.json"
+    },
+    "leaf/selected-inputs.json": {
+      "bytes": 10439,
+      "sha256": "2be233e96306464d94df5633a34aaf27f8d73fba63abbcdd45e02305ccb125f6",
+      "scratch_path": "/tmp/minetex-117-lifecycle/selected-inputs.json"
+    },
+    "leaf/javabridge-1_1_23-sources_jar-fetch.json": {
+      "bytes": 821,
+      "sha256": "5f6a14cee0421295a18bee413d46e7c22981eb32cc201954d412ecc3840b096f",
+      "scratch_path": "/tmp/minetex-117-lifecycle/javabridge-1_1_23-sources_jar-fetch.json"
+    }
+  },
+  "read_only_leaf": {
+    "agent": "/root/audit117_lifecycle",
+    "role": "source/API/lifecycle audit, not final independent review",
+    "report_scratch": "/tmp/minetex-117-lifecycle/report.json",
+    "report_sha256": "1c35e50163d8a11f5d78cfe1c2c1cd0449b20386692caee1b7d7b600b92330de",
+    "excerpts_sha256": "a6e5d966568e2d367e31c2e827a839d4048894c3c71f8acd18ed85701a176886",
+    "no_repository_edits": true
+  },
+  "no_operations": [
+    "Boat evenstatus",
+    "Gradle/builds/clients/JDKprobes",
+    "game/JDK/plugin/toolbinarydownload",
+    "implementation/catalog/root/sharedcaller edit",
+    "push/PR/watch/nexttarget"
+  ]
+}
