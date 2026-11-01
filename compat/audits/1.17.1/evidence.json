@@ -1,0 +1,711 @@
+{
+  "status": "SOURCE_ONLY_AUDIT_NOT_IMPLEMENTED_COMPILED_OR_SUPPORTED",
+  "minecraft": "1.17.1",
+  "date": "2026-10-31",
+  "timezone": "Europe/Berlin",
+  "base": "936c808e4ec7615ceafa711560c71055fce270ce",
+  "base_tree": "dae04f6995dc0495d877497fb417667cb5dfc1e9",
+  "candidate_NOT_CATALOG_ENTRY": {
+    "forge": "1.17.1-37.1.1",
+    "latest": "37.1.1",
+    "recommended": "37.1.1",
+    "installer_sha1": "356db842e0f316d37f566dfa8e0742230c36b094",
+    "checksum_evidence": "Release-page installer SHA1 and independent Maven sidecar agree; no installer downloaded",
+    "java": 16,
+    "remap": true,
+    "forge_srg": true
+  },
+  "primary_urls": {
+    "release.html": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.17.1.html",
+    "promotions.json": "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json",
+    "version-manifest.json": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+    "installer.sha1": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-installer.jar.sha1",
+    "forge.pom": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1.pom",
+    "version.json": "https://piston-meta.mojang.com/v1/packages/e0e7ab5ed6f55bbd874ef95be3c9356d67e64b57/1.17.1.json",
+    "userdev": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-userdev.jar",
+    "mcp": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.17.1-20210706.113038/mcp_config-1.17.1-20210706.113038.zip",
+    "fmlloader_sources": "https://maven.minecraftforge.net/net/minecraftforge/fmlloader/1.17.1-37.1.1/fmlloader-1.17.1-37.1.1-sources.jar",
+    "fmlcore_sources": "https://maven.minecraftforge.net/net/minecraftforge/fmlcore/1.17.1-37.1.1/fmlcore-1.17.1-37.1.1-sources.jar",
+    "forge_sources": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-sources.jar",
+    "mdk_text": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-mdk.zip",
+    "forge_java_docs": "https://docs.minecraftforge.net/en/1.17.x/gettingstarted/",
+    "hexformat": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HexFormat.html",
+    "stream16": "https://docs.oracle.com/en/java/javase/16/docs/api/java.base/java/util/stream/Stream.html",
+    "gson_280": "https://raw.githubusercontent.com/google/gson/gson-parent-2.8.0/gson/src/main/java/com/google/gson/JsonParser.java",
+    "gson_288": "https://raw.githubusercontent.com/google/gson/gson-parent-2.8.8/gson/src/main/java/com/google/gson/JsonParser.java",
+    "mixin_084": "https://github.com/SpongePowered/Mixin/tree/0.8.4",
+    "fabric_loader": "https://github.com/FabricMC/fabric-loader/tree/0.20.1"
+  },
+  "official_metadata": {
+    "url": "https://piston-meta.mojang.com/v1/packages/e0e7ab5ed6f55bbd874ef95be3c9356d67e64b57/1.17.1.json",
+    "sha1": "e0e7ab5ed6f55bbd874ef95be3c9356d67e64b57",
+    "java": {
+      "component": "java-runtime-alpha",
+      "majorVersion": 16
+    },
+    "mapping": {
+      "sha1": "e4d540e0cba05a6097e885dffdf363e621f87d3f",
+      "size": 6437531,
+      "url": "https://piston-data.mojang.com/v1/objects/e4d540e0cba05a6097e885dffdf363e621f87d3f/client.txt"
+    },
+    "mapping_sha256": "2b28ded68f8602aaf2f35ef92dd10ee41ba2cf9723e29570155d60e1723848e9"
+  },
+  "tool_contract": {
+    "mcp": "de.oceanlabs.mcp:mcp_config:1.17.1-20210706.113038@zip",
+    "java_target": 16,
+    "functions": {
+      "decompile": {
+        "version": "net.minecraftforge:forgeflower:1.5.498.12",
+        "args": [
+          "-din=1",
+          "-rbr=1",
+          "-dgs=1",
+          "-asc=1",
+          "-rsy=1",
+          "-iec=1",
+          "-jvn=1",
+          "-isl=0",
+          "-iib=1",
+          "-log=TRACE",
+          "-cfg",
+          "{libraries}",
+          "{input}",
+          "{output}"
+        ],
+        "jvmargs": [
+          "-Xmx4G"
+        ],
+        "repo": "https://maven.minecraftforge.net/"
+      },
+      "merge": {
+        "version": "net.minecraftforge:mergetool:1.1.3:fatjar",
+        "args": [
+          "--client",
+          "{client}",
+          "--server",
+          "{server}",
+          "--ann",
+          "{version}",
+          "--output",
+          "{output}",
+          "--inject",
+          "false"
+        ],
+        "jvmargs": [],
+        "repo": "https://maven.minecraftforge.net/"
+      },
+      "rename": {
+        "version": "net.minecraftforge.lex:vignette:0.2.0.10",
+        "args": [
+          "--jar-in",
+          "{input}",
+          "--jar-out",
+          "{output}",
+          "--mapping-format",
+          "tsrg2",
+          "--mappings",
+          "{mappings}",
+          "--fernflower-meta",
+          "--cfg",
+          "{libraries}",
+          "--create-inits",
+          "--fix-param-annotations"
+        ],
+        "jvmargs": [],
+        "repo": "https://maven.minecraftforge.net/"
+      },
+      "mergeMappings": {
+        "version": "net.minecraftforge:installertools:1.2.0:fatjar",
+        "args": [
+          "--task",
+          "MERGE_MAPPING",
+          "--left",
+          "{mappings}",
+          "--right",
+          "{official}",
+          "--right-names",
+          "right,left",
+          "--classes",
+          "--output",
+          "{output}"
+        ],
+        "jvmargs": [],
+        "repo": "https://maven.minecraftforge.net/"
+      }
+    },
+    "different_from_118": "FF1.5.498.12 instead of.22; rename uses Vignette0.2.0.10 instead of ART0.1.17. Configuration Java target does not prove the future actual tool process executable; no tool ran.",
+    "no_chat_font_guimessage_patches": true,
+    "font_provider_patches": "MCP archive lists FontSet/FontManager client+joined patches; no native behavior or exact body comparison claimed"
+  },
+  "runtime_vendor": {
+    "modules": [
+      "cpw.mods:bootstraplauncher:0.1.17",
+      "cpw.mods:securejarhandler:0.9.54",
+      "org.ow2.asm:asm-commons:9.1",
+      "org.ow2.asm:asm-util:9.1",
+      "org.ow2.asm:asm-analysis:9.1",
+      "org.ow2.asm:asm-tree:9.1",
+      "org.ow2.asm:asm:9.1"
+    ],
+    "client": {
+      "name": "client",
+      "main": "cpw.mods.bootstraplauncher.BootstrapLauncher",
+      "parents": [],
+      "args": [
+        "--launchTarget",
+        "forgeclientuserdev",
+        "--version",
+        "MOD_DEV",
+        "--assetIndex",
+        "{asset_index}",
+        "--assetsDir",
+        "{assets_root}",
+        "--gameDir",
+        ".",
+        "--fml.forgeVersion",
+        "37.1.1",
+        "--fml.mcVersion",
+        "1.17.1",
+        "--fml.forgeGroup",
+        "net.minecraftforge",
+        "--fml.mcpVersion",
+        "20210706.113038"
+      ],
+      "jvmArgs": [
+        "-p",
+        "{modules}",
+        "--add-modules",
+        "ALL-MODULE-PATH",
+        "--add-opens",
+        "java.base/java.util.jar=cpw.mods.securejarhandler",
+        "--add-exports",
+        "java.base/sun.security.util=cpw.mods.securejarhandler",
+        "--add-exports",
+        "jdk.naming.dns/com.sun.jndi.dns=java.naming"
+      ],
+      "forceExit": true,
+      "client": true,
+      "env": {
+        "MOD_CLASSES": "{source_roots}",
+        "MCP_MAPPINGS": "{mcp_mappings}"
+      },
+      "props": {
+        "legacyClassPath.file": "{minecraft_classpath_file}",
+        "ignoreList": "bootstraplauncher,securejarhandler,asm-commons,asm-util,asm-analysis,asm-tree,asm,client-extra,fmlcore,javafmllanguage,mclanguage,forge-",
+        "nativesDirectory": "{natives}",
+        "mergeModules": "jna-5.8.0.jar,jna-platform-58.0.jar,java-objc-bridge-1.0.0.jar"
+      }
+    },
+    "libraries": [
+      "cpw.mods:securejarhandler:0.9.54",
+      "org.ow2.asm:asm:9.1",
+      "org.ow2.asm:asm-commons:9.1",
+      "org.ow2.asm:asm-tree:9.1",
+      "org.ow2.asm:asm-util:9.1",
+      "org.ow2.asm:asm-analysis:9.1",
+      "net.minecraftforge:accesstransformers:8.0.4",
+      "org.antlr:antlr4-runtime:4.9.1",
+      "net.minecraftforge:eventbus:5.0.3",
+      "net.minecraftforge:forgespi:4.0.10",
+      "net.minecraftforge:coremods:5.0.1",
+      "cpw.mods:modlauncher:9.0.7",
+      "net.minecraftforge:unsafe:0.2.0",
+      "com.electronwill.night-config:core:3.6.3",
+      "com.electronwill.night-config:toml:3.6.3",
+      "org.apache.maven:maven-artifact:3.6.3",
+      "org.apache.commons:commons-lang3:3.8.1",
+      "net.jodah:typetools:0.8.3",
+      "org.apache.logging.log4j:log4j-api:2.15.0",
+      "org.apache.logging.log4j:log4j-core:2.15.0",
+      "org.apache.logging.log4j:log4j-slf4j18-impl:2.15.0",
+      "net.minecrell:terminalconsoleappender:1.2.0",
+      "org.jline:jline-reader:3.12.1",
+      "org.jline:jline-terminal:3.12.1",
+      "net.sf.jopt-simple:jopt-simple:5.0.4",
+      "org.spongepowered:mixin:0.8.4",
+      "org.openjdk.nashorn:nashorn-core:15.3",
+      "com.google.guava:guava:21.0",
+      "com.google.code.gson:gson:2.8.0",
+      "cpw.mods:bootstraplauncher:0.1.17",
+      "cpw.mods:securejarhandler:0.9.54",
+      "org.ow2.asm:asm-commons:9.1",
+      "org.ow2.asm:asm-util:9.1",
+      "org.ow2.asm:asm-analysis:9.1",
+      "org.ow2.asm:asm-tree:9.1",
+      "org.ow2.asm:asm:9.1",
+      "net.minecraftforge:fmlcore:1.17.1-37.1.1",
+      "net.minecraftforge:fmlloader:1.17.1-37.1.1",
+      "net.minecraftforge:javafmllanguage:1.17.1-37.1.1",
+      "net.minecraftforge:mclanguage:1.17.1-37.1.1"
+    ],
+    "module_JVM_property_templates_byte_equal_118": true,
+    "actual_packaged_module_layer_lookup": "NOT_RUN; same coordinates/templates do not prove class origins, exports or Java16 Slime compatibility"
+  },
+  "module_contract": {
+    "CommonDevLaunchHandler_byte_equal_118": true,
+    "CommonUserdevLaunchHandler_byte_equal_118": true,
+    "other_sources": "CommonLaunchHandler grouping and ModValidator GAME resource semantics match; differences are logger/import spelling, not byte-identical files",
+    "positive": "CommonLaunchHandler64-74 groups MOD_CLASSES modid%%path; CommonDev52-63/CommonUserdev54 supplies path lists; ModValidator61 supplies candidate SecureJars to GAME",
+    "future": "Actual effective inheritance/main-first five-path composite and317 core/math/font byte oracle; actual production path/filter/per-class UnionFS resolution required. No runtimeCP inheritance or base-unique assumption."
+  },
+  "selected_reference": {
+    "version": "1.18.1",
+    "counts": {
+      "production_java": 8,
+      "named_java": 19,
+      "production_fixture_java": 21,
+      "resources": [
+        1,
+        2,
+        5
+      ],
+      "unique_java": 30
+    },
+    "all_selected_current_Java_byte_equal_frozen8c5": true,
+    "inventory": {
+      "path": "/tmp/minetex-1171-audit/inherited-selected-inputs.json",
+      "bytes": 13244,
+      "sha256": "4060f1a8742b5c718e6f47f0373548d24934a01dd0380461f949ebfbe46b26c8"
+    },
+    "meaning": "Inherited source selection only; NOT a selected/runnable1.17.1 target inventory"
+  },
+  "api": {
+    "imported_classes": 38,
+    "normalized_complete_blocks_equal_1181": 32,
+    "changed_classes": [
+      "com.mojang.blaze3d.systems.RenderSystem",
+      "com.mojang.blaze3d.vertex.VertexConsumer",
+      "net.minecraft.SharedConstants",
+      "net.minecraft.client.Minecraft",
+      "net.minecraft.client.Options",
+      "net.minecraft.client.gui.Font"
+    ],
+    "consequential": "SharedConstants.getCurrentVersion return changes WorldVersion to external com.mojang.bridge.game.GameVersion. Selected SmokeFont and ProductionProbe use chained getId; external getId ABI/access and actual compile remain CLOSED, not asserted from mapping alone.",
+    "positive": [
+      "CPU-only GlyphInfo.getAdvance and FontSet single getter APIs agree; TextComponent/FormattedText/Style display conversion declarations agree.",
+      "Chat private addMessage(Component,int,int,boolean), wrapping call signature, render(PoseStack,int), style(double,double), getHeight()/pages/removeById declarations agree. This does NOT prove exact internal wrap call, four selected spacing field reads, untouched height read, pagination formula, refresh-delete bug or native draw routing.",
+      "GuiMessage stores native Object message/int ID/int addedTime with getters, no stored GUI signature/tag attachment. Keep real Component/record identity, ID73 and time; do not infer transport capability.",
+      "LoadingOverlay ctor descriptor and original Consumer field agree. Constructor-only wrapper shape can be candidate, but actual initial/later constructor sites require future binary proof.",
+      "Old com.mojang.math Matrix4f.setIdentity, Vector4f transforms and boolean Font.drawInBatch declarations agree. Actual boolean-to-mode/identity assignments need bytecode.",
+      "All eight direct Options fields and mute setter declarations agree. Native original Options/value assertions remain; no OptionInstance or registry abstraction needed.",
+      "ChatScreen/Screen/narration declarations agree, preserving actual focus/style fixture. AbstractWidget rename exists but no selected callers. Shared GameVersion return type change must be compiled/ABI checked."
+    ],
+    "native_bodies": "NOT_AUDITED: mappings declare descriptors only; no access flags/site counts/private call order/page arithmetic/weaving proved"
+  },
+  "language_and_fixture_gaps": [
+    {
+      "path": "compat/mc1204-production-smoke/src/main/java/dev/minetex/smoke/production/ProductionProbe.java",
+      "lines": [
+        17,
+        120
+      ],
+      "gap": "java.util.HexFormat sinceJava17; cannot compile unchanged with actualJava16",
+      "proposed": "Remove import and encode digest bytes directly as lowercase two-digit hexadecimal inside existing sha256; preserve actual physical artifact hashing, leading zeroes and exception behavior. No expected-hash input/new framework."
+    },
+    {
+      "path": "compat/mc1204-production-smoke/src/main/java/dev/minetex/smoke/production/ProductionProbe.java",
+      "line": 96,
+      "gap": "JsonParser.parseReader absent in declaredGson2.8.0; present legacy public new JsonParser().parse(Reader). Effective Gradle-selected version not yet resolved.",
+      "proposed": "Use legacy public parser call in same existing method, retaining exact target validation/error behavior. NewerGson2.8.8 primary source parse(Reader) directly delegates parseReader; no dependency force."
+    },
+    {
+      "paths": [
+        "compat/mc1204/src/main/resources/minetex.mixins.json",
+        "compat/mc1201-smoke/src/main/resources/minetex-smoke.mixins.json",
+        "compat/mc1201-production-smoke/src/main/resources/minetex-production-smoke.mixins.json"
+      ],
+      "gap": "Selected configs JAVA_17/minVersion0.8.5; exactForge37.1.1 declaresMixin0.8.4. Required newer minimum rejects; Java17 compatibility cannot be claimed underJava16.",
+      "proposed": "Target-only late JAVA_16/minVersion0.8.4 resources preserving all mixin lists, counts, required/defaultRequire and refmap; actual0.8.4 AP/refmap/weaving proof remains required."
+    }
+  ],
+  "language_positive": {
+    "records": "Final Java16 feature; SmokeBounds/RecordedLine do not requireJava17.",
+    "Stream_toList": "Present in officialJava16 API; used named Harness/message bridge.",
+    "mixin": "Actual0.8.4 source JAVA_16 supports records, checksJava>=16+ASM>=9; ModLauncher9 service minimumJAVA_16. MAX_SUPPORTED remainsJAVA_13 advisory; do not describe all higher features as runtime-proved.",
+    "annotations": "Actual0.8.4 Invoker/Redirect sources equal cached0.8.5 source after removing explicitly added SOURCE provenance header; this is API evidence, not weaver behavior.",
+    "fabric_loader": "Exact0.20.1 primary build targetsJava8 baseline with Java17 multi-release entries; no Java17 requirement inferred. ActualJava16 loading remains untested.",
+    "core": "Java8 release unchanged, Gradle/compiler/test runtime25 separate from clientJava16; existing0.8.7 processor runs as tooling, not evidence actual0.8.4 runtime accepts output."
+  },
+  "lifecycle": {
+    "primary_findings": [
+      {
+        "source": "Minecraft.java.patch",
+        "lines": "81-100",
+        "finding": "Original resource callback is retained; Forge completeModLoading then early return prevents overwriting error screen; otherwise callback selects ConnectScreen/TitleScreen. Vanilla removed block shows initial screen selection originally outside callback. Original callback consumer exists but archive context alone does not prove full constructor/call counts."
+      },
+      {
+        "source": "LoadingOverlay.java.patch",
+        "lines": "13-27",
+        "finding": "Marks fadeOutStart before try; reload.checkExceptions then original onFinish.accept(Optional.empty), catches throwable then onFinish.accept(Optional.of). Existing original-first wrapper does not replace this native failure behavior."
+      },
+      {
+        "source": "ClientModLoader.java",
+        "lines": "159-195",
+        "finding": "completeModLoading returns true and selects LoadingErrorScreen for error or warnings; normal empty resource Optional therefore insufficient to claim Title; independent natural Title/error guards remain authoritative."
+      },
+      {
+        "source": "ForgeIngameGui.java",
+        "lines": "319-325,790-800",
+        "finding": "Chat panel enables blending and blendFuncSeparate; renderChat emits Chat event at (0,height-48), push/translate event position/chat.render/pop. Fixture matching native default placement remains a candidate; actual runtime and vanilla bytecode needed."
+      }
+    ],
+    "stage_labels": "Leaf Forge sources use named source patches; main audit userdev patches use SRG patches with distinct hashes. Neither is a native class/bytecode proof.",
+    "candidate": "Initial constructor-only original-first consumer wrapper, same Optional/original-once/noCatch/per-instance readiness; later reload unwrapped. Error/Title guards authoritative.",
+    "identity": "No installed class origin/order proved; reverse manifest walk is NOT entry priority evidence. Require full actual handler->SecureJar->Jar->UFSP->UnionFS/filter chain plus selected class/JAR hashes later."
+  },
+  "capability_limit": "Actual native GUI Component/list/ID/time/source/style. No mapped GUI signature/tag attachment; no proof/claim about network transport signatures. No fabricated metadata or OptionInstances.",
+  "architecture_proposal": "Reuse production8 and named19 Java as compile-only candidate; one narrowly approved shared ProductionProbe compatibility edit for Java16+Gson2.8.0, late target resources/TOML/expectedTarget only. No new core/common/geometry/parser/Harness API or full Probe copy. TWO existing composite selector additions only after parent approval; keep118xBootstrap list and119 repair exact.",
+  "required_regressions": "If only ProductionProbe changes, offline actual-method hash/parser tests on old and newer APIs plus fresh1.18.1 genuine installed-production smoke exercise changed Java; named paths do not include ProductionProbe, so no named/newer glyph suite merely by ceremony. Exact1.17.1 all3 remains mandatory. Any additional actual shared helper/caller change requires normalized proposal and direct affected-family scope before edits; parent decides.",
+  "future_closed_gates": [
+    "Separate architecture and bounded compute authorization; actualJava16 toolchain/runtime, never forceJava17 to hide API gaps; exact source inventory and complete final postexecution export.",
+    "One clean complete actualFF.12 producer result with strengthened1fc guard+normalbuild; main+fixture AP/refmaps/SRG/private critical refs and package/core/notices/no fixture leaks. No119 game repair/tool override.",
+    "Truthfully hash native vanilla, prepared named Forge and genuine installedSRG; prove handler/resolver filter order and per-class origins; full resolved-owner/name/descriptor/opcode/nonCPconstant/branch height comparison with selected mapping rows.",
+    "Dualnative initial-vs-later ctor/Consumer, originalcallback wiring/error/success/Title, drawShadow routing/allargs/originalreturn, Font booleanmode, oldMatrix identity, actual GUIcaller pose. Mapping names or source patches alone insufficient.",
+    "Before semantic hook reuse, native3render+1style spacing reads/untouchedheight/page0,.5,1budget plus fresh-ID delete and refresh sameComponent/ID/time flow must positively match in both native variants. Differing flow routes parent before implementation.",
+    "Actual FG inherited five-path full317 byte oracle, wrapper35/viewport13/options/hooks and actualJava16/lowerMixin config probes beforeclients.",
+    "Capture actualJava16 Slime0.2.1/Bootstrap0.1.17 topology smoke+normal own10vendorargs/7modules/properties/programargs. Probe ordinary lookup/module layer/exports without invoking Bootstrap.main or returnedhandle. BaselineGREEN noflag; RED only narrowexportGREEN+privateLookupinaccessible routes root for scoped commit; never broaden allowlist by similarity.",
+    "After all gates genuine installedproduction/SRG then bothnamed/fullverifier serial; actualloaded physicalhash, naturalTitle/noLoadingErrorScreen, source/list/ID73/time/styles/Optionsidentity/pagecases/focusedstyle/viewport/wrapping/clear and individually inspected3visible captures.",
+    "Direct affected production fixture regression if approved sharedProbe changes; preserve baselines, allREDs, final input bytes/recipes and audited export before explicitstop. No nexttarget/support range."
+  ],
+  "not_run": [
+    "Boat calls even status",
+    "build/Gradle/JDK/offline Java probe",
+    "game clients",
+    "game/JDK/plugin/decompiler executable downloads",
+    "implementation/catalog/root/shared edits",
+    "push/PR/watch"
+  ],
+  "research_failures": [
+    "urllib textfetch returned403; bounded curl textfetch succeeded, no credential change.",
+    "Gson guessed taggson-parent-2.8 source URL404; exactgson-parent-2.8.0 source succeeded."
+  ],
+  "provenance": [
+    {
+      "path": "/tmp/minetex-1171-audit/release.html",
+      "bytes": 583120,
+      "sha256": "01a5d68bbda137f41aed018381af18cab156c68f7be80102fc4ee9be7e266341"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/promotions.json",
+      "bytes": 4153,
+      "sha256": "0c7f92f5a531cdb8ef3b36411b017021b2355f7d09e5b6790ed380af3bede0b0"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/installer.sha1",
+      "bytes": 40,
+      "sha256": "7db941824e93e2e1c3b47453cc5c3af3a16c15a004298aa17bfa4bb016b045c5"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/version.json",
+      "bytes": 30313,
+      "sha256": "b6125f5a4410c3a71c1cf177dbdbf8c9e409bde8e435fb094bedd5ad6ce07902"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/client-mappings.txt",
+      "bytes": 6437531,
+      "sha256": "2b28ded68f8602aaf2f35ef92dd10ee41ba2cf9723e29570155d60e1723848e9"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/userdev-config.json",
+      "bytes": 6852,
+      "sha256": "d974f2906f465759e44cad2fcda771bf7adfb6773dd6af91ea87f1c270027c12"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/config.json",
+      "bytes": 7322,
+      "sha256": "b575556708d1a1a35b95c9fba674f6ea507c282655f135814eac12b671db3ab6"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/build.gradle",
+      "bytes": 7893,
+      "sha256": "3159ff32b6152dab4aa890651291ca69ecfa638470dc3a896f4fbec57c43fef3"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/CommonLaunchHandler.java",
+      "bytes": 3318,
+      "sha256": "40c5a2d913c0f65eb460b4c1546d9f356578a9e93e536b38c0a12b3745ed0c0a"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/CommonDevLaunchHandler.java",
+      "bytes": 6036,
+      "sha256": "d57e1fca0889e5eb2cdaa807b0ce1ea685f5e4fce93f7f844031c67509bba837"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/CommonUserdevLaunchHandler.java",
+      "bytes": 2746,
+      "sha256": "cdf28c2a26c6308f775764c8f8516f9655574be3eb370a6bbb1c16f771792411"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/ModValidator.java",
+      "bytes": 3905,
+      "sha256": "249e72283e3759731647d12ed0f48aa2fc715fc5e7f3e09cd2741958db4742a2"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/FMLLoader.java",
+      "bytes": 12917,
+      "sha256": "9a2e8f14570b0f554859d0f0456062d22a7feec5d1b9330de20740b8de777051"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/VersionInfo.java",
+      "bytes": 568,
+      "sha256": "f97abb1fa8804820ee117deda22adc36ae7bccb72533e2765fa0be397ea6cb8f"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/ModList.java",
+      "bytes": 9781,
+      "sha256": "9e1c5d2ab7abe9e81d5dcd61abd2053161e721d753d2adba19e439c06b25463e"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/ForgeVersion.java",
+      "bytes": 3308,
+      "sha256": "d34a2557687d0ca5b8851ba2bc9f2f7b18db21fed59047071ce2ba9aaa3e2d2f"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/MixinEnvironment-0.8.4.java",
+      "bytes": 57429,
+      "sha256": "7cbfe1be5eb52b6f93962df57b579e126f6dbba88818d468e4fa9ba682af885d"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/MixinConfig-0.8.4.java",
+      "bytes": 46748,
+      "sha256": "2fb4c593b0c68d7c60d438e19ffc23e8e16918a3dd5de296fa06155ff5015140"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/MixinServiceModLauncher-0.8.4.java",
+      "bytes": 10630,
+      "sha256": "5367c4c3db61516983f8629fc76e7fd17329a8bc8b5a7e9ba3094613e1657dc3"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/Invoker-0.8.4.java",
+      "bytes": 4773,
+      "sha256": "bf827356c094c2b2b5055d92ba6b15a2cfccf943ce6f66a6170938d9fa8ccd6b"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/Redirect-0.8.4.java",
+      "bytes": 18851,
+      "sha256": "1efe302a63f9f17c3b31efe2a0c29c52ce01e2772558fac5c0152b0703c3978b"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/JsonParser-2.8.0.java",
+      "bytes": 3163,
+      "sha256": "08f9564dd63a2debfe68ec47d7adcc7a48f0c1b33939475ec3dfcbd306a035c4"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/JsonParser-2.8.8.java",
+      "bytes": 3918,
+      "sha256": "d136c8dc4b4d094a383b38c749a18d3bc77dfa651a3a2149f26e25d16ead8aab"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/JsonObject-2.8.0.java",
+      "bytes": 6419,
+      "sha256": "02cbfc61ebb29186969102c2aa39786e27d1bf69eda859c32aa6187b2152ac08"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/JsonPrimitive-2.8.0.java",
+      "bytes": 9828,
+      "sha256": "b1c93625fba61770ca5613531d28ffd6a4b0a2aaf5ea7d22bba412268dc17e70"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/JsonElement-2.8.0.java",
+      "bytes": 11840,
+      "sha256": "2bd6bed6ae97ba4282c8eaceed5cff9cd973619d289db64bc64326b4d86f6a6b"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/HexFormat-java17.html",
+      "bytes": 82087,
+      "sha256": "4263a9ad7caaac03bb32ff787e17e33f42265c592e9724a58c75943cd17762da"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/Stream-java16.html",
+      "bytes": 155041,
+      "sha256": "1ce6346a2f001e5851c2d52fb61f8277d07387538ae88564db78025054ae04a4"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/fabric-loader-build.gradle",
+      "bytes": 10995,
+      "sha256": "9e22054c67c61389af3bc9a8357e9054fc81b5c46830a32d111162de99de661f"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/fabric-loader-gradle.properties",
+      "bytes": 414,
+      "sha256": "1f9da9b5ee7bfa3ff645bdb93cca8777020d7d2bb372456608f268c31a40e78d"
+    },
+    {
+      "path": "/tmp/minetex-1171-audit/inherited-selected-inputs.json",
+      "bytes": 13244,
+      "sha256": "4060f1a8742b5c718e6f47f0373548d24934a01dd0380461f949ebfbe46b26c8"
+    }
+  ],
+  "archive_selected_text_fetches": [
+    {
+      "manifest": {
+        "path": "/tmp/minetex-1171-audit/fmlcore-1_17_1-37_1_1-sources_jar-fetch.json",
+        "bytes": 1360,
+        "sha256": "0336b6e6498fb8ba2c0da51868f9864fa73410387e75e5c602d77e79c58c2e7a"
+      },
+      "url": "https://maven.minecraftforge.net/net/minecraftforge/fmlcore/1.17.1-37.1.1/fmlcore-1.17.1-37.1.1-sources.jar",
+      "selected": [
+        {
+          "name": "net/minecraftforge/fml/ModList.java",
+          "bytes": 9781,
+          "sha256": "9e1c5d2ab7abe9e81d5dcd61abd2053161e721d753d2adba19e439c06b25463e"
+        },
+        {
+          "name": "net/minecraftforge/fml/VersionChecker.java",
+          "bytes": 10908,
+          "sha256": "32df875412743a11cd06ee4e104efdf5470d512fb266b630aa78a892859f84b5"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "path": "/tmp/minetex-1171-audit/fmlloader-1_17_1-37_1_1-sources_jar-fetch.json",
+        "bytes": 3558,
+        "sha256": "6f23d85dedb2aca9389f8f5198631d09de0cbf9253baada3a263c828da138d4d"
+      },
+      "url": "https://maven.minecraftforge.net/net/minecraftforge/fmlloader/1.17.1-37.1.1/fmlloader-1.17.1-37.1.1-sources.jar",
+      "selected": [
+        {
+          "name": "net/minecraftforge/fml/loading/moddiscovery/ModValidator.java",
+          "bytes": 3905,
+          "sha256": "249e72283e3759731647d12ed0f48aa2fc715fc5e7f3e09cd2741958db4742a2"
+        },
+        {
+          "name": "net/minecraftforge/fml/loading/targets/CommonUserdevLaunchHandler.java",
+          "bytes": 2746,
+          "sha256": "cdf28c2a26c6308f775764c8f8516f9655574be3eb370a6bbb1c16f771792411"
+        },
+        {
+          "name": "net/minecraftforge/fml/loading/targets/CommonLaunchHandler.java",
+          "bytes": 3318,
+          "sha256": "40c5a2d913c0f65eb460b4c1546d9f356578a9e93e536b38c0a12b3745ed0c0a"
+        },
+        {
+          "name": "net/minecraftforge/fml/loading/targets/CommonDevLaunchHandler.java",
+          "bytes": 6036,
+          "sha256": "d57e1fca0889e5eb2cdaa807b0ce1ea685f5e4fce93f7f844031c67509bba837"
+        },
+        {
+          "name": "net/minecraftforge/fml/loading/FMLLoader.java",
+          "bytes": 12917,
+          "sha256": "9a2e8f14570b0f554859d0f0456062d22a7feec5d1b9330de20740b8de777051"
+        },
+        {
+          "name": "net/minecraftforge/fml/loading/VersionInfo.java",
+          "bytes": 568,
+          "sha256": "f97abb1fa8804820ee117deda22adc36ae7bccb72533e2765fa0be397ea6cb8f"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "path": "/tmp/minetex-1171-audit/forge-1_17_1-37_1_1-mdk_zip-fetch.json",
+        "bytes": 1814,
+        "sha256": "7acda7295a0e0a9170085aa26a1314d37b21874d136792e861a3ac36d3b4e7e6"
+      },
+      "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-mdk.zip",
+      "selected": [
+        {
+          "name": "build.gradle",
+          "bytes": 7893,
+          "sha256": "3159ff32b6152dab4aa890651291ca69ecfa638470dc3a896f4fbec57c43fef3"
+        },
+        {
+          "name": "README.txt",
+          "bytes": 2297,
+          "sha256": "686120e540eabd7d72b02e560c2969e41d38f28c190141f67b3b0d815a72fd21"
+        },
+        {
+          "name": "src/main/resources/META-INF/mods.toml",
+          "bytes": 4117,
+          "sha256": "31c5f591413a9db731098c1596d9513941d6ab3712a36378a6ff3edf76739a38"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "path": "/tmp/minetex-1171-audit/forge-1_17_1-37_1_1-sources_jar-fetch.json",
+        "bytes": 1042,
+        "sha256": "61b0bb0f2bd025d02e7c4244a2bcee2dd0b25e9216086372f2a5f54a008b71ac"
+      },
+      "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-sources.jar",
+      "selected": [
+        {
+          "name": "net/minecraftforge/versions/forge/ForgeVersion.java",
+          "bytes": 3308,
+          "sha256": "d34a2557687d0ca5b8851ba2bc9f2f7b18db21fed59047071ce2ba9aaa3e2d2f"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "path": "/tmp/minetex-1171-audit/forge-1_17_1-37_1_1-userdev_jar-fetch.json",
+        "bytes": 3137,
+        "sha256": "7ae058ad6ff9a9656784ef9d778f856cb20ef871bf0d9b3cfa992ec13d0d135e"
+      },
+      "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-userdev.jar",
+      "selected": [
+        {
+          "name": "config.json",
+          "bytes": 6852,
+          "sha256": "d974f2906f465759e44cad2fcda771bf7adfb6773dd6af91ea87f1c270027c12"
+        },
+        {
+          "name": "patches/net/minecraft/client/Minecraft.java.patch",
+          "bytes": 27779,
+          "sha256": "ade75cf425bbf6df55af8fc282a48b5ee4816c384ce5880391d139143f7e4b7e"
+        },
+        {
+          "name": "patches/net/minecraft/client/Options.java.patch",
+          "bytes": 2656,
+          "sha256": "a6ffbea7b8a8f5bf3d147af78af773dc2bba2ee0c1e5677f4493ac8d77c1af89"
+        },
+        {
+          "name": "patches/net/minecraft/client/gui/Gui.java.patch",
+          "bytes": 3023,
+          "sha256": "db47ab5221d2dc158f83548534f7008d9d7cc829351004e05f4791fa60eed524"
+        },
+        {
+          "name": "patches/net/minecraft/client/gui/screens/LoadingOverlay.java.patch",
+          "bytes": 1235,
+          "sha256": "563dcff8dbd373bbca6868cac427e0c331d6d965c206c3d076cef4a9e653a244"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "path": "/tmp/minetex-1171-audit/mcp_config-1_17_1-20210706_113038_zip-fetch.json",
+        "bytes": 1003,
+        "sha256": "79a6c82472d9c0c22923b8225fb5bd363e3f820687c9a226dbf47be32b69c670"
+      },
+      "url": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.17.1-20210706.113038/mcp_config-1.17.1-20210706.113038.zip",
+      "selected": [
+        {
+          "name": "config.json",
+          "bytes": 7322,
+          "sha256": "b575556708d1a1a35b95c9fba674f6ea507c282655f135814eac12b671db3ab6"
+        }
+      ]
+    }
+  ],
+  "leaf": {
+    "agent": "/root/audit1171_lifecycle",
+    "report": {
+      "path": "/tmp/minetex-1171-lifecycle/report.json",
+      "bytes": 14227,
+      "sha256": "066c5f7de7b4f18b25dd03ae1c5be8ff7866946ae344d865b16cae6dc852c3f0"
+    },
+    "excerpts": {
+      "path": "/tmp/minetex-1171-lifecycle/selected-api-excerpts.txt",
+      "bytes": 4046,
+      "sha256": "1b52a38f476c7cd08113e0d02082871735bfc812d43430fa805eff7c1e670e08"
+    }
+  },
+  "owner": {
+    "agent": "minetex-legacy-backport",
+    "runtime": "T3 Code / Codex / OpenAI",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high"
+  },
+  "decision_needed": "Approve shared ProductionProbe2localizedcompatibilitychanges and targetJava16/resources/privatecandidate; resolve GameVersion.getId actual ABI before client. Separate execution authorization still required; no implementation or cloud permission consumed by audit."
+}

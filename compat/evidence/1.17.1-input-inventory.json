@@ -1,0 +1,659 @@
+{
+  "status": "PASS_ACTUAL_FULL_REMOTE_SOURCE_AND_RECIPE_VECTOR",
+  "time_utc": "2026-10-31T06:11:58.088040+00:00",
+  "candidate": "1bd443d6d88ba9a63cc3d42bba87c73a6c5ae70e",
+  "remote_repository": "source mirror, no .git; actual bytes independently hashed",
+  "preparation_inventory_sha256": "9423e3cd36ef1dccc2b61c3f9dbc38b68b1a055d69c6d3609cfba50360cf61a3",
+  "current_expected_vector_sha256": "53ff860ca82022dfeaba20f3732bee95cbd4d035b9cd86d6bc793f3d7b98cbb7",
+  "actual_repository_inputs": {
+    "LICENSE": {
+      "bytes": 1069,
+      "sha256": "96904977960fa97e514f49fa23a2954b77b889222ec18022c3b3c6db4c069c89"
+    },
+    "build.gradle": {
+      "bytes": 800,
+      "sha256": "cc35a028a9be154e97da1669f0a1fa1ce1799c9e12abd690f29bd51281a95205"
+    },
+    "compat/classic/src/main/java/dev/minetex/client/FormulaFont.java": {
+      "bytes": 2239,
+      "sha256": "3e4ca2c073c1d2b1a7f719a8b03f3783f2cce60f73dec1ded81fbe2c3881b4b0"
+    },
+    "compat/classic/src/main/java/dev/minetex/client/FormulaGlyphs.java": {
+      "bytes": 2687,
+      "sha256": "e898f80faeb4ed08c950c5ba4eef9cc03f38fbcb39f6558283de6221d0caca10"
+    },
+    "compat/classic/src/main/java/dev/minetex/client/mixin/FontMixin.java": {
+      "bytes": 1151,
+      "sha256": "f6084c2e74abbf9b02f43c74837fced65a2e0890e16c9a2583f2f57eca9146a6"
+    },
+    "compat/mc1171-config/src/main/resources/minetex.mixins.json": {
+      "bytes": 254,
+      "sha256": "858fd756af0e0547550541293ffde4e14df329bda53dc8c775587fadc3b1053e"
+    },
+    "compat/mc1171-production-smoke/README.md": {
+      "bytes": 9058,
+      "sha256": "1cd77a2b87918b75799e574d6e6d52d6fedacb85a216990c0dae3e916638c187"
+    },
+    "compat/mc1171-production-smoke/src/main/resources/META-INF/mods.toml": {
+      "bytes": 649,
+      "sha256": "6eb1018c37ca351ab4c98b8fd7c957afa192787568e276ab8de0f78bcca06ce1"
+    },
+    "compat/mc1171-production-smoke/src/main/resources/minetex-production-smoke.mixins.json": {
+      "bytes": 328,
+      "sha256": "86615312e641ed107cc60699e89231c85f0bf3191079858e808284fc99a2c847"
+    },
+    "compat/mc1171-production-smoke/src/main/resources/minetex-production-target.json": {
+      "bytes": 56,
+      "sha256": "59a6fdfedcbe9111554abbaefa488495c0b553aa87a1f679cb40de04a465f1d6"
+    },
+    "compat/mc1171-production-smoke/tests/check-source.py": {
+      "bytes": 8102,
+      "sha256": "e440a17c9ee60d74bb10b1317e04c2556ef7b331befda4e34464a0c6ce8cbb7d"
+    },
+    "compat/mc1171-production-smoke/tests/test-production-probe.py": {
+      "bytes": 12668,
+      "sha256": "0100e390bef1afa225c01e4293951e3b699e7424db5ae6b8df85a3868f36adf0"
+    },
+    "compat/mc1171-smoke/src/main/resources/fabric.mod.json": {
+      "bytes": 310,
+      "sha256": "79d8fa39e7fa7d0d866ce638dfe65400713e1bcab731e0018b4aa88eb0704988"
+    },
+    "compat/mc1171-smoke/src/main/resources/minetex-smoke.mixins.json": {
+      "bytes": 276,
+      "sha256": "a4bf227200234cd93e89f0b396b6ac9829684a09a989928e4d046b2e30f51053"
+    },
+    "compat/mc1182-smoke/src/main/java/dev/minetex/smoke/SmokeMessages.java": {
+      "bytes": 4378,
+      "sha256": "adf88bc9e279c4f6367747684fb5c0303cf76b6c63627b1dbe89944ecb15b5e2"
+    },
+    "compat/mc1182-smoke/src/main/java/dev/minetex/smoke/SmokeOptions.java": {
+      "bytes": 1230,
+      "sha256": "a9dcd3c5ef0e98af4d3a6bf1c399b2afafd01d5f99a7fd8b93674dca9d5d72da"
+    },
+    "compat/mc1182-smoke/src/main/java/dev/minetex/smoke/SmokePagination.java": {
+      "bytes": 3054,
+      "sha256": "6dd381551d4dcc2e593df70f3d3a92f9ebd8cff597e2eee71aa8af0522edbdc0"
+    },
+    "compat/mc1182-smoke/src/main/java/dev/minetex/smoke/SmokeStyleLookup.java": {
+      "bytes": 3383,
+      "sha256": "a966ece755d3039caf2678159d4efc609817d7fd4b78cc80d3a2ab02c9da5ae8"
+    },
+    "compat/mc1182-smoke/src/main/java/dev/minetex/smoke/SmokeText.java": {
+      "bytes": 346,
+      "sha256": "b3b64f20d04caa5d74833a5be212011b44a394488e178e55c0fa8ef851a8c1fc"
+    },
+    "compat/mc1182-smoke/src/main/java/dev/minetex/smoke/mixin/DrawObserverMixin.java": {
+      "bytes": 2479,
+      "sha256": "a46e9332e66af87b2008cd1db5557682a46866808ae9eb29ebd9618e2ff6ae10"
+    },
+    "compat/mc1182-smoke/tests/test-bridges.py": {
+      "bytes": 11871,
+      "sha256": "0d4f9f9917b37f2eec8cfabedab8e1913e449589ab5467563eceae3625d98ec0"
+    },
+    "compat/mc1182/src/main/java/dev/minetex/client/FormulaGlyphInfo.java": {
+      "bytes": 537,
+      "sha256": "61e503cb910ebdff242e6e349245b5e8e5fdc52629ca1a9f6edbe64309a8231d"
+    },
+    "compat/mc1182/src/main/java/dev/minetex/client/FormulaText.java": {
+      "bytes": 1849,
+      "sha256": "378173c6eec9d0147531c93ad2d673e458710cdd88329cd679c8a85a71f389e5"
+    },
+    "compat/mc1182/src/main/java/dev/minetex/client/mixin/ChatComponentMixin.java": {
+      "bytes": 3094,
+      "sha256": "2094452ec33e0eda48ddba16f1ddf998b5118f0515836435c59bff0e3b79f38a"
+    },
+    "compat/mc1182/src/main/java/dev/minetex/client/mixin/GuiMessageMixin.java": {
+      "bytes": 861,
+      "sha256": "b3a923151c8307ee08f2d7108ff491543ea526a44fd1063b98b036be97807d22"
+    },
+    "compat/mc1182/tests/test-spacing.py": {
+      "bytes": 11259,
+      "sha256": "70a23723b068d44816673b3caba076a5e8ade31f3182b84430bdf07812ab0457"
+    },
+    "compat/mc119-smoke/src/main/java/dev/minetex/smoke/SmokeScreen.java": {
+      "bytes": 2140,
+      "sha256": "b55d460f1167db9d409738d9a969ff4154a65ed44b3b10d372d38b28088cd18f"
+    },
+    "compat/mc119-smoke/src/main/java/dev/minetex/smoke/mixin/ChatAccessor.java": {
+      "bytes": 584,
+      "sha256": "cc41452592e53428255d97011e978e205008eba9fcad331e2ee09c4c1708575b"
+    },
+    "compat/mc119-smoke/tests/README.md": {
+      "bytes": 1641,
+      "sha256": "99adcf4ad1d7b2cf9b0896831b92073da07db6c67bb2c93401e3a190ba1f7256"
+    },
+    "compat/mc119-smoke/tests/test-messages.py": {
+      "bytes": 13552,
+      "sha256": "43bcabc287eb78384404651f825d2dc3d43b9c0a219facf064404def24a6bb18"
+    },
+    "compat/mc119/tests/README.md": {
+      "bytes": 1386,
+      "sha256": "7f85ed3fdbcd5dd49c5853343350b5f3e9c83fd0dd27e1191fc3451bf1a2073e"
+    },
+    "compat/mc119/tests/test-spacing.py": {
+      "bytes": 11490,
+      "sha256": "aa0d9e01e6a91a4947dbe4abe846e9f4889330e7d3426ef871d18c5a2b61c8bc"
+    },
+    "compat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeAudio.java": {
+      "bytes": 354,
+      "sha256": "5e189a1725be4f404d77398085d13a6b1b2a4e0ab19dd1200180fdef7eb6ff27"
+    },
+    "compat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeVertexDraw.java": {
+      "bytes": 738,
+      "sha256": "04d2c52185e0e7ca62dd87c9fac25355aa86e79532be6c804c14aca63e595c17"
+    },
+    "compat/mc1192-smoke/src/main/java/dev/minetex/smoke/SmokeViewport.java": {
+      "bytes": 1773,
+      "sha256": "5305530c93e2df2222b1fe0e5902fb6517d157c96f69fc4b803ae23970b2a39c"
+    },
+    "compat/mc1192-smoke/tests/README.md": {
+      "bytes": 1151,
+      "sha256": "32a26d96b9d256c1e2c72b1bd1e4d94d43411e7b584f724c7863f0acaf2ad55b"
+    },
+    "compat/mc1192-smoke/tests/SmokeViewportProbe.java": {
+      "bytes": 2333,
+      "sha256": "e15897c434085234f76f1c7fe7e3ef9df8ce1ceac67d5690ffad5c232bfa3c19"
+    },
+    "compat/mc1194-smoke/src/main/java/dev/minetex/smoke/mixin/StartupMixin.java": {
+      "bytes": 1362,
+      "sha256": "bf4465014c8a3b2088060f35436514182ddc2a736e4beb0c181dfcc7f127e6e6"
+    },
+    "compat/mc1194-smoke/tests/test-startup.py": {
+      "bytes": 8066,
+      "sha256": "956445a4be6dc5de3657a98470b01c1e23499ff85512974fc5492f08ccbdc900"
+    },
+    "compat/mc1194/src/main/java/dev/minetex/client/FormulaTexture.java": {
+      "bytes": 1483,
+      "sha256": "2a0816b28edc238d7d7b0b3963bcc0bb72a6047922ed821e5e7f8c914a58a969"
+    },
+    "compat/mc1201-smoke/src/main/java/dev/minetex/smoke/SmokeStartup.java": {
+      "bytes": 379,
+      "sha256": "1745eaa8d5f6294fe3430b8a5454dea6a9504fe6458a6a5b343a0ee7259b0777"
+    },
+    "compat/mc1204-production-smoke/src/main/java/dev/minetex/smoke/mixin/SmokeClientMixin.java": {
+      "bytes": 1004,
+      "sha256": "ae21a65f05446c21bb13e351ffb77eaf1817c2c04c388b221b2834ea2c148783"
+    },
+    "compat/mc1204-production-smoke/src/main/java/dev/minetex/smoke/production/ProductionProbe.java": {
+      "bytes": 6898,
+      "sha256": "a0585b389e0ad3ebceadb163493a0951846f6dd62fb69f2fc0233eacae7e870e"
+    },
+    "compat/mc1204-production-smoke/src/main/java/dev/minetex/smoke/production/ProductionSmokeMod.java": {
+      "bytes": 351,
+      "sha256": "73a7785ab9d5a3c22983fe8b3931489d2123c7cd43c23060adab9ae0d7db64af"
+    },
+    "compat/mc1206-smoke/src/main/java/dev/minetex/smoke/SmokeGeometry.java": {
+      "bytes": 2646,
+      "sha256": "30548fe776fdea3761fa601e6c87e0d508fb1151fc55a5daacf2a39219cdbd81"
+    },
+    "compat/mc1214-smoke/src/main/java/dev/minetex/smoke/SmokePlatform.java": {
+      "bytes": 972,
+      "sha256": "7edfae733ec730155a48d8c5cebe7dca51fc9c154a2a11d24de500713cb3b1ee"
+    },
+    "compat/mc1215-smoke/src/main/java/dev/minetex/smoke/SmokeFont.java": {
+      "bytes": 607,
+      "sha256": "05af60eafe71580d148c994fa4e6f7948a971772497672ccc39caaecddc10775"
+    },
+    "compat/pre12111-smoke/src/main/java/dev/minetex/smoke/SmokeBounds.java": {
+      "bytes": 339,
+      "sha256": "b15c1dd85a2dd84e62126132f5c9b46acd859da2359c41a0b8999e0906921794"
+    },
+    "compat/pre12111-smoke/src/main/java/dev/minetex/smoke/SmokeHarness.java": {
+      "bytes": 16210,
+      "sha256": "311d83d721b56d5737de9155cb7bf9738db33acef96d9e7b7803324fb9638d31"
+    },
+    "compat/pre12111-smoke/src/main/java/dev/minetex/smoke/mixin/SmokeClientMixin.java": {
+      "bytes": 747,
+      "sha256": "b6e62e020a68f289e00a3d0caebcfc0a09bd05fc365e18eef2c30f47c159625c"
+    },
+    "compat/pre12111-smoke/tests/README.md": {
+      "bytes": 1236,
+      "sha256": "b7e7c03eabda1c2c41d97c4f8e16dac723fb4829a5b4f5e45655e4ee0e7c7a13"
+    },
+    "compat/pre12111-smoke/tests/SmokeBoundsNativeProbe.java": {
+      "bytes": 1770,
+      "sha256": "be877ef219fa0d97cf1dd6e2bd88b92f8f0d0f13a06d622ec602d52a36a8e61c"
+    },
+    "compat/versions.json": {
+      "bytes": 19343,
+      "sha256": "c4e696a0c079cb7e066a7b46a8403d2ae99589403f7ad9fe6beb42b978c9d3ba"
+    },
+    "core/build.gradle": {
+      "bytes": 635,
+      "sha256": "39538abd2b2219f867f38344cb822b62ade39789d57019e961dc72d8528065e6"
+    },
+    "core/src/main/java/dev/minetex/core/FormulaRenderer.java": {
+      "bytes": 9533,
+      "sha256": "df230517924e591818baa8dbd807e5bd2c7d3203c5c0d1f6a4c6e84ac767c663"
+    },
+    "core/src/main/java/dev/minetex/core/MathParser.java": {
+      "bytes": 3180,
+      "sha256": "c3b30ad0fb3fbb17b3db0bcfdc77a75297f08f1ed080b2e216928ca4be9f6388"
+    },
+    "core/src/test/java/dev/minetex/core/FormulaRendererTest.java": {
+      "bytes": 3012,
+      "sha256": "f09d197fbc0aa126897c8536097d76a45b31368d11023b6a0112cf0efb70a7bc"
+    },
+    "core/src/test/java/dev/minetex/core/MathParserTest.java": {
+      "bytes": 1793,
+      "sha256": "27118651cfacf98376f0d9cd1cac6778a678b70372195fe4a4b111b0a8e13e70"
+    },
+    "fabric/build.gradle": {
+      "bytes": 6420,
+      "sha256": "5de99d91baaa5e31c53d79b94316e1543f16804780c1464f1999480606ae5ed5"
+    },
+    "fabric/src/main/resources/fabric.mod.json": {
+      "bytes": 380,
+      "sha256": "58d71772655e3b4c1e7890839fae87e99b03265cf86a4e0e5570d3e5c38376c2"
+    },
+    "forge/build.gradle": {
+      "bytes": 7652,
+      "sha256": "c3e51cdbe5b53a49406155a7f036fdeac98db795009398cc261b63362cc48be8"
+    },
+    "forge/src/main/java/dev/minetex/forge/MineTeXForge.java": {
+      "bytes": 220,
+      "sha256": "f75645e52eb449cb3468a1a15e4accc3440e739031834c36f5d6520423387d05"
+    },
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-1.0.7/COPYING": {
+      "bytes": 15122,
+      "sha256": "df84246204e3c54cd24aebbc23714235f5fc41d754d53b65444a2afbf070130f"
+    },
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-1.0.7/LICENSE": {
+      "bytes": 2809,
+      "sha256": "55a1524c2889cd2e2cdc9c345090973798782923e0dc022cb7e55e0dc2ba6e2a"
+    },
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-cyrillic-1.0.7/COPYING": {
+      "bytes": 15122,
+      "sha256": "df84246204e3c54cd24aebbc23714235f5fc41d754d53b65444a2afbf070130f"
+    },
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-cyrillic-1.0.7/LICENSE": {
+      "bytes": 2492,
+      "sha256": "bc4446cb54fdc17bf39ad6183eb98412e304fa97a7606e8f52a7e0618327a6b8"
+    },
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-greek-1.0.7/COPYING": {
+      "bytes": 15122,
+      "sha256": "df84246204e3c54cd24aebbc23714235f5fc41d754d53b65444a2afbf070130f"
+    },
+    "forge/src/main/resources/META-INF/licenses/jlatexmath-font-greek-1.0.7/LICENSE": {
+      "bytes": 1561,
+      "sha256": "ee9d62bb7a1af24e102197a574c96dd6e76b37a147c575e3b035782658b57d8a"
+    },
+    "forge/src/main/resources/META-INF/mods.toml": {
+      "bytes": 469,
+      "sha256": "31de7302b1f9e4545dd57bc5c5d6917384f3aedaa43f70cd0bcb0bebfdcac4de"
+    },
+    "gradle.properties": {
+      "bytes": 142,
+      "sha256": "924f897e7159f387d4bc43a78be81780345481d3bf0953f1e35f0d3eac62e3b3"
+    },
+    "gradle/forge-native-chat-parity.gradle": {
+      "bytes": 18358,
+      "sha256": "e89cf0dc832143a0817747bb8e21be100aa25d8f1a258c6b28f743104153bf7b"
+    },
+    "gradle/forge-native-chat-parity.md": {
+      "bytes": 17315,
+      "sha256": "0d8348f40e06deadc06fb19d59717ccf6e5f130a22fa0c2c64db366009522d07"
+    },
+    "gradle/forge-production-smoke.gradle": {
+      "bytes": 2365,
+      "sha256": "d42732fdf489f3fd6b40cbf9446d469af9a79efcd2161288ef556ce3a90b1bc4"
+    },
+    "gradle/forge-refmap.gradle": {
+      "bytes": 2628,
+      "sha256": "16d9dd86f551fd441e390a73452970cd1dbfa34a8e08755890d21465cc8fe4fc"
+    },
+    "gradle/forge-srg.gradle": {
+      "bytes": 3378,
+      "sha256": "06691f036fa7ce9a8f1a0308309acbbc751e998874a2d86b5984dd6dc433f662"
+    },
+    "gradle/game-sources.gradle": {
+      "bytes": 1978,
+      "sha256": "285ea8309cc9aa44f5f2875cbfc902cdc756f04518602d664d1242a2302d7e39"
+    },
+    "gradle/resource-pack.gradle": {
+      "bytes": 3178,
+      "sha256": "ef7f9f29c4606c0c9412e97131138e6cc13fd9d09436f76a5ceb2f6c05c7dbde"
+    },
+    "gradle/targets.gradle": {
+      "bytes": 1642,
+      "sha256": "bacc48dd050c5bfa9846dbf6bccbf8319ed4ece0ed711facb014f8597d1a89bc"
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 47505,
+      "sha256": "7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d"
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 319,
+      "sha256": "0b34aceda8eb0e4e4902d9d17b818bda6c059c14016184f75e29c92493a11d2d"
+    },
+    "gradlew": {
+      "bytes": 8656,
+      "sha256": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59"
+    },
+    "gradlew.bat": {
+      "bytes": 2848,
+      "sha256": "d539676c48b596afda64c963ec8f7ee56c7b3fe7e3b81d1dbe2d1a1e3dd9e9f8"
+    },
+    "scripts/check-forge-preparation.py": {
+      "bytes": 1481,
+      "sha256": "ab013628322f542e1011d78df7744c745bef0c86a56b0de4aa4b42727b3ddb60"
+    },
+    "scripts/check-forge-srg-fixture.py": {
+      "bytes": 3278,
+      "sha256": "9821079d34017146c352910b11e9e95a62347b1769178d738f1f233b616055ff"
+    },
+    "scripts/check-forge-srg.py": {
+      "bytes": 5303,
+      "sha256": "948929e95c5a345de2771ffa011e601eafeb6309e0ed7e260cd527467a923803"
+    },
+    "scripts/forge_target.py": {
+      "bytes": 2573,
+      "sha256": "c8c722a67c330459cced84d37cf6cd08329800415cabc54d5a97c740219712de"
+    },
+    "scripts/install-forge-1204-client.py": {
+      "bytes": 5378,
+      "sha256": "2458017ad47a0ab1fa5e125d0a6bd7921fa5f876507ecb918d69ff6eef12d818"
+    },
+    "scripts/java/ForgeNativeChatParity.java": {
+      "bytes": 29082,
+      "sha256": "ad7d18c6d09c077aa996e249b74f5778d70d2bae07b2eb8860b352e325890ae2"
+    },
+    "scripts/test-forge-client-classpath.py": {
+      "bytes": 2818,
+      "sha256": "af049558e16ca2ff8821df6edd2728019801adabe5b21977262dfbe25cb1b769"
+    },
+    "scripts/test-forge-native-chat-parity.py": {
+      "bytes": 27002,
+      "sha256": "9713f8620e45d560f1a5651d36389fc8b2d5a7a34ce964a065ebe1e159666b3f"
+    },
+    "scripts/test-forge-preparation.py": {
+      "bytes": 3235,
+      "sha256": "9405909b819272c1bf6cf0f72e122db9b63bd2a61850461069895d66b9842dfd"
+    },
+    "scripts/test-forge-production-preflight.py": {
+      "bytes": 3044,
+      "sha256": "5f141497f778913a8022597ea6106a2fdcd756f0f166bc21f8e9467370e0d6c6"
+    },
+    "scripts/test-forge-refmap.py": {
+      "bytes": 4763,
+      "sha256": "c4f164d1410b58e97af16188c0c8156f6e628bcef701cdfa3d7617b9bd59b16a"
+    },
+    "scripts/test-forge-srg.py": {
+      "bytes": 7039,
+      "sha256": "75a8cfb2c55194c4be8715c2dda6fff4f96e2a9397159578548fc887e44c0825"
+    },
+    "scripts/test-forge-target.py": {
+      "bytes": 2922,
+      "sha256": "dae24c5423e48200b98ff8b63caa2bbf7d1437bfbcd1a0afd00a23eeeeb84432"
+    },
+    "scripts/test-native-client-routing.py": {
+      "bytes": 4117,
+      "sha256": "69f5c2628d838ca1ef66daf0b4395d97af91edab97ec652d055ed32d7bdb1891"
+    },
+    "scripts/test-resource-pack.py": {
+      "bytes": 4058,
+      "sha256": "97c4dc7c5da6bb5ba987b271e3a49de3dc9be1d77a20778c6f1d0b6686f6db27"
+    },
+    "scripts/test-smoke-overlays.py": {
+      "bytes": 2880,
+      "sha256": "c9dcb31c336533f126610a938eacc5364f79eab017d68a3d8f9b492480814879"
+    },
+    "scripts/verify-book-texture-cache.sh": {
+      "bytes": 2224,
+      "sha256": "b9a44e463726c00b71b1fe88c38c1b5fb7c5f1c7313ff553fed80dabbaad7193"
+    },
+    "scripts/verify-compilation.sh": {
+      "bytes": 4183,
+      "sha256": "93fd52006a693c578f123712456104891457bac74d7ed87061f0f407ed945593"
+    },
+    "scripts/verify-documents.sh": {
+      "bytes": 5329,
+      "sha256": "98201b5e287fd1d9fedb24e918ca404eb43256fd8dd7b659c756f41748763ed6"
+    },
+    "scripts/verify-forge-1204-client.py": {
+      "bytes": 11024,
+      "sha256": "ec938bf820f2918bdd2410fac7374c1b32992f361d297fdd85234373d6411dc5"
+    },
+    "scripts/verify-inline-books.sh": {
+      "bytes": 5213,
+      "sha256": "23a5de646736d7dff782e46b05a4e2aff6e9b8df35d5cca2cb19871cb942d5ce"
+    },
+    "scripts/verify-inline-signs.sh": {
+      "bytes": 4691,
+      "sha256": "e6e9edf420eefa1a01991c9638df7d2c9413e5dcd6e3560a454ae35933f1cefb"
+    },
+    "scripts/verify-sign-contracts.sh": {
+      "bytes": 717,
+      "sha256": "e9d22a09aa4640a6c34c02c580371ad9014f550b0756ebc531a44463f104724b"
+    },
+    "scripts/verify-sign-profiles.sh": {
+      "bytes": 4264,
+      "sha256": "ab31632557469506937d6d8d3a8d8d63579e94988974947564dc87c0b659ecb2"
+    },
+    "scripts/verify-sign-reload.sh": {
+      "bytes": 2819,
+      "sha256": "0d684919a2e81ba1807e9d5f4779324c795e1d107865477712bc89c1449b8370"
+    },
+    "scripts/verify-version.sh": {
+      "bytes": 7122,
+      "sha256": "89036162d16dd1a455cde799a05dbdd6088145a593ec8d53beef30ce4555c517"
+    },
+    "settings.gradle": {
+      "bytes": 495,
+      "sha256": "1672d79e640e9f5e6645b20157dbe7b9f5b52e2ee6b3b6b01269923f7623b215"
+    },
+    "versions.json": {
+      "bytes": 744,
+      "sha256": "5b5e1885a73398ce4a346ea36cdc8526ae35931b1a9fb5747767ffd7ffe8730c"
+    }
+  },
+  "repository_input_count": 110,
+  "actual_owned_recipes": {
+    "1.17.1-bytecode-audit.py": {
+      "bytes": 2370,
+      "sha256": "345d5abb9d7898f188a5b3970673f0b49875119a6cfcc3093c90a444050396d4"
+    },
+    "1.17.1-callback-audit.py": {
+      "bytes": 6535,
+      "sha256": "796e18811753066f643afd09fd7a39f0390bdef145aa62284526da3472d4795d"
+    },
+    "1.17.1-callback-export.py": {
+      "bytes": 8413,
+      "sha256": "937a245073d430524f2609674de507df5db48f28d3fe07e4d3106a3fa91bd265"
+    },
+    "1.17.1-callback-review/1.17.1-callback-export.py": {
+      "bytes": 8413,
+      "sha256": "937a245073d430524f2609674de507df5db48f28d3fe07e4d3106a3fa91bd265"
+    },
+    "1.17.1-fixture-reference-audit.py": {
+      "bytes": 2588,
+      "sha256": "0331445148cb56e5121f5700d487940b8b79e12eed3f5fd01db3ee05440d47c7"
+    },
+    "1.17.1-gui-caller-audit.py": {
+      "bytes": 2608,
+      "sha256": "d0b4d30773bfcf340b2c06a9ba45625a08863023fcec9f643ceeb9aa6b1ae475"
+    },
+    "1.17.1-id-forward-audit.py": {
+      "bytes": 2085,
+      "sha256": "6903ea23068402b4e3a38b37858d6d53466e9d7637fd13774725129174d2c768"
+    },
+    "1.17.1-initial-flow.py": {
+      "bytes": 2366,
+      "sha256": "8c7ce1c0136772410418679b5073f4653280a6d4892dd0c0bd5d48d1f1891b97"
+    },
+    "1.17.1-module-oracle.py": {
+      "bytes": 3402,
+      "sha256": "2b742d960cb2df5f5fd487f501c2115f57f9872e056ceebdbe5e5d7b0b4d795b"
+    },
+    "1.17.1-native-audit.py": {
+      "bytes": 4480,
+      "sha256": "dcdedb60eff2897cde2fe9aa6e4c293a72394f3926ca575f3efea1d5dc08a60e"
+    },
+    "1.17.1-platform-bytecode-audit.py": {
+      "bytes": 3732,
+      "sha256": "9cf789aefa6b423603ea85f182e97ad44e0b9ad3e5fa429e3495db548fde86b5"
+    },
+    "1.17.1-spacing-bytecode-audit.py": {
+      "bytes": 2795,
+      "sha256": "5f4f0b824eed26d3feebbc9a092bc4684b03822cbdbc2cf87a17284d715bd188"
+    },
+    "actual-bootstrap-probe.py": {
+      "bytes": 5010,
+      "sha256": "456e56eb8846e06e66b178523177010806df3338c99c57892097f525851e8d6f"
+    },
+    "baseline-ProductionProbe.java.txt": {
+      "bytes": 6715,
+      "sha256": "152cc9bb2154b8be1c73f0cccf15f5c6d84092829d308155e477a3d7c9285fa5"
+    },
+    "bridges-jdk16.py": {
+      "bytes": 11871,
+      "sha256": "389be74ddbe62dfe444fee435518e7d6d6bfd173d3bf3c5a367c20c8690b248c"
+    },
+    "cache-only.init.gradle": {
+      "bytes": 235,
+      "sha256": "f1283cc91883e818f244c85b63396fce205b90294f8a472976037fd3337e4268"
+    },
+    "capture-baseline.sh": {
+      "bytes": 2015,
+      "sha256": "e80e7ec126fd82a8d7bc67345d5fbbb2685b7c75bfa17ed1eeb6c4472a7c8c81"
+    },
+    "capture.init.gradle": {
+      "bytes": 1488,
+      "sha256": "16b2b8bcf8a1a7e31142a86fc789fb3ddb733356cb4b0416f2ed6fec2553c29e"
+    },
+    "captures/ActualBootstrapProbe.java": {
+      "bytes": 1943,
+      "sha256": "fecfebd0c9ce6c667ff42dedc604d169baebdfe6e0b5580bbde2e9741cfffa52"
+    },
+    "client-proof.sh": {
+      "bytes": 2837,
+      "sha256": "8db53014ce27f82fac64e925c9df3ff29034ae682c7d1550cd970e0b9c6ebf0e"
+    },
+    "export-proof.py": {
+      "bytes": 3885,
+      "sha256": "a03074b64b7c8a593188dfd347b4e3c86cb6629abab83731ac3ceb58c2cd4cec"
+    },
+    "final-captures.sh": {
+      "bytes": 3185,
+      "sha256": "1b36e1d3627b1290857f9e35032456536716c56069c53c5bf223d42b5356dc3c"
+    },
+    "final-inventory.py": {
+      "bytes": 1867,
+      "sha256": "fde78ad5a9008fa24759120826d82936f8359a546cff5eb994a7a0f362a73d2b"
+    },
+    "final-refresh.sh": {
+      "bytes": 1325,
+      "sha256": "7d4453f80f5838eeb8072d5e98d4c0f0239f139212fcbef6402e45f5313e6eef"
+    },
+    "identity-only.py": {
+      "bytes": 4449,
+      "sha256": "5d9a77c778552f93304390a1b2d8fa57dcc14ffe0c05eadf3ec63f2420f38680"
+    },
+    "inspect-module.gradle": {
+      "bytes": 3297,
+      "sha256": "c0edee19432318aa1d9aa94f6da7607b3fdf5349d8afa63ea49de709869437ee"
+    },
+    "metadata-offline.init.gradle": {
+      "bytes": 219,
+      "sha256": "0501554fd8511d88cd2c3a88189a26d3e26e52c8a7c57e4982a211a36b71107d"
+    },
+    "metadata-warm-refresh.sh": {
+      "bytes": 3133,
+      "sha256": "cec98c16b307d1c1f3540a46b0e02a7a427b2c62ec2dd272005cf7646f8d5110"
+    },
+    "named-retry.sh": {
+      "bytes": 2373,
+      "sha256": "88ba1f21a13eb40811584619967680a510da90e6a7394e9010ee77e1caca4d6b"
+    },
+    "native-preclient.sh": {
+      "bytes": 2574,
+      "sha256": "4774237b1d2991a30b938cf71f947351c2ffd327d1bcdea6fdc45891b9aafbcf"
+    },
+    "preclient-check.py": {
+      "bytes": 4293,
+      "sha256": "04881cf325e7808b297fc5366c730319e871b413c68aac57b1770dd120d52010"
+    },
+    "prepare-prelaunch-git-assumption-red.py": {
+      "bytes": 10363,
+      "sha256": "3305fef962362bc58d20e2ca407264ca891bf9f675a4ef30145cadae4adcea4e"
+    },
+    "prepare.py": {
+      "bytes": 10368,
+      "sha256": "ca421fcc2062f5a0c1865121a8ed4d08f4f1c0c6f7c95d7a8b06f705a3351551"
+    },
+    "probe-jdk16-gson280.py": {
+      "bytes": 12837,
+      "sha256": "8ff0c3ab8f5ce6563dd51099d5427d3db2ac60d1ab5099e60876bd27edcd802c"
+    },
+    "regression-118-production.sh": {
+      "bytes": 3228,
+      "sha256": "a07746b932bc930e4e09ad4f3253cde1d23ce4199224d1d99841253018a71a06"
+    },
+    "remaining-probes.sh": {
+      "bytes": 782,
+      "sha256": "90f85163881c79ea490a1b6a99902c8ede7095d76a752fc8f47b05fba70abfef"
+    },
+    "resolved-height.py": {
+      "bytes": 6048,
+      "sha256": "bc055fce48eea6fc5f16a7112739c1a2c79d65874d8977434010bc34af380266"
+    },
+    "resolver-appendix.py": {
+      "bytes": 2174,
+      "sha256": "7fa4c50289aa8690b154268087622d5a5064b107ee29843f255a607deb7b5210"
+    },
+    "resolver-two-bodies.py": {
+      "bytes": 1637,
+      "sha256": "3a2a20d96dcdf93821d42dd8f2226dfafb9d957221076de2b92acd4cf9bf4e45"
+    },
+    "runtime-probes.sh": {
+      "bytes": 4130,
+      "sha256": "5fe9550e03c78bb17901e5ed042bf066700de951861e60bee005b613baf92ec4"
+    },
+    "spacing-jdk16.py": {
+      "bytes": 11259,
+      "sha256": "ad53be8707a6389d49b6a09fd76a567ddde83bb78c57515fd1e05a86d47a5038"
+    },
+    "startup-jdk16.py": {
+      "bytes": 8066,
+      "sha256": "e117aadbad2fdabd54eb44c2d385f1f98380efd0b930b083dc327cf0321b36f1"
+    },
+    "warm-fixtures-cacheonly-red.sh": {
+      "bytes": 3570,
+      "sha256": "b7f5b4605de9e1e0b048a8d9bafa82d2b0c6b69858fabafcd7d5fac2c8215198"
+    },
+    "warm-fixtures-offline-metadata.sh": {
+      "bytes": 3582,
+      "sha256": "d6b555a0354fe6be0a6715bc6a0d0ea53ed6e0d7a59d16fbdcfcf10508fa5bd2"
+    },
+    "warm-fixtures.sh": {
+      "bytes": 3570,
+      "sha256": "b7f5b4605de9e1e0b048a8d9bafa82d2b0c6b69858fabafcd7d5fac2c8215198"
+    }
+  },
+  "recipe_count": 45,
+  "approved_after_preparation_delta": {
+    "launcher": {
+      "approved_commit": "289b64c49d9389b8eeae696f67496b31500873e7",
+      "tree": "b1f6dea8cd415f8be4316490087af611d6c4c200",
+      "final_file_sha256": {
+        "forge/build.gradle": "c3e51cdbe5b53a49406155a7f036fdeac98db795009398cc261b63362cc48be8",
+        "compat/mc1171-production-smoke/tests/check-source.py": "6e7d2a1249834e12e89bf4e4dfbd352c1ecd0cad5aa9b89acbb37f3bf748320a"
+      },
+      "scope": "Exact1171 publicclientexport and explicitownedsourcecheckflag; no Java/resources changed"
+    },
+    "fixture_metadata": {
+      "approved_by_parent": "Exact target Fabric development fixture depends.java >=16 only; focused checker and phase docs",
+      "source_commit": "1bd443d6d88ba9a63cc3d42bba87c73a6c5ae70e",
+      "tree": "af36366d960d234db6e66fd7a98b1fce19e40911",
+      "earlier_production_source": "289b64c49d9389b8eeae696f67496b31500873e7",
+      "changed_files": {
+        "compat/mc1171-smoke/src/main/resources/fabric.mod.json": "79d8fa39e7fa7d0d866ce638dfe65400713e1bcab731e0018b4aa88eb0704988",
+        "compat/mc1171-production-smoke/tests/check-source.py": "e440a17c9ee60d74bb10b1317e04c2556ef7b331befda4e34464a0c6ce8cbb7d",
+        "compat/mc1171-production-smoke/README.md": "1cd77a2b87918b75799e574d6e6d52d6fedacb85a216990c0dae3e916638c187"
+      },
+      "production_launch_policy": "Reuse ONLY if mainSRG and productionfixture bytes match earlier loadedproof/oracles; never claim post-fix production launch"
+    }
+  },
+  "all_other_source_bytes_unchanged": true,
+  "client_stage": "PRECLIENT"
+}

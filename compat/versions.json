@@ -738,5 +738,60 @@
     "forge_srg": true,
     "smoke_platform": null,
     "forge_installer_sha1": "7dadd12a1654d801fe1d3ad810b3a9f8228a7e57"
+  },
+  "1.17.1": {
+    "forge": "1.17.1-37.1.1",
+    "forge_loader": 37,
+    "java": 16,
+    "source_set": [
+      "compat/classic",
+      "compat/mc1214",
+      "compat/mc1206",
+      "compat/mc1204",
+      "compat/mc1194",
+      "compat/mc1192",
+      "compat/mc119",
+      "compat/mc1182",
+      "compat/mc1171-config"
+    ],
+    "smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke",
+      "compat/mc1206-smoke",
+      "compat/mc1204-smoke",
+      "compat/mc1201-smoke",
+      "compat/mc1194-smoke",
+      "compat/mc1193-smoke",
+      "compat/mc1192-smoke",
+      "compat/mc119-smoke",
+      "compat/mc1182-smoke",
+      "compat/mc1171-smoke"
+    ],
+    "production_smoke_set": [
+      "compat/pre12111-smoke",
+      "compat/mc1215-smoke",
+      "compat/mc1214-smoke",
+      "compat/mc1206-smoke",
+      "compat/mc1204-smoke",
+      "compat/mc1201-smoke",
+      "compat/mc1204-production-smoke",
+      "compat/mc1201-production-smoke",
+      "compat/mc1194-smoke",
+      "compat/mc1193-smoke",
+      "compat/mc1192-smoke",
+      "compat/mc119-smoke",
+      "compat/mc119-production-smoke",
+      "compat/mc1182-smoke",
+      "compat/mc1182-production-smoke",
+      "compat/mc1181-production-smoke",
+      "compat/mc118-production-smoke",
+      "compat/mc1171-smoke",
+      "compat/mc1171-production-smoke"
+    ],
+    "remap": true,
+    "forge_srg": true,
+    "smoke_platform": null,
+    "forge_installer_sha1": "356db842e0f316d37f566dfa8e0742230c36b094"
   }
 }
