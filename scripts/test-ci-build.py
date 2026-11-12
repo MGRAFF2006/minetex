@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Exercise retry policy with an isolated Gradle stub; no network or builds."""
+from pathlib import Path
+import os
+import subprocess
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).with_name('ci-build.sh').resolve()
+FORGE = 'net.minecraftforge.mcmaven.impl.util.Task$DependencyException: Failed to execute task `listLibraries`'
+NETWORK = 'Caused by: java.net.http.HttpTimeoutException: request timed out'
+
+
+class BuildRetryTests(unittest.TestCase):
+    def run_build(self, failures, message):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            gradle = root / 'gradlew'
+            gradle.write_text('''#!/usr/bin/env bash
+set -euo pipefail
+count=0
+if [ -f count ]; then read -r count < count; fi
+count=$((count + 1))
+echo "$count" > count
+printf '%s\\n' "$*" > args
+if [ "$count" -le "$FAILURES" ]; then
+  printf '%s\\n' "$MESSAGE"
+  exit 17
+fi
+''')
+            gradle.chmod(0o755)
+            sleep = root / 'sleep'
+            sleep.write_text('#!/bin/sh\nexit 0\n')
+            sleep.chmod(0o755)
+            result = subprocess.run(
+                ['bash', str(SCRIPT), 'build', '-Pminecraft_version=26.1.2', '--no-daemon'],
+                cwd=root, env={**os.environ, 'PATH': f'{root}:{os.environ["PATH"]}',
+                               'FAILURES': str(failures), 'MESSAGE': message},
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual((root / 'args').read_text().strip(),
+                             'build -Pminecraft_version=26.1.2 --no-daemon')
+            return result, int((root / 'count').read_text())
+
+    def test_success_runs_once(self):
+        result, count = self.run_build(0, '')
+        self.assertEqual((result.returncode, count), (0, 1))
+
+    def test_download_errors_can_recover(self):
+        for task in ['listLibraries', 'extractServer', 'download[26.1.2][server]']:
+            for cause in [NETWORK, 'Caused by: java.net.SocketException: Connection reset',
+                          'Caused by: java.io.IOException: Received RST_STREAM: Protocol error']:
+                with self.subTest(task=task, cause=cause):
+                    result, count = self.run_build(2, FORGE.replace('listLibraries', task) + '\n' + cause)
+                    self.assertEqual((result.returncode, count), (0, 3))
+
+    def test_exhausted_download_failure_preserves_status(self):
+        result, count = self.run_build(5, FORGE + '\n' + NETWORK)
+        self.assertEqual((result.returncode, count), (17, 3))
+
+    def test_other_failures_do_not_retry(self):
+        for message in ['Compilation failed', NETWORK, FORGE,
+                        FORGE.replace('listLibraries', 'decompile') + '\n' + NETWORK,
+                        FORGE + '\nCaused by: java.lang.OutOfMemoryError: Java heap space']:
+            with self.subTest(message=message):
+                result, count = self.run_build(5, message)
+                self.assertEqual((result.returncode, count), (17, 1))
+
+
+if __name__ == '__main__':
+    unittest.main()
