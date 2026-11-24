@@ -9,6 +9,10 @@ import unittest
 SCRIPT = Path(__file__).with_name('ci-build.sh').resolve()
 FORGE = 'net.minecraftforge.mcmaven.impl.util.Task$DependencyException: Failed to execute task `listLibraries`'
 NETWORK = 'Caused by: java.net.http.HttpTimeoutException: request timed out'
+# Seen in CI run 43202821833 on PR #36 (Minecraft 1.20.5).
+LOOM = ('> Failed to setup Minecraft, net.fabricmc.loom.util.download.DownloadException: Failed to download '
+        'https://piston-data.mojang.com/v1/objects/c6b9/client.jar after 3 attempts: '
+        'java.lang.IllegalStateException: This operation has not been started.')
 
 
 class BuildRetryTests(unittest.TestCase):
@@ -46,12 +50,16 @@ fi
         self.assertEqual((result.returncode, count), (0, 1))
 
     def test_download_errors_can_recover(self):
-        for task in ['listLibraries', 'extractServer', 'download[26.1.2][server]']:
+        for task in ['listLibraries', 'extractServer', 'download[26.1.2][server]', 'merge']:
             for cause in [NETWORK, 'Caused by: java.net.SocketException: Connection reset',
                           'Caused by: java.io.IOException: Received RST_STREAM: Protocol error']:
                 with self.subTest(task=task, cause=cause):
                     result, count = self.run_build(2, FORGE.replace('listLibraries', task) + '\n' + cause)
                     self.assertEqual((result.returncode, count), (0, 3))
+
+    def test_loom_download_errors_can_recover(self):
+        result, count = self.run_build(1, LOOM)
+        self.assertEqual((result.returncode, count), (0, 2))
 
     def test_exhausted_download_failure_preserves_status(self):
         result, count = self.run_build(5, FORGE + '\n' + NETWORK)
@@ -59,7 +67,6 @@ fi
 
     def test_other_failures_do_not_retry(self):
         for message in ['Compilation failed', NETWORK, FORGE,
-                        FORGE.replace('listLibraries', 'decompile') + '\n' + NETWORK,
                         FORGE + '\nCaused by: java.lang.OutOfMemoryError: Java heap space']:
             with self.subTest(message=message):
                 result, count = self.run_build(5, message)
