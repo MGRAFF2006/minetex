@@ -12,7 +12,8 @@ NETWORK = 'Caused by: java.net.http.HttpTimeoutException: request timed out'
 # Seen in CI run 43202821833 on PR #36 (Minecraft 1.20.5).
 LOOM = ('> Failed to setup Minecraft, net.fabricmc.loom.util.download.DownloadException: Failed to download '
         'https://piston-data.mojang.com/v1/objects/c6b9/client.jar after 3 attempts: '
-        'java.lang.IllegalStateException: This operation has not been started.')
+        'java.lang.IllegalStateException: This operation (Download Minecraft jars - Download Minecraft jars) '
+        'has not been started.')
 
 
 class BuildRetryTests(unittest.TestCase):
@@ -61,8 +62,15 @@ fi
                     self.assertEqual((result.returncode, count), (0, 3))
 
     def test_loom_download_errors_can_recover(self):
-        result, count = self.run_build(1, LOOM)
-        self.assertEqual((result.returncode, count), (0, 2))
+        prefix = LOOM.split(' after 3 attempts: ')[0] + ' after 3 attempts: '
+        for message in [LOOM,
+                        prefix + 'java.net.SocketException: Connection reset',
+                        prefix + 'java.net.http.HttpConnectTimeoutException: HTTP connect timed out',
+                        prefix + 'net.fabricmc.loom.util.download.DownloadException: '
+                                 'HTTP request returned unsuccessful status (503)']:
+            with self.subTest(message=message):
+                result, count = self.run_build(1, message)
+                self.assertEqual((result.returncode, count), (0, 2))
 
     def test_permanent_loom_failures_do_not_retry(self):
         # Messages as built by Loom 1.19.3 DownloadBuilder/Download.
@@ -73,7 +81,10 @@ fi
                 prefix + f'Failed to download {url} after 3 attempts: javax.net.ssl.SSLHandshakeException: '
                          'PKIX path building failed Check the trust certificates in the JDK running Gradle',
                 prefix + f'Failed to download {url} after 3 attempts: net.fabricmc.loom.util.download.'
-                         'DownloadException: HTTP request returned unsuccessful status (403)']:
+                         'DownloadException: HTTP request returned unsuccessful status (403)',
+                # A file where Loom's cache directory belongs fails before any request.
+                prefix + f'Failed to download {url} after 3 attempts: java.nio.file.FileAlreadyExistsException: '
+                         '/home/runner/.gradle/caches/fabric-loom/26.2']:
             with self.subTest(message=message):
                 result, count = self.run_build(5, message)
                 self.assertEqual((result.returncode, count), (17, 1))

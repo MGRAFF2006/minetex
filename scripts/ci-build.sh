@@ -22,12 +22,15 @@ forge_network_failure() {
   ' "$log"
 }
 
-# Fabric Loom reports "after N attempts" only once its own retries ran out.
-# It never retries HTTP 404; certificate failures and other 4xx statuses are
-# not transient either.
+# Fabric Loom reports "after N attempts: <root cause>" once its own retries
+# ran out (it never retries HTTP 404). The same wording also wraps local
+# file-system and certificate errors, so allow only network root causes, HTTP
+# 5xx, and the progress-state error observed in CI run 43202821833.
 loom_download_failure() {
-  grep -E 'net\.fabricmc\.loom\.util\.download\.DownloadException: Failed to download [^ ]+ after [0-9]+ attempts: ' "$log" |
-    grep -Ev 'Check the trust certificates|unsuccessful status ?\(4[0-9]{2}\)' >/dev/null
+  local network='java\.net\.http\.Http(Connect)?TimeoutException|java\.net\.(ConnectException|SocketException|SocketTimeoutException|UnknownHostException)|java\.io\.IOException: (Connection reset|Received RST_STREAM)'
+  local status='net\.fabricmc\.loom\.util\.download\.DownloadException: HTTP request.* unsuccessful status ?\(5[0-9]{2}\)'
+  local progress='java\.lang\.IllegalStateException: This operation \(Download .*\) has not been started'
+  grep -Eq "net\.fabricmc\.loom\.util\.download\.DownloadException: Failed to download [^ ]+ after [0-9]+ attempts: ($network|$status|$progress)" "$log"
 }
 
 # True when Gradle failed while downloading the Minecraft toolchain inputs,
