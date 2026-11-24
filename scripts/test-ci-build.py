@@ -53,7 +53,9 @@ fi
     def test_download_errors_can_recover(self):
         for task in ['listLibraries', 'extractServer', 'download[26.1.2][server]', 'merge']:
             for cause in [NETWORK, 'Caused by: java.net.SocketException: Connection reset',
-                          'Caused by: java.io.IOException: Received RST_STREAM: Protocol error']:
+                          'Caused by: java.io.IOException: Received RST_STREAM: Protocol error',
+                          # Mojang server.jar in CI run 45394047396 (1.21).
+                          'Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out']:
                 with self.subTest(task=task, cause=cause):
                     result, count = self.run_build(2, FORGE.replace('listLibraries', task) + '\n' + cause)
                     self.assertEqual((result.returncode, count), (0, 3))

@@ -14,7 +14,7 @@ forge_network_failure() {
   awk '
     index($0, "net.minecraftforge.mcmaven.impl.util.Task$DependencyException: Failed to execute task `") { chain = 1; next }
     chain && /^Caused by: / {
-      if ($0 ~ /^Caused by: (java\.net\.http\.HttpTimeoutException: request timed out|java\.(io\.IOException|net\.SocketException): (Connection reset|Received RST_STREAM: Protocol error))/) found = 1
+      if ($0 ~ /^Caused by: (java\.net\.http\.HttpTimeoutException: request timed out|java\.net\.http\.HttpConnectTimeoutException|java\.net\.ConnectException|java\.(io\.IOException|net\.SocketException): (Connection reset|Received RST_STREAM: Protocol error))/) found = 1
       next
     }
     chain && /^[[:space:]]/ { next }
