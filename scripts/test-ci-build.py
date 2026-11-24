@@ -52,7 +52,10 @@ fi
     def test_download_errors_can_recover(self):
         for task in ['listLibraries', 'extractServer', 'download[26.1.2][server]', 'merge']:
             for cause in [NETWORK, 'Caused by: java.net.SocketException: Connection reset',
-                          'Caused by: java.io.IOException: Received RST_STREAM: Protocol error']:
+                          'Caused by: java.io.IOException: Received RST_STREAM: Protocol error',
+                          # Corrupted JDK 8 archive in CI run 45387035235 (26.1.1, 26.2).
+                          'Caused by: net.minecraftforge.java_provisioner.api.JavaProvisionerException: '
+                          'Failed to provision Disco download: OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz']:
                 with self.subTest(task=task, cause=cause):
                     result, count = self.run_build(2, FORGE.replace('listLibraries', task) + '\n' + cause)
                     self.assertEqual((result.returncode, count), (0, 3))
@@ -60,6 +63,32 @@ fi
     def test_loom_download_errors_can_recover(self):
         result, count = self.run_build(1, LOOM)
         self.assertEqual((result.returncode, count), (0, 2))
+
+    def test_permanent_loom_failures_do_not_retry(self):
+        # Messages as built by Loom 1.19.3 DownloadBuilder/Download.
+        prefix = '> Failed to setup Minecraft, net.fabricmc.loom.util.download.DownloadException: '
+        url = 'https://piston-data.mojang.com/v1/objects/c6b9/client.jar'
+        for message in [
+                prefix + f'HTTP request to ({url}) returned unsuccessful status(404)',
+                prefix + f'Failed to download {url} after 3 attempts: javax.net.ssl.SSLHandshakeException: '
+                         'PKIX path building failed Check the trust certificates in the JDK running Gradle',
+                prefix + f'Failed to download {url} after 3 attempts: net.fabricmc.loom.util.download.'
+                         'DownloadException: HTTP request returned unsuccessful status (403)']:
+            with self.subTest(message=message):
+                result, count = self.run_build(5, message)
+                self.assertEqual((result.returncode, count), (17, 1))
+
+    def test_unrelated_network_error_does_not_make_forge_failure_retryable(self):
+        message = '\n'.join([
+            'Exception in thread "main" ' + FORGE.replace('listLibraries', 'modifyAccess'),
+            '\tat net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:136)',
+            'Caused by: java.lang.IllegalArgumentException: Invalid access transformer line 3',
+            '\t... 14 more',
+            '> Task :fabric:compileJava',
+            'java.net.SocketException: Connection reset',
+            'Caused by: java.net.SocketException: Connection reset'])
+        result, count = self.run_build(5, message)
+        self.assertEqual((result.returncode, count), (17, 1))
 
     def test_exhausted_download_failure_preserves_status(self):
         result, count = self.run_build(5, FORGE + '\n' + NETWORK)
