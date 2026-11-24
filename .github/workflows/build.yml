@@ -19,6 +19,7 @@ jobs:
           distribution: temurin
           java-version: '25'
       - run: python3 scripts/test-resource-pack.py
+      - run: python3 scripts/test-ci-build.py
 
   versions:
     runs-on: ubuntu-latest
@@ -72,7 +73,7 @@ jobs:
             .ci-target
       # Forge's java-provisioner checks JDK<major> variables before Disco.
       - run: echo "JDK8=${JAVA_HOME_8_X64:?setup-java did not install JDK 8}" >> "$GITHUB_ENV"
-      - run: ./gradlew build -Pminecraft_version="$MINECRAFT_VERSION" --no-daemon --max-workers=1
+      - run: bash scripts/ci-build.sh build -Pminecraft_version="$MINECRAFT_VERSION" --no-daemon --max-workers=1
       - run: python3 scripts/check-forge-preparation.py "$MINECRAFT_VERSION"
       - uses: actions/upload-artifact@v7.0.2
         with:
