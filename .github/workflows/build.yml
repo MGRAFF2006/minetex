@@ -57,7 +57,12 @@ jobs:
       - uses: actions/setup-java@v6.1.0
         with:
           distribution: temurin
-          java-version: '25'
+          # Forge's preparation needs a JDK 8 (modifyAccess). ubuntu-latest
+          # (26.04) ships none, and Forge's own Disco download of it can fail
+          # checksum verification and stay cached. The last version is default.
+          java-version: |
+            8
+            25
           cache: gradle
           cache-dependency-path: |
             **/*.gradle*
@@ -65,6 +70,8 @@ jobs:
             versions.json
             compat/versions.json
             .ci-target
+      # Forge's java-provisioner checks JDK<major> variables before Disco.
+      - run: echo "JDK8=${JAVA_HOME_8_X64:?setup-java did not install JDK 8}" >> "$GITHUB_ENV"
       - run: ./gradlew build -Pminecraft_version="$MINECRAFT_VERSION" --no-daemon --max-workers=1
       - run: python3 scripts/check-forge-preparation.py "$MINECRAFT_VERSION"
       - uses: actions/upload-artifact@v7.0.2
