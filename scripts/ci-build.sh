@@ -6,14 +6,15 @@ trap 'rm -f "$log"' EXIT
 
 # Forge's preparation process can need the network in any of its tasks
 # (download, listLibraries, extractServer, merge, ...), so require a network
-# cause inside the same exception chain as the task failure (a failed JDK
-# download, e.g. a corrupted archive, counts). A chain is the
+# cause inside the same exception chain as the task failure. JDK provisioning
+# failures are excluded: Disco keeps a rejected archive cached, so a rerun
+# cannot recover (CI provides JDK 8 instead, PR #37). A chain is the
 # exception line followed by indented frames/message lines and "Caused by:".
 forge_network_failure() {
   awk '
     index($0, "net.minecraftforge.mcmaven.impl.util.Task$DependencyException: Failed to execute task `") { chain = 1; next }
     chain && /^Caused by: / {
-      if ($0 ~ /^Caused by: (java\.net\.http\.HttpTimeoutException: request timed out|java\.(io\.IOException|net\.SocketException): (Connection reset|Received RST_STREAM: Protocol error)|net\.minecraftforge\.java_provisioner\.api\.JavaProvisionerException: Failed to provision Disco download: )/) found = 1
+      if ($0 ~ /^Caused by: (java\.net\.http\.HttpTimeoutException: request timed out|java\.(io\.IOException|net\.SocketException): (Connection reset|Received RST_STREAM: Protocol error))/) found = 1
       next
     }
     chain && /^[[:space:]]/ { next }

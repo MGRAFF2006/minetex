@@ -53,10 +53,7 @@ fi
     def test_download_errors_can_recover(self):
         for task in ['listLibraries', 'extractServer', 'download[26.1.2][server]', 'merge']:
             for cause in [NETWORK, 'Caused by: java.net.SocketException: Connection reset',
-                          'Caused by: java.io.IOException: Received RST_STREAM: Protocol error',
-                          # Corrupted JDK 8 archive in CI run 45387035235 (26.1.1, 26.2).
-                          'Caused by: net.minecraftforge.java_provisioner.api.JavaProvisionerException: '
-                          'Failed to provision Disco download: OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz']:
+                          'Caused by: java.io.IOException: Received RST_STREAM: Protocol error']:
                 with self.subTest(task=task, cause=cause):
                     result, count = self.run_build(2, FORGE.replace('listLibraries', task) + '\n' + cause)
                     self.assertEqual((result.returncode, count), (0, 3))
@@ -106,7 +103,11 @@ fi
         self.assertEqual((result.returncode, count), (17, 3))
 
     def test_other_failures_do_not_retry(self):
-        for message in ['Compilation failed', NETWORK, FORGE,
+        # A rejected JDK archive stays in Disco's cache, so reruns fail the same way
+        # (CI run 45391238692, 26.1.1).
+        jdk = (FORGE.replace('listLibraries', 'modifyAccess') + '\nCaused by: net.minecraftforge.java_provisioner.api.'
+               'JavaProvisionerException: Failed to provision Disco download: OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz')
+        for message in ['Compilation failed', NETWORK, FORGE, jdk,
                         FORGE + '\nCaused by: java.lang.OutOfMemoryError: Java heap space']:
             with self.subTest(message=message):
                 result, count = self.run_build(5, message)
