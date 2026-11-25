@@ -17,16 +17,37 @@ spec = importlib.util.spec_from_file_location('ci_matrix', SCRIPT)
 matrix = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(matrix)
 
+# The repository catalog: tests on it check properties, never exact versions,
+# so adding or removing targets keeps them valid.
 CATALOG = matrix.load_catalog(lambda p: (ROOT / p).read_text() if (ROOT / p).exists() else None)
-REPRESENTATIVES = ['26.3', '26.2', '1.21.11', '1.21.10', '1.21.8', '1.21.5', '1.21.4', '1.21.1',
-                   '1.20.6', '1.20.4', '1.19.4', '1.19.2', '1.19', '1.18.2', '1.17.1']
+REPRESENTATIVES = [v for v in CATALOG if v in matrix.representatives(CATALOG)]
+
+# A small synthetic catalog for exact expectations.
+SYNTHETIC = {
+    '3': {'source_set': ['common', 'latest'], 'forge': 'f3', 'java': 25},
+    '2': {'source_set': ['common'], 'forge': 'f2', 'java': 25},
+    '1.1': {'source_set': ['classic', 'mid/'], 'loaders': ['fabric'], 'java': 21},
+    '1.0': {'source_set': ['classic', 'mid'], 'forge': 'f10', 'java': 21, 'remap': True,
+            'forge_srg': True},
+}
 
 
 def select(changed, old=CATALOG, new=CATALOG):
     return matrix.select(old, new, changed)[0]
 
 
-class MatrixSelectionTests(unittest.TestCase):
+def build_modes(catalog, versions):
+    modes = set()
+    for version in versions:
+        target = catalog[version]
+        for loader in matrix.loaders(target):
+            srg = target.get('forge_srg', False) if loader == 'forge' else None
+            modes.add((loader, target.get('java'), target.get('remap', False), srg,
+                       target.get('document_mode', False)))
+    return modes
+
+
+class RepositoryCatalogTests(unittest.TestCase):
     def test_documentation_evidence_and_fixtures_build_nothing(self):
         self.assertEqual(select([
             'README.md', 'compat/README.md', 'gradle/forge-native-chat-parity.md',
@@ -37,45 +58,22 @@ class MatrixSelectionTests(unittest.TestCase):
             'compat/mc1204-production-smoke/src/main/java/X.java',
             'scripts/test-ci-build.py', 'scripts/verify-version.sh', 'Release notes.md']), [])
 
-    def test_packaged_resources_are_sources_even_if_they_look_like_docs(self):
-        for path in ['common/src/main/resources/META-INF/NOTICE.md',
-                     'common/src/main/resources/assets/minetex/textures/ui-smoke/icon.png',
-                     'inline/mc263/src/main/resources/assets/minetex/lang/README.md']:
-            with self.subTest(path=path):
-                self.assertEqual(select([path]), REPRESENTATIVES)
-
-    def test_sources_build_one_target_per_overlay_chain(self):
-        for path in ['common/src/main/java/dev/minetex/FormulaText.java',
-                     'core/src/main/java/dev/minetex/core/FormulaRenderer.java',
-                     'compat/classic/src/main/java/X.java',
-                     'compat/mc1171-config/src/main/resources/x.json',
-                     'inline/mc263/src/main/java/X.java', 'document/src/main/java/X.java',
-                     'document-client/src/main/java/X.java', 'fabric/src/main/resources/fabric.mod.json',
-                     'forge/src/main/resources/META-INF/mods.toml']:
+    def test_sources_and_packaged_resources_build_representatives(self):
+        overlay_files = [f'{d}/src/main/resources/META-INF/NOTICE.md'
+                         for t in CATALOG.values() for d in matrix.overlays(t)]
+        for path in sorted(set(overlay_files)) + [
+                'common/src/main/resources/assets/minetex/textures/ui-smoke/icon.png',
+                'core/src/main/java/dev/minetex/core/FormulaRenderer.java',
+                'document/src/main/java/X.java', 'document-client/src/main/java/X.java',
+                'fabric/src/main/resources/fabric.mod.json', 'forge/src/main/resources/META-INF/mods.toml']:
             with self.subTest(path=path):
                 self.assertEqual(select([path, 'README.md']), REPRESENTATIVES)
 
-    def test_every_overlay_chain_is_represented(self):
-        chains = {tuple(matrix.overlays(target)) for target in CATALOG.values()}
-        built = {tuple(matrix.overlays(CATALOG[version])) for version in REPRESENTATIVES}
-        self.assertEqual(built, chains)
-        self.assertTrue(all(matrix.loaders(CATALOG[v]) == ['fabric', 'forge'] for v in REPRESENTATIVES))
-
-    def test_every_loader_build_mode_is_represented(self):
-        def modes(versions):
-            result = set()
-            for version in versions:
-                t = CATALOG[version]
-                for loader in matrix.loaders(t):
-                    srg = t.get('forge_srg', False) if loader == 'forge' else None
-                    result.add((loader, t['java'], t.get('remap'), srg, t.get('document_mode', False)))
-            return result
-        self.assertEqual(modes(REPRESENTATIVES), modes(CATALOG))
-
-    def test_chain_prefers_target_with_both_loaders(self):
-        catalog = {'2': {'source_set': ['a'], 'loaders': ['fabric']},
-                   '1': {'source_set': ['a']}, '0': {'source_set': ['a']}}
-        self.assertEqual(matrix.representatives(catalog), {'1'})
+    def test_representatives_cover_every_chain_and_build_mode(self):
+        chains = {tuple(matrix.overlays(t)) for t in CATALOG.values()}
+        self.assertEqual({tuple(matrix.overlays(CATALOG[v])) for v in REPRESENTATIVES}, chains)
+        self.assertEqual(len(REPRESENTATIVES), len(chains))
+        self.assertEqual(build_modes(CATALOG, REPRESENTATIVES), build_modes(CATALOG, CATALOG))
 
     def test_build_logic_builds_everything(self):
         for path in ['forge/build.gradle', 'fabric/build.gradle', 'gradle/forge-srg.gradle',
@@ -87,42 +85,60 @@ class MatrixSelectionTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(select([path, 'common/src/X.java']), list(CATALOG))
 
+
+class SyntheticCatalogTests(unittest.TestCase):
+    def select(self, changed, old=SYNTHETIC, new=SYNTHETIC):
+        return matrix.select(old, new, changed)[0]
+
+    def test_chain_representative_prefers_more_loaders(self):
+        catalog = {'2': {'source_set': ['a'], 'loaders': ['fabric']},
+                   '1': {'source_set': ['a']}, '0': {'source_set': ['a']}}
+        self.assertEqual(matrix.representatives(catalog), {'1'})
+
+    def test_overlay_paths_are_normalized(self):
+        # 'mid/' and 'mid' are the same Gradle directory and the same chain.
+        self.assertEqual(self.select(['mid/src/main/resources/META-INF/NOTICE.md']), ['3', '2', '1.0'])
+        self.assertEqual(matrix.overlays({'source_set': './compat/mc1182/'}), ['compat/mc1182'])
+
     def test_catalog_change_builds_edited_and_added_targets(self):
-        old = {v: dict(t) for v, t in CATALOG.items() if v != '1.20.3'}
-        old['1.19.2'] = dict(old['1.19.2'], forge='1.19.2-43.0.0')
-        self.assertEqual(select(['compat/versions.json'], old=old), ['1.20.3', '1.19.2'])
-        self.assertEqual(select(['compat/versions.json', 'compat/mc1204/src/X.java'], old=old),
-                         [v for v in CATALOG if v in REPRESENTATIVES + ['1.20.3']])
+        old = {v: dict(t) for v, t in SYNTHETIC.items() if v != '3'}
+        old['1.1'] = dict(old['1.1'], java=17)
+        self.assertEqual(self.select(['versions.json'], old=old), ['3', '1.1'])
+        self.assertEqual(self.select(['versions.json', 'classic/src/X.java'], old=old), ['3', '2', '1.1', '1.0'])
 
     def test_catalog_comparison_is_type_sensitive(self):
-        old = {v: dict(t) for v, t in CATALOG.items()}
-        new = {v: dict(t) for v, t in CATALOG.items()}
-        old['1.19']['forge_srg'], new['1.19']['forge_srg'] = 1, True
-        self.assertEqual(select(['compat/versions.json'], old=old, new=new), ['1.19'])
+        old = {v: dict(t) for v, t in SYNTHETIC.items()}
+        old['1.0']['forge_srg'] = 1
+        self.assertEqual(self.select(['compat/versions.json'], old=old), ['1.0'])
+
+    def test_unchanged_or_removed_catalog_entries_build_nothing(self):
+        old = dict(SYNTHETIC, **{'0.9': {'source_set': ['classic']}})
+        self.assertEqual(self.select(['compat/versions.json'], old=old), [])
 
     def test_invalid_head_catalogs_are_rejected(self):
-        primary = (ROOT / 'versions.json').read_text()
-        legacy = json.loads((ROOT / 'compat/versions.json').read_text())
+        primary = json.dumps({v: SYNTHETIC[v] for v in ['3', '2']})
+        legacy = {v: SYNTHETIC[v] for v in ['1.1', '1.0']}
         cases = {
             'missing primary': {'compat/versions.json': json.dumps(legacy)},
-            'duplicate across catalogs': {'versions.json': primary, 'compat/versions.json': json.dumps(
-                dict(legacy, **{'26.3': json.loads(primary)['26.3']}))},
-            'duplicate within a file': {'versions.json': primary[:-2] + ', "26.3": {"forge": "x"}}'},
+            'duplicate across catalogs': {'versions.json': primary,
+                                          'compat/versions.json': json.dumps(dict(legacy, **{'3': {}}))},
+            'duplicate within a file': {'versions.json': primary[:-1] + ', "3": {"forge": "x"}}'},
             'non-boolean forge_srg': {'versions.json': primary, 'compat/versions.json': json.dumps(
-                dict(legacy, **{'1.19': dict(legacy['1.19'], forge_srg=1)}))},
+                dict(legacy, **{'1.0': dict(legacy['1.0'], forge_srg=1)}))},
+            'forge_srg without remap': {'versions.json': primary, 'compat/versions.json': json.dumps(
+                dict(legacy, **{'1.0': dict(legacy['1.0'], remap=False)}))},
             'forge without pin': {'versions.json': primary, 'compat/versions.json': json.dumps(
-                dict(legacy, **{'1.19': dict(legacy['1.19'], forge=None)}))},
+                dict(legacy, **{'1.0': dict(legacy['1.0'], forge=None)}))},
             'unknown loader': {'versions.json': primary, 'compat/versions.json': json.dumps(
-                dict(legacy, **{'1.19': dict(legacy['1.19'], loaders=['quilt'])}))},
+                dict(legacy, **{'1.1': dict(legacy['1.1'], loaders=['quilt'])}))},
             'not json': {'versions.json': '{'},
         }
+        self.assertEqual(list(matrix.load_catalog({'versions.json': primary,
+                                                   'compat/versions.json': json.dumps(legacy)}.get)),
+                         list(SYNTHETIC))
         for name, files in cases.items():
             with self.subTest(name), self.assertRaises(ValueError):
                 matrix.load_catalog(files.get)
-
-    def test_unchanged_or_removed_catalog_entries_build_nothing(self):
-        old = dict(CATALOG, **{'1.16.5': {'source_set': ['compat/classic']}})
-        self.assertEqual(select(['compat/versions.json'], old=old), [])
 
 
 class CommandLineTests(unittest.TestCase):
@@ -164,7 +180,7 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(self.run_script('--all'), ['2', '1', '0.2', '0.1'])
 
     def test_pull_request_diff(self):
-        self.commit('Release notes.md', 'docs')
+        self.commit('Release\tnotes.md', 'docs')  # git quotes this name without -z
         self.assertEqual(self.run_script('--pull-request', 'HEAD^1'), [])
         self.commit('README.md', 'docs')
         self.assertEqual(self.run_script('--pull-request', 'HEAD^1'), [])

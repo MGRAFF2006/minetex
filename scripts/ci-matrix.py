@@ -20,6 +20,7 @@ Exits with an error for a catalog that gradle/targets.gradle would reject.
 from fnmatch import fnmatchcase
 from pathlib import Path
 import json
+import posixpath
 import subprocess
 import sys
 
@@ -39,6 +40,8 @@ FIXTURE_DIRS = {'smoke', 'document-smoke', 'inline-smoke', 'sign-smoke'}
 
 
 def parse_catalog(path, text):
+    # Stricter than Gradle's JsonSlurper, which silently keeps the last of
+    # duplicate keys: a duplicate is almost certainly an editing mistake.
     def unique(pairs):
         keys = [key for key, _ in pairs]
         duplicates = sorted({key for key in keys if keys.count(key) > 1})
@@ -91,8 +94,9 @@ def validate(version, target):
 
 
 def overlays(target):
+    # Normalized like Gradle's file resolution: 'compat/mc1182/' is 'compat/mc1182'.
     sets = target.get('source_set', [])
-    return sets if isinstance(sets, list) else [sets]
+    return [posixpath.normpath(str(d)) for d in (sets if isinstance(sets, list) else [sets])]
 
 
 def loaders(target):
