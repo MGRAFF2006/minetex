@@ -88,6 +88,17 @@ class SyntheticCatalogTests(unittest.TestCase):
                    '1': {'source_set': ['a']}, '0': {'source_set': ['a']}}
         self.assertEqual(matrix.representatives(catalog), {'1'})
 
+    def test_each_build_mode_flag_needs_its_own_representative(self):
+        # Fixed fixtures, independent of the helper's definition of a mode.
+        base = {'source_set': ['a'], 'forge': 'f', 'java': 21, 'remap': True}
+        for flag, value in [('java', 17), ('remap', False), ('document_mode', True)]:
+            with self.subTest(flag=flag):
+                catalog = {'2': dict(base), '1': dict(base, **{flag: value}), '0': dict(base)}
+                self.assertEqual(matrix.representatives(catalog), {'2', '1'})
+        # forge_srg changes only the Forge build, so a Fabric-only target needs no extra build.
+        catalog = {'2': dict(base), '1': dict(base, forge_srg=True), '0': dict(base, forge_srg=True, loaders=['fabric'])}
+        self.assertEqual(matrix.representatives(catalog), {'2', '1'})
+
     def test_chain_split_across_loaders_and_modes_builds_each(self):
         catalog = {'1.17.1': {'source_set': ['a'], 'loaders': ['forge'], 'java': 16},
                    '1.17': {'source_set': ['a'], 'loaders': ['fabric'], 'java': 16},
