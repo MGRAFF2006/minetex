@@ -295,7 +295,9 @@ holds these rules. To build all targets for a branch, run the Build workflow man
 (**Actions → Build → Run workflow**).
 
 To publish a release, set `mod_version` in `gradle.properties` on `main`, then
-tag a `main` commit `v<mod_version>` and push the tag, for example
+tag a `main` commit `v<mod_version>` and push the tag. The tagged commit must
+already contain this release workflow (a tag push runs the commit's own workflow),
+for example
 `git fetch origin && git tag v0.1.0 origin/main && git push origin v0.1.0`.
 Do not move a pushed release tag. The Build workflow rejects a tag that does not
 match `mod_version` or is not on `main` before building. It then builds every

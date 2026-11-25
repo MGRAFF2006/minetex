@@ -112,7 +112,8 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: build
+    # resource-metadata checks packaged metadata that a jar-name check cannot.
+    needs: [build, resource-metadata]
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
