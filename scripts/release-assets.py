@@ -26,7 +26,10 @@ def expected_jars(root, version):
     for path in ['versions.json', 'compat/versions.json']:
         if (root / path).exists():
             catalog.update(json.loads((root / path).read_text()))
-    return {f'minetex-{loader}-{minecraft}-{version}.jar'
+    # Forge SRG targets ship the reobfuscated `-srg` jar (gradle/forge-srg.gradle);
+    # their named jar is the `-dev` jar, which CI does not upload.
+    return {f'minetex-{loader}-{minecraft}-{version}'
+            + ('-srg' if loader == 'forge' and target.get('forge_srg') else '') + '.jar'
             for minecraft, target in catalog.items()
             for loader in target.get('loaders', ['fabric', 'forge'])}
 

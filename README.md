@@ -295,12 +295,16 @@ holds these rules. To build all targets for a branch, run the Build workflow man
 (**Actions → Build → Run workflow**).
 
 To publish a release, set `mod_version` in `gradle.properties` on `main`, then
-tag that `main` commit `v<mod_version>` and push the tag, for example
-`git tag v0.1.0 && git push origin v0.1.0`. The Build workflow rejects a tag that
-does not match `mod_version` or is not on `main` before building. It then builds
-every target and creates a GitHub Release with one jar per target and loader and
-notes generated from the merged pull requests. If a target fails, no release is
-created; re-run the failed jobs to finish it.
+tag a `main` commit `v<mod_version>` and push the tag, for example
+`git fetch origin && git tag v0.1.0 origin/main && git push origin v0.1.0`.
+Do not move a pushed release tag. The Build workflow rejects a tag that does not
+match `mod_version` or is not on `main` before building. It then builds every
+target and creates a GitHub Release with one jar per target and loader (Forge
+SRG-runtime targets ship `…-srg.jar`) and notes generated from the merged pull
+requests. If a target fails, no release is created; re-run the failed jobs to
+finish it. If the release job itself fails, check the repository's Releases first:
+a release that was already created makes a re-run fail, so delete the incomplete
+release (not the tag) before re-running. A manual Build run on a tag only builds.
 
 Version sources: [Mojang manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json),
 [Forge 26.3 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_26.3.html),

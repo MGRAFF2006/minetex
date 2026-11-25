@@ -39,7 +39,8 @@ jobs:
         with:
           # A PR checks out its merge commit; HEAD^1 is the base it merges into.
           fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
-      - if: github.ref_type == 'tag'
+      # Only a pushed tag publishes; a manual run on a tag ref just builds.
+      - if: github.event_name == 'push' && github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -112,7 +113,7 @@ jobs:
 
   release:
     needs: build
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -129,7 +130,12 @@ jobs:
         run: |
           python3 scripts/release-assets.py "$GITHUB_REF_NAME" dist > jars.txt
           mapfile -t jars < jars.txt
+          # The jars were built from GITHUB_SHA; refuse if the tag has moved since.
+          tagged=$(git ls-remote origin "refs/tags/$GITHUB_REF_NAME^{}" | cut -f1)
+          tagged=${tagged:-$(git ls-remote origin "refs/tags/$GITHUB_REF_NAME" | cut -f1)}
+          [ "$tagged" = "$GITHUB_SHA" ] || {
+            echo "Tag $GITHUB_REF_NAME now points to ${tagged:-nothing}, not the built $GITHUB_SHA." >&2; exit 1; }
           gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
             --title "MineTeX ${GITHUB_REF_NAME#v}" \
-            --notes "Pick the jar for your loader and exact Minecraft version: \`minetex-<loader>-<minecraft>-<version>.jar\`. See the README for verified targets." \
+            --notes "Pick the jar for your loader and exact Minecraft version: \`minetex-<loader>-<minecraft>-<version>.jar\`. Older Forge targets that use SRG names at runtime ship as \`…-srg.jar\`. See the README for verified targets." \
             "${jars[@]}"
