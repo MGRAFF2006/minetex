@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Run the full matrix on any branch, e.g. a PR branch that needs it.
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -20,6 +22,7 @@ jobs:
           java-version: '25'
       - run: python3 scripts/test-resource-pack.py
       - run: python3 scripts/test-ci-build.py
+      - run: python3 scripts/test-ci-matrix.py
 
   versions:
     runs-on: ubuntu-latest
@@ -27,19 +30,24 @@ jobs:
       minecraft: ${{ steps.catalog.outputs.minecraft }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          # A PR checks out its merge commit; HEAD^1 is the base it merges into.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
       - id: catalog
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          from pathlib import Path
-          versions = json.loads(Path('versions.json').read_text())
-          legacy = Path('compat/versions.json')
-          if legacy.exists():
-              versions.update(json.loads(legacy.read_text()))
-          print('minecraft=' + json.dumps(list(versions)))
-          PY
+          scope=--all
+          if [ "$EVENT" = pull_request ]; then
+            scope="--pull-request HEAD^1"
+          elif [ "$EVENT" = push ] && git fetch --quiet --depth=1 origin "$BEFORE"; then
+            scope="--push $BEFORE"
+          fi
+          python3 scripts/ci-matrix.py $scope >> "$GITHUB_OUTPUT"
   build:
     needs: versions
+    if: needs.versions.outputs.minecraft != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

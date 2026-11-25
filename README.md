@@ -285,6 +285,12 @@ common sources. Ordered `source_set` overlays replace only files changed by an
 older API family; they do not widen compatibility metadata without a build. New text surfaces can call `FormulaText.render` at their display
 boundary without changing saved data or adding another math engine.
 
+CI builds every catalog target on pushes to `main`, except when a push changes
+only documentation, evidence or development-only fixtures. A pull request that changes
+sources builds one target per source-overlay chain plus every catalog entry it adds or
+edits. Build-logic changes build every target. [`scripts/ci-matrix.py`](scripts/ci-matrix.py)
+holds these rules. Run the Build workflow manually on a branch to build all targets.
+
 Version sources: [Mojang manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json),
 [Forge 26.3 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_26.3.html),
 [Fabric's 26.3 example](https://github.com/FabricMC/fabric-example-mod/tree/26.3).
