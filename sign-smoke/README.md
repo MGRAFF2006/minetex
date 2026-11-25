@@ -2,7 +2,7 @@
 
 This is development verification for Minecraft 26.3 only. Both real Fabric and
 Forge clients compiled and passed the local runtime assertions below. Main
-source integration is complete; independent final review and CI remain pending.
+source integration merged in PR #30 after independent final review and CI.
 The [integration binding](../assets/signs/26.3/integration/README.md) distinguishes
 static source identity from actual client execution. This checkpoint
 does not establish released support or general world readability. The single
