@@ -5,8 +5,9 @@ Manual runs build every catalog target, and so does a push unless it changes
 only documentation, evidence or development-only fixtures. A pull request builds:
 - nothing when it changes only documentation, evidence or development-only
   client fixtures, which the CI build never compiles;
-- one representative per source-overlay chain, plus every catalog entry it
-  adds or changes, when it changes compiled sources/resources or the catalog;
+- representatives covering every source-overlay chain and loader build mode
+  (normally one target per chain), plus every catalog entry it adds or
+  changes, when it changes compiled sources/resources or the catalog;
 - every target when it changes anything else (Gradle files, workflow, CI
   scripts, unknown paths), because Gradle files contain version-specific branches.
 
@@ -72,6 +73,8 @@ def load_catalog(read, strict=True):
             raise ValueError(f'Duplicate Minecraft targets: {duplicates}')
         catalog.update(legacy)
     if strict:
+        if not catalog:
+            raise ValueError('the catalog has no Minecraft targets')
         for version, target in catalog.items():
             validate(version, target)
     return catalog
@@ -103,15 +106,29 @@ def loaders(target):
     return target.get('loaders', ['fabric', 'forge'])
 
 
+def build_modes(target):
+    """What one target's build exercises beyond its sources, per loader."""
+    return {(loader, target.get('java'), target.get('remap', False),
+             target.get('forge_srg', False) if loader == 'forge' else None,
+             target.get('document_mode', False))
+            for loader in loaders(target)}
+
+
 def representatives(catalog):
-    """One target per distinct overlay chain: the first with the most loaders."""
-    chosen = {}
-    for version, target in catalog.items():
+    """Targets covering every (overlay chain, loader build mode) in the catalog.
+
+    Each chain normally needs one target: the first with the most loaders.
+    Further targets are added only for a loader or mode it does not build,
+    e.g. a chain split between a Fabric-only and a Forge-only target."""
+    by_loader_count = sorted(catalog.items(), key=lambda item: -len(loaders(item[1])))  # stable
+    chosen, covered = set(), set()
+    for version, target in by_loader_count:
         chain = tuple(overlays(target))
-        count = len(loaders(target))
-        if chain not in chosen or count > chosen[chain][1]:
-            chosen[chain] = (version, count)
-    return {version for version, _ in chosen.values()}
+        needed = {(chain, mode) for mode in build_modes(target)} - covered
+        if needed:
+            chosen.add(version)
+            covered |= needed
+    return chosen
 
 
 def same_entry(a, b):

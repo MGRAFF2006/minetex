@@ -26,7 +26,7 @@ REPRESENTATIVES = [v for v in CATALOG if v in matrix.representatives(CATALOG)]
 SYNTHETIC = {
     '3': {'source_set': ['common', 'latest'], 'forge': 'f3', 'java': 25},
     '2': {'source_set': ['common'], 'forge': 'f2', 'java': 25},
-    '1.1': {'source_set': ['classic', 'mid/'], 'loaders': ['fabric'], 'java': 21},
+    '1.1': {'source_set': ['classic', 'mid/'], 'loaders': ['fabric'], 'java': 21, 'remap': True},
     '1.0': {'source_set': ['classic', 'mid'], 'forge': 'f10', 'java': 21, 'remap': True,
             'forge_srg': True},
 }
@@ -36,15 +36,9 @@ def select(changed, old=CATALOG, new=CATALOG):
     return matrix.select(old, new, changed)[0]
 
 
-def build_modes(catalog, versions):
-    modes = set()
-    for version in versions:
-        target = catalog[version]
-        for loader in matrix.loaders(target):
-            srg = target.get('forge_srg', False) if loader == 'forge' else None
-            modes.add((loader, target.get('java'), target.get('remap', False), srg,
-                       target.get('document_mode', False)))
-    return modes
+def covered(catalog, versions):
+    return {(tuple(matrix.overlays(catalog[v])), mode) for v in versions
+            for mode in matrix.build_modes(catalog[v])}
 
 
 class RepositoryCatalogTests(unittest.TestCase):
@@ -62,18 +56,17 @@ class RepositoryCatalogTests(unittest.TestCase):
         overlay_files = [f'{d}/src/main/resources/META-INF/NOTICE.md'
                          for t in CATALOG.values() for d in matrix.overlays(t)]
         for path in sorted(set(overlay_files)) + [
-                'common/src/main/resources/assets/minetex/textures/ui-smoke/icon.png',
                 'core/src/main/java/dev/minetex/core/FormulaRenderer.java',
                 'document/src/main/java/X.java', 'document-client/src/main/java/X.java',
                 'fabric/src/main/resources/fabric.mod.json', 'forge/src/main/resources/META-INF/mods.toml']:
             with self.subTest(path=path):
                 self.assertEqual(select([path, 'README.md']), REPRESENTATIVES)
 
-    def test_representatives_cover_every_chain_and_build_mode(self):
+    def test_representatives_cover_every_chain_and_loader_build_mode(self):
+        self.assertEqual(covered(CATALOG, REPRESENTATIVES), covered(CATALOG, CATALOG))
+        # Today every chain has a target with both loaders, so one per chain suffices.
         chains = {tuple(matrix.overlays(t)) for t in CATALOG.values()}
-        self.assertEqual({tuple(matrix.overlays(CATALOG[v])) for v in REPRESENTATIVES}, chains)
-        self.assertEqual(len(REPRESENTATIVES), len(chains))
-        self.assertEqual(build_modes(CATALOG, REPRESENTATIVES), build_modes(CATALOG, CATALOG))
+        self.assertLessEqual(len(REPRESENTATIVES), 2 * len(chains))
 
     def test_build_logic_builds_everything(self):
         for path in ['forge/build.gradle', 'fabric/build.gradle', 'gradle/forge-srg.gradle',
@@ -94,6 +87,19 @@ class SyntheticCatalogTests(unittest.TestCase):
         catalog = {'2': {'source_set': ['a'], 'loaders': ['fabric']},
                    '1': {'source_set': ['a']}, '0': {'source_set': ['a']}}
         self.assertEqual(matrix.representatives(catalog), {'1'})
+
+    def test_chain_split_across_loaders_and_modes_builds_each(self):
+        catalog = {'1.17.1': {'source_set': ['a'], 'loaders': ['forge'], 'java': 16},
+                   '1.17': {'source_set': ['a'], 'loaders': ['fabric'], 'java': 16},
+                   '1.16': {'source_set': ['a'], 'loaders': ['fabric'], 'java': 16},
+                   '1.15': {'source_set': ['a'], 'java': 8, 'forge_srg': True},
+                   '1.14': {'source_set': ['a'], 'java': 8}}
+        self.assertEqual(matrix.representatives(catalog), {'1.17.1', '1.17', '1.15', '1.14'})
+        self.assertEqual(covered(catalog, matrix.representatives(catalog)), covered(catalog, catalog))
+
+    def test_sources_in_catalog_overlays_build_representatives(self):
+        self.assertEqual(self.select(['latest/src/main/resources/assets/minetex/textures/ui-smoke/icon.png']),
+                         ['3', '2', '1.0'])
 
     def test_overlay_paths_are_normalized(self):
         # 'mid/' and 'mid' are the same Gradle directory and the same chain.
@@ -132,6 +138,7 @@ class SyntheticCatalogTests(unittest.TestCase):
             'unknown loader': {'versions.json': primary, 'compat/versions.json': json.dumps(
                 dict(legacy, **{'1.1': dict(legacy['1.1'], loaders=['quilt'])}))},
             'not json': {'versions.json': '{'},
+            'no targets': {'versions.json': '{}', 'compat/versions.json': '{}'},
         }
         self.assertEqual(list(matrix.load_catalog({'versions.json': primary,
                                                    'compat/versions.json': json.dumps(legacy)}.get)),

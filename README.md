@@ -287,7 +287,8 @@ boundary without changing saved data or adding another math engine.
 
 CI builds every catalog target on pushes to `main`, except when a push changes
 only documentation, evidence or development-only fixtures. A pull request that changes
-compiled sources or resources builds one target per source-overlay chain. A catalog
+compiled sources or resources builds one target per source-overlay chain, plus
+another only where a chain's targets differ in loader, Java or mapping mode. A catalog
 edit builds the entries it adds or changes. Gradle files and other build logic build
 every target, and an invalid catalog fails CI. [`scripts/ci-matrix.py`](scripts/ci-matrix.py)
 holds these rules. To build all targets for a branch, run the Build workflow manually
