@@ -6,15 +6,16 @@ only documentation, evidence or development-only fixtures. A pull request builds
 - nothing when it changes only documentation, evidence or development-only
   client fixtures, which the CI build never compiles;
 - one representative per source-overlay chain, plus every catalog entry it
-  adds or changes, when it changes compiled sources or the catalog;
-- every target when it changes anything else (build logic, workflow, ...),
-  because Gradle files contain version-specific branches.
+  adds or changes, when it changes compiled sources/resources or the catalog;
+- every target when it changes anything else (Gradle files, workflow, CI
+  scripts, unknown paths), because Gradle files contain version-specific branches.
 
 Usage:
   ci-matrix.py --all
   ci-matrix.py --pull-request <rev>   # PR merge commit: <rev> is HEAD^1
   ci-matrix.py --push <rev>           # <rev> is the previous branch tip
 Prints `minecraft=<JSON list>` for $GITHUB_OUTPUT and the reason on stderr.
+Exits with an error for a catalog that gradle/targets.gradle would reject.
 """
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -22,28 +23,71 @@ import json
 import subprocess
 import sys
 
-CATALOGS = ['versions.json', 'compat/versions.json']
+PRIMARY, LEGACY = 'versions.json', 'compat/versions.json'
+CATALOGS = [PRIMARY, LEGACY]
+
+# Compiled and packaged by every target that uses them (gradle/game-sources.gradle
+# adds <overlay>/src/main/{java,resources}); catalog overlays are added per target.
+SOURCE_ROOTS = ['core/src/', 'document/src/', 'document-client/src/', 'fabric/src/', 'forge/src/']
 
 # Not compiled by `gradlew build` in CI, so a build gives no signal for them.
-NO_BUILD = [
-    '*.md', 'assets/*', 'compat/evidence/*', 'compat/audits/*',
-    'smoke/*', '*-smoke/*',  # dev-only client fixtures (-Psmoke, -PsignSmoke, ...)
-    'scripts/test-*', 'scripts/verify-*', 'scripts/install-*',  # local tooling
-]
-
-# Compiled sources outside the catalog's overlay directories. Their build
-# logic files (fabric/build.gradle, forge/build.gradle) are not listed here.
-SOURCES = ['core/', 'document/', 'fabric/src/', 'forge/src/']
+# Checked only after SOURCE_ROOTS, so packaged resources never match here.
+NO_BUILD = ['*.md', 'assets/*', 'compat/evidence/*', 'compat/audits/*',
+            'scripts/test-*', 'scripts/verify-*', 'scripts/install-*']
+# Dev-only client fixtures (-Psmoke, -PsignSmoke, ...), never in CI's build.
+FIXTURE_DIRS = {'smoke', 'document-smoke', 'inline-smoke', 'sign-smoke'}
 
 
-def load_catalog(read):
-    """Merge the catalogs; read(path) returns file text or None if missing."""
-    catalog = {}
-    for path in CATALOGS:
-        text = read(path)
-        if text is not None:
-            catalog.update(json.loads(text))
+def parse_catalog(path, text):
+    def unique(pairs):
+        keys = [key for key, _ in pairs]
+        duplicates = sorted({key for key in keys if keys.count(key) > 1})
+        if duplicates:
+            raise ValueError(f'{path}: duplicate keys {duplicates}')
+        return dict(pairs)
+    catalog = json.loads(text, object_pairs_hook=unique)
+    if not isinstance(catalog, dict):
+        raise ValueError(f'{path}: expected a JSON object')
     return catalog
+
+
+def load_catalog(read, strict=True):
+    """Merge the catalogs; read(path) returns file text or None if missing.
+
+    strict applies the checks gradle/targets.gradle makes for the head commit.
+    A base catalog is only compared against, so it is read leniently."""
+    texts = {path: read(path) for path in CATALOGS}
+    if texts[PRIMARY] is None:
+        if strict:
+            raise ValueError(f'{PRIMARY} is missing')
+        texts[PRIMARY] = '{}'
+    catalog = parse_catalog(PRIMARY, texts[PRIMARY])
+    if texts[LEGACY] is not None:
+        legacy = parse_catalog(LEGACY, texts[LEGACY])
+        duplicates = sorted(catalog.keys() & legacy.keys())
+        if duplicates and strict:
+            raise ValueError(f'Duplicate Minecraft targets: {duplicates}')
+        catalog.update(legacy)
+    if strict:
+        for version, target in catalog.items():
+            validate(version, target)
+    return catalog
+
+
+def validate(version, target):
+    """Mirror gradle/targets.gradle so an invalid catalog cannot skip CI."""
+    if not isinstance(target, dict):
+        raise ValueError(f'Minecraft {version}: entry must be an object')
+    loaders = target.get('loaders', ['fabric', 'forge'])
+    if (not isinstance(loaders, list) or not loaders or len(set(map(str, loaders))) != len(loaders)
+            or not all(loader in ('fabric', 'forge') for loader in loaders)):
+        raise ValueError(f'Invalid loader list for Minecraft {version}')
+    if 'forge' in loaders and not target.get('forge'):
+        raise ValueError(f'Minecraft {version} selects Forge but has no pinned Forge dependency')
+    if 'forge_srg' in target and not isinstance(target['forge_srg'], bool):
+        raise ValueError(f'forge_srg must be a boolean for Minecraft {version}')
+    if target.get('forge_srg') and ('forge' not in loaders or not target.get('remap')):
+        raise ValueError(f'forge_srg requires a mapped Forge target for Minecraft {version}')
 
 
 def overlays(target):
@@ -51,49 +95,60 @@ def overlays(target):
     return sets if isinstance(sets, list) else [sets]
 
 
+def loaders(target):
+    return target.get('loaders', ['fabric', 'forge'])
+
+
 def representatives(catalog):
     """One target per distinct overlay chain: the first with the most loaders."""
     chosen = {}
     for version, target in catalog.items():
         chain = tuple(overlays(target))
-        loaders = len(target.get('loaders', ['fabric', 'forge']))
-        if chain not in chosen or loaders > chosen[chain][1]:
-            chosen[chain] = (version, loaders)
+        count = len(loaders(target))
+        if chain not in chosen or count > chosen[chain][1]:
+            chosen[chain] = (version, count)
     return {version for version, _ in chosen.values()}
+
+
+def same_entry(a, b):
+    # Type-sensitive: Gradle accepts `true` but rejects `1` for forge_srg.
+    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def is_no_build(path):
+    parts = path.split('/')
+    fixture = parts[0] in FIXTURE_DIRS or (
+        parts[0] == 'compat' and len(parts) > 2 and parts[1].endswith('-smoke'))
+    return fixture or any(fnmatchcase(path, pattern) for pattern in NO_BUILD)
+
+
+def classify(path, catalog):
+    roots = SOURCE_ROOTS + sorted({f'{d}/src/' for t in catalog.values() for d in overlays(t)})
+    if any(path.startswith(root) for root in roots):
+        return 'source'
+    if path in CATALOGS:
+        return 'catalog'
+    return 'none' if is_no_build(path) else 'build'
 
 
 def select(old_catalog, new_catalog, changed):
     """Return (targets in catalog order, reason) for a pull request."""
-    source_dirs = SOURCES + ['document-client/'] + sorted(
-        {directory + '/' for target in new_catalog.values() for directory in overlays(target)})
-    build_logic, sources, catalog_changed = [], False, False
-    for path in changed:
-        if any(fnmatchcase(path, pattern) for pattern in NO_BUILD):
-            continue
-        if path in CATALOGS:
-            catalog_changed = True
-        elif any(path.startswith(directory) for directory in source_dirs):
-            sources = True
-        else:
-            build_logic.append(path)
-
+    kinds = {path: classify(path, new_catalog) for path in changed}
+    build_logic = [path for path, kind in kinds.items() if kind == 'build']
     if build_logic:
         return list(new_catalog), 'build logic changed: ' + ', '.join(build_logic[:5])
     selected, reasons = set(), []
-    if sources:
+    if 'source' in kinds.values():
         selected |= representatives(new_catalog)
         reasons.append('sources changed: one target per overlay chain')
-    if catalog_changed:
-        edited = {v for v, t in new_catalog.items() if old_catalog.get(v) != t}
+    if 'catalog' in kinds.values():
+        edited = {v for v, t in new_catalog.items()
+                  if v not in old_catalog or not same_entry(old_catalog[v], t)}
         selected |= edited
         reasons.append('catalog entries changed: ' + (', '.join(sorted(edited)) or 'none'))
     if not reasons:
         reasons.append('only documentation, evidence or dev-only fixtures changed')
     return [v for v in new_catalog if v in selected], '; '.join(reasons)
-
-
-def needs_build(changed):
-    return not all(any(fnmatchcase(path, pattern) for pattern in NO_BUILD) for path in changed)
 
 
 def git(*args):
@@ -102,7 +157,10 @@ def git(*args):
 
 def main(argv):
     root = Path(__file__).resolve().parent.parent
-    new_catalog = load_catalog(lambda p: (root / p).read_text() if (root / p).exists() else None)
+    try:
+        new_catalog = load_catalog(lambda p: (root / p).read_text() if (root / p).exists() else None)
+    except ValueError as error:
+        sys.exit(f'Invalid Minecraft catalog: {error}')
     if argv == ['--all']:
         targets, reason = list(new_catalog), 'full matrix'
     elif len(argv) == 2 and argv[0] in ('--pull-request', '--push'):
@@ -113,13 +171,18 @@ def main(argv):
                 return git('-C', str(root), 'show', f'{base}:{path}')
             except subprocess.CalledProcessError:
                 return None
-        changed = git('-C', str(root), 'diff', '--name-only', '--no-renames', base, 'HEAD').split()
+        changed = [path for path in git('-C', str(root), 'diff', '--name-only', '--no-renames', '-z',
+                                        base, 'HEAD').split('\0') if path]
         if argv[0] == '--pull-request':
-            targets, reason = select(load_catalog(read_base), new_catalog, changed)
-        elif needs_build(changed):
-            targets, reason = list(new_catalog), 'full matrix for a push'
-        else:
+            try:
+                old_catalog = load_catalog(read_base, strict=False)
+            except ValueError:
+                old_catalog = {}  # an unreadable base catalog makes every entry new
+            targets, reason = select(old_catalog, new_catalog, changed)
+        elif all(classify(path, new_catalog) == 'none' for path in changed):
             targets, reason = [], 'push changes only documentation, evidence or dev-only fixtures'
+        else:
+            targets, reason = list(new_catalog), 'full matrix for a push'
     else:
         sys.exit(__doc__)
     print(f'{len(targets)} target(s): {reason}', file=sys.stderr)

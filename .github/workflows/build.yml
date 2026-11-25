@@ -8,8 +8,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: minetex-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # A new PR commit replaces the PR's older run. Pushes and manual runs each
+  # build their own commit: a later docs-only push compares against its parent
+  # and must not cancel the only full build of an earlier code push.
+  group: minetex-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   resource-metadata:
     runs-on: ubuntu-latest
