@@ -95,9 +95,13 @@ class SyntheticCatalogTests(unittest.TestCase):
             with self.subTest(flag=flag):
                 catalog = {'2': dict(base), '1': dict(base, **{flag: value}), '0': dict(base)}
                 self.assertEqual(matrix.representatives(catalog), {'2', '1'})
-        # forge_srg changes only the Forge build, so a Fabric-only target needs no extra build.
-        catalog = {'2': dict(base), '1': dict(base, forge_srg=True), '0': dict(base, forge_srg=True, loaders=['fabric'])}
-        self.assertEqual(matrix.representatives(catalog), {'2', '1'})
+        # forge_srg changes only the Forge build: beside a dual-loader SRG target, a
+        # Fabric-only target adds nothing, while a non-SRG Forge-only target does.
+        catalog = {'2': dict(base, forge_srg=True), '1': dict(base, loaders=['fabric']),
+                   '0': dict(base, loaders=['forge'])}
+        for version, target in catalog.items():
+            matrix.validate(version, target)
+        self.assertEqual(matrix.representatives(catalog), {'2', '0'})
 
     def test_chain_split_across_loaders_and_modes_builds_each(self):
         catalog = {'1.17.1': {'source_set': ['a'], 'loaders': ['forge'], 'java': 16},
