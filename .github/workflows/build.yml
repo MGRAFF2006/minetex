@@ -2,6 +2,8 @@ name: Build
 on:
   push:
     branches: [main]
+    # A v<mod_version> tag on main builds every target and publishes a release.
+    tags: ['v*']
   pull_request:
   # Run the full matrix on any branch, e.g. a PR branch that needs it.
   workflow_dispatch:
@@ -26,6 +28,7 @@ jobs:
       - run: python3 scripts/test-resource-pack.py
       - run: python3 scripts/test-ci-build.py
       - run: python3 scripts/test-ci-matrix.py
+      - run: python3 scripts/test-release-assets.py
 
   versions:
     runs-on: ubuntu-latest
@@ -36,13 +39,24 @@ jobs:
         with:
           # A PR checks out its merge commit; HEAD^1 is the base it merges into.
           fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
+      - if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/release-assets.py "$GITHUB_REF_NAME"
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq .status)
+          [ "$status" = identical ] || [ "$status" = behind ] || {
+            echo "Tag $GITHUB_REF_NAME is not on main (compare status: $status)." >&2; exit 1; }
       - id: catalog
         env:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
+          REF_TYPE: ${{ github.ref_type }}
         run: |
           scope=--all
-          if [ "$EVENT" = pull_request ]; then
+          if [ "$REF_TYPE" = tag ]; then
+            scope=--all
+          elif [ "$EVENT" = pull_request ]; then
             scope="--pull-request HEAD^1"
           elif [ "$EVENT" = push ] && git fetch --quiet --depth=1 origin "$BEFORE"; then
             scope="--push $BEFORE"
@@ -95,3 +109,27 @@ jobs:
             !**/*-dev.jar
             !**/*-sources.jar
           if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: minetex-minecraft-*
+          path: dist
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/release-assets.py "$GITHUB_REF_NAME" dist > jars.txt
+          mapfile -t jars < jars.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "MineTeX ${GITHUB_REF_NAME#v}" \
+            --notes "Pick the jar for your loader and exact Minecraft version: \`minetex-<loader>-<minecraft>-<version>.jar\`. See the README for verified targets." \
+            "${jars[@]}"

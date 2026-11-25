@@ -294,6 +294,14 @@ every target, and an invalid catalog fails CI. [`scripts/ci-matrix.py`](scripts/
 holds these rules. To build all targets for a branch, run the Build workflow manually
 (**Actions → Build → Run workflow**).
 
+To publish a release, set `mod_version` in `gradle.properties` on `main`, then
+tag that `main` commit `v<mod_version>` and push the tag, for example
+`git tag v0.1.0 && git push origin v0.1.0`. The Build workflow rejects a tag that
+does not match `mod_version` or is not on `main` before building. It then builds
+every target and creates a GitHub Release with one jar per target and loader and
+notes generated from the merged pull requests. If a target fails, no release is
+created; re-run the failed jobs to finish it.
+
 Version sources: [Mojang manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json),
 [Forge 26.3 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_26.3.html),
 [Fabric's 26.3 example](https://github.com/FabricMC/fabric-example-mod/tree/26.3).
