@@ -182,14 +182,17 @@ at every GUI scale.
 
 ### Inline sign math (26.3)
 
-Minecraft 26.3 renders bounded inline math on both faces of standing, wall,
-ceiling-hanging and wall-hanging signs. It was merged in PR #30 after independent
-final review and a passing CI build matrix. The client runs described here used the
-pre-merge source revisions. The [source-only main integration](assets/signs/26.3/integration/README.md)
-binds the merged 26.3 inputs byte for byte to those revisions, and later changes
-on `main` touch only legacy targets and CI. No client run on a merged head is
-claimed. [The fixture contract and local evidence](sign-smoke/README.md) describe
-the tested behavior and follow-up visual proof.
+MineTeX's 26.3 source renders bounded inline math on both faces of standing,
+wall, ceiling-hanging and wall-hanging signs. PR #30 merged it after independent
+final review and a passing CI build matrix. The client runs described here used
+the pre-merge source revisions. The [integration record](assets/signs/26.3/integration/README.md)
+confirms that the audited 26.3 sources, resources and fixture inputs match those
+revisions byte for byte; the Forge build file differed only in two legacy version
+lists that exclude 26.3. Through `844f793`, later changes left the 26.3 source
+selection and packaging rules unchanged. No client run on a merged head is claimed,
+and this development evidence does not establish released support.
+[The fixture contract and local evidence](sign-smoke/README.md) describe the
+tested behavior and follow-up visual proof.
 
 Math retains its 16-pixel profile. Only exactly empty selected source rows donate
 space inside the native 90 × 40 or 60 × 36 face. Converted faces preserve prose
@@ -219,7 +222,7 @@ claim follows from these runs. [Checkpoint and hashes](assets/signs/26.3/README.
 
 - **Implemented:** received player, server and local system chat, including chat
   history rewrapping. Original message components and signatures remain intact.
-  Minecraft 26.3 also has bounded inline book/lectern reading and sign math as
+  The 26.3 source also has bounded inline book/lectern reading and sign math as
   described above; older targets retain their existing chat scope.
 - **Pending:** broader text surfaces.
   The 26.3 local PDF reader is available from book/lectern screens; it does not
