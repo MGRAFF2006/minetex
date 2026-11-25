@@ -1,7 +1,7 @@
 # 26.3 sign implementation evidence
 
 This checkpoint records local implementation verification. Main source
-integration is now complete; independent final review and CI remain pending.
+integration merged in PR #30 after independent final review and CI.
 The [static integration record](integration/README.md) binds unchanged selected
 inputs to the earlier runtime proofs without claiming another client run.
 This makes no released
