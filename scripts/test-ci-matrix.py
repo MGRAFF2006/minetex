@@ -4,6 +4,7 @@ from pathlib import Path
 import importlib.util
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
@@ -39,6 +40,23 @@ def select(changed, old=CATALOG, new=CATALOG):
 def covered(catalog, versions):
     return {(tuple(matrix.overlays(catalog[v])), mode) for v in versions
             for mode in matrix.build_modes(catalog[v])}
+
+
+class LoaderTableTests(unittest.TestCase):
+    def test_checked_in_table_matches_build_inputs(self):
+        subprocess.run([sys.executable, str(SCRIPT.with_name('verify-loader-matrix.py'))], check=True)
+
+    def test_loader_selection_and_production_filenames(self):
+        row = runpy.run_path(str(SCRIPT.with_name('verify-loader-matrix.py')))['row']
+        target = {'java': 17, 'forge': '1.20.1-47.4.28', 'remap': True, 'forge_srg': True}
+        self.assertEqual(row('1.20.1', target, '1.2'),
+                         '| 1.20.1 | 17 | `minetex-fabric-1.20.1-1.2.jar` | '
+                         '47.4.28 · `minetex-forge-1.20.1-1.2-srg.jar` |')
+        self.assertEqual(row('1.21.2', {'java': 21, 'loaders': ['fabric'], 'forge': None}, '1.2'),
+                         '| 1.21.2 | 21 | `minetex-fabric-1.21.2-1.2.jar` | Unavailable |')
+        forge_only = {'java': 25, 'loaders': ['forge'], 'forge': '26.3-66.1.2'}
+        self.assertEqual(row('26.3', forge_only, '1.2'),
+                         '| 26.3 | 25 | Unavailable | 66.1.2 · `minetex-forge-26.3-1.2.jar` |')
 
 
 class RepositoryCatalogTests(unittest.TestCase):
