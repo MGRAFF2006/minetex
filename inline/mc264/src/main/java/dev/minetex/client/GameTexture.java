@@ -18,7 +18,12 @@ public final class GameTexture implements AutoCloseable {
         try (pixels) {
             texture = TextureResources.from2dImage(id::toString, pixels);
         }
-        Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(texture));
+        try {
+            Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(texture));
+        } catch (RuntimeException | Error failure) {
+            texture.close();
+            throw failure;
+        }
     }
 
     public Identifier id() { return id; }

@@ -18,8 +18,11 @@ def unpatched_method(stage):
     """Vineflower cannot express some methods; MCP's patch step must supply those."""
     try:
         with zipfile.ZipFile(stage / 'patch/output.jar') as patched:
-            return next((name for name in patched.namelist() if name.endswith('.java')
-                         and undecompiled.search(patched.read(name).decode(errors='replace'))), None)
+            sources = [name for name in patched.namelist() if name.endswith('.java')]
+            if not sources:
+                return 'the patched source archive has no Java sources'
+            return next((name for name in sources
+                         if undecompiled.search(patched.read(name).decode(errors='replace'))), None)
     except (OSError, zipfile.BadZipFile):
         return 'the patched source archive is missing or invalid'
 

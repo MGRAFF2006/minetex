@@ -59,6 +59,8 @@ class PreparationGuardTest(unittest.TestCase):
         with zipfile.ZipFile(patched, 'w') as output:
             output.writestr('Example.java', "// $VF: Couldn't be decompiled")
         self.assertNotEqual(self.run_guard().returncode, 0)
+        self.archive(patched, name='META-INF/MANIFEST.MF')
+        self.assertNotEqual(self.run_guard().returncode, 0)
         self.archive(patched)
         self.assertEqual(self.run_guard().returncode, 0)
         self.log.write_text("java.lang.OutOfMemoryError: Java heap space\ncouldn't be decompiled\n")

@@ -131,7 +131,8 @@ bash scripts/verify-sign-profiles.sh interaction
 bash scripts/verify-sign-profiles.sh lifetime
 ```
 
-`-PsignSmoke` is latest-only and uses `run/sign-smoke-26.3`. Its package and mixin
+Pass `26.4` or `26.4.1` as the last argument for those versions; the default is 26.3.
+`-PsignSmoke` needs a document-mode target and uses `run/sign-smoke-<minecraft>`. Its package and mixin
 configuration were absent from both final release JARs and their metadata.
 The first recipe captured 64 world states per loader. Details captured another
 88 per loader; actual editor, command, filtering, chunk and saved-world flows

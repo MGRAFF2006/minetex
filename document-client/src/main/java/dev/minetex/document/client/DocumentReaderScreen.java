@@ -238,7 +238,10 @@ public class DocumentReaderScreen extends DocumentScreen {
 
     public int documentPage() { return page; }
     public int documentPages() { return pageCount; }
-    public boolean hasPageTexture() { return pages.containsKey(page); }
+    public boolean hasPageTexture() {
+        PageTexture current = pages.get(page);
+        return current != null && current.texture != null;
+    }
     public boolean isLoading() { return loading; }
     public String statusText() { return status; }
     public double displayedScale() { return scale; }

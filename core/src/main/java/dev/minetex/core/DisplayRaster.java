@@ -7,9 +7,9 @@ public final class DisplayRaster {
     private DisplayRaster() {}
 
     /** Shrinks to the screen pixels covered by a GUI-unit size; never enlarges. */
-    public static BufferedImage fit(BufferedImage image, float width, float height, int guiScale) {
+    public static BufferedImage fit(BufferedImage image, float width, float height, float pixelScale) {
         // Rounding down repeats an occasional pixel. Rounding up would skip one, and a stroke with it.
-        return shrink(image, (int) (width * guiScale + 0.001f), (int) (height * guiScale + 0.001f));
+        return shrink(image, (int) (width * pixelScale + 0.001f), (int) (height * pixelScale + 0.001f));
     }
 
     /** Averages every source pixel into the result, so thin strokes fade instead of vanishing. */

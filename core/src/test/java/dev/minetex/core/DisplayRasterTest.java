@@ -29,11 +29,11 @@ class DisplayRasterTest {
     }
 
     @Test
-    void formulaBarsStayVisibleAtEveryGuiScale() {
+    void formulaInkIsKeptAtEveryGuiAndChatScale() {
         String source = "\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}";
         BufferedImage image = new FormulaRenderer().render(source).orElseThrow().image();
         double ink = ink(image);
-        for (int scale : List.of(1, 2, 3, 4)) {
+        for (float scale : List.of(0.5f, 1f, 1.3f, 2f, 3f, 4f)) {
             float width = image.getWidth() * 16.0f / image.getHeight();
             BufferedImage fitted = DisplayRaster.fit(image, width, 16, scale);
             assertTrue(fitted.getHeight() <= 16 * scale);

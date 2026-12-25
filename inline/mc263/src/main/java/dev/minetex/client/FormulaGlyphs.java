@@ -228,7 +228,7 @@ public final class FormulaGlyphs {
         private final GlyphInfo info;
         private GameTexture texture;
         private BakedSheetGlyph baked;
-        private int bakedScale;
+        private float bakedScale;
         private boolean released;
 
         private Entry(FontDescription font, Identifier id, BufferedImage image, ArrayDeque<Identifier> textureSlots) {
@@ -280,15 +280,20 @@ public final class FormulaGlyphs {
                 throw new IllegalStateException("Book glyph used after completed-frame retirement");
             }
             // World signs have no fixed screen size, so they keep the full raster.
-            int guiScale = SIGN.textureSlots == textureSlots ? 0
-                    : (int) Math.ceil(Minecraft.getInstance().getWindow().getGuiScale());
-            if (baked != null && bakedScale != guiScale) {
+            float pixelScale = 0;
+            if (textureSlots != SIGN.textureSlots) {
+                pixelScale = (float) Math.ceil(Minecraft.getInstance().getWindow().getGuiScale());
+                if (textureSlots == CHAT.textureSlots) {
+                    pixelScale *= Minecraft.getInstance().options.chatScale().get().floatValue();
+                }
+            }
+            if (baked != null && bakedScale != pixelScale) {
                 texture.close();
                 texture = null;
                 baked = null;
             }
             if (baked == null) {
-                BufferedImage fitted = guiScale == 0 ? image : DisplayRaster.fit(image, width, height, guiScale);
+                BufferedImage fitted = pixelScale == 0 ? image : DisplayRaster.fit(image, width, height, pixelScale);
                 NativeImage pixels = new NativeImage(fitted.getWidth(), fitted.getHeight(), false);
                 for (int py = 0; py < fitted.getHeight(); py++) {
                     for (int px = 0; px < fitted.getWidth(); px++) {
@@ -298,7 +303,7 @@ public final class FormulaGlyphs {
                 texture = new GameTexture(id, pixels);
                 baked = new BakedSheetGlyph(info, GlyphRenderTypes.createForColorTexture(id),
                         texture.view(), 0, 1, 0, 1, 0, width, -4, height - 4);
-                bakedScale = guiScale;
+                bakedScale = pixelScale;
             }
             return baked.createGlyph(x, y, color, shadowColor, style, 0, shadowOffset);
         }

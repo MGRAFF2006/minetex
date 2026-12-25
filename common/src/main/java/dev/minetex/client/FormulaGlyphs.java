@@ -86,7 +86,7 @@ public final class FormulaGlyphs {
         private final float height;
         private final GlyphInfo info;
         private BakedSheetGlyph baked;
-        private int bakedScale;
+        private float bakedScale;
 
         private Entry(FontDescription font, Identifier id, BufferedImage image) {
             this.font = font;
@@ -116,13 +116,15 @@ public final class FormulaGlyphs {
         @Override
         public TextRenderable.Styled createGlyph(float x, float y, int color, int shadowColor,
                 Style style, float boldOffset, float shadowOffset) {
-            int guiScale = (int) Math.ceil(Minecraft.getInstance().getWindow().getGuiScale());
-            if (baked != null && bakedScale != guiScale) {
+            // Chat text is drawn at the GUI scale times the player's chat scale.
+            float pixelScale = (float) (Math.ceil(Minecraft.getInstance().getWindow().getGuiScale())
+                    * Minecraft.getInstance().options.chatScale().get());
+            if (baked != null && bakedScale != pixelScale) {
                 Minecraft.getInstance().getTextureManager().release(id);
                 baked = null;
             }
             if (baked == null) {
-                BufferedImage fitted = DisplayRaster.fit(image, width, height, guiScale);
+                BufferedImage fitted = DisplayRaster.fit(image, width, height, pixelScale);
                 NativeImage pixels = new NativeImage(fitted.getWidth(), fitted.getHeight(), false);
                 for (int py = 0; py < fitted.getHeight(); py++) {
                     for (int px = 0; px < fitted.getWidth(); px++) {
@@ -133,7 +135,7 @@ public final class FormulaGlyphs {
                 Minecraft.getInstance().getTextureManager().register(id, texture);
                 baked = new BakedSheetGlyph(info, GlyphRenderTypes.createForColorTexture(id),
                         texture.getTextureView(), 0, 1, 0, 1, 0, width, -4, height - 4);
-                bakedScale = guiScale;
+                bakedScale = pixelScale;
             }
             return baked.createGlyph(x, y, color, shadowColor, style, 0, shadowOffset);
         }

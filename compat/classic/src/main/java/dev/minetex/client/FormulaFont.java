@@ -17,7 +17,7 @@ final class FormulaFont extends FontSet {
     private final GlyphInfo info;
     private FontSet defaultFont;
     private BakedGlyph baked;
-    private int bakedScale;
+    private float bakedScale;
 
     static ResourceLocation createId(long number) {
         return FormulaTexture.createId(number);
@@ -53,14 +53,14 @@ final class FormulaFont extends FontSet {
 
     @Override
     public BakedGlyph getGlyph(int codepoint) {
-        int guiScale = (int) Math.ceil(Minecraft.getInstance().getWindow().getGuiScale());
-        if (bakedScale != guiScale) {
+        float pixelScale = (float) (Math.ceil(Minecraft.getInstance().getWindow().getGuiScale()) * ChatScale.get());
+        if (bakedScale != pixelScale) {
             close();
         }
         if (baked == null) {
-            BufferedImage fitted = DisplayRaster.fit(image, width, height, guiScale);
+            BufferedImage fitted = DisplayRaster.fit(image, width, height, pixelScale);
             baked = FormulaTexture.createTextureGlyph(id, fitted, width, height);
-            bakedScale = guiScale;
+            bakedScale = pixelScale;
         }
         return baked;
     }
