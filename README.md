@@ -2,14 +2,31 @@
 
 # MineTeX
 
-Client-side LaTeX math for Minecraft Java. The first version renders equations
-inline in chat, with **Fabric and Forge builds for Minecraft 26.3, 26.2 and 26.1.x**
-(Java 25 for these releases).
+MineTeX renders LaTeX equations inline in Minecraft Java chat. Only your client
+needs the mod. Servers and players without MineTeX receive the original text.
 
-Install the matching loader and put its MineTeX jar in your client's `mods`
-folder. JLaTeXMath and its fonts are bundled; Fabric API is not required.
-Servers and other players do not need the mod: the original text is sent and
-stored normally. Players without MineTeX see the LaTeX source.
+## Install
+
+The [loader and JAR table](compat/LOADERS.md) lists build outputs. There is
+currently no public download linked here. To build locally, see [Develop](#develop).
+
+1. Find your profile's **exact Minecraft version** in the table.
+   Check its Java version and choose one available loader. Some versions support only Fabric.
+2. Install or select that Fabric Loader or Forge profile. With the game closed,
+   put **only the JAR in your loader's column** in that profile's `mods/` folder.
+   Keep the `-srg.jar` suffix where shown. Skip `-dev.jar` and `-sources.jar`.
+3. Launch that profile. MineTeX bundles JLaTeXMath and its fonts. You can use
+   chat math without Fabric API or a TeX installation.
+
+## Try your first equation
+
+Open a single-player world, press **T**, paste `\(\frac{1}{2}\)` and press **Enter**.
+The input shows the source. The sent message should show a stacked fraction.
+Reopen chat and hover over the fraction to see its source. A price like `$5`
+should stay plain text.
+
+If the sent message still shows source, check the active profile, its game
+directory and the exact JAR filename, then retry with the delimiters intact.
 
 ## Write math
 
@@ -264,9 +281,13 @@ Select an exact Minecraft target with `-Pminecraft_version=26.2`, for example:
 ./gradlew :fabric:runClient -Pminecraft_version=26.2
 ```
 
-The version catalog is [`versions.json`](versions.json); older API-family ports
-can add targets in `compat/versions.json`. Each loader compiles separately for
-the selected game version and embeds that exact version in its metadata.
+The build reads [`versions.json`](versions.json) and the legacy catalog
+[`compat/versions.json`](compat/versions.json). After changing
+targets, loader requirements or the mod version, regenerate the table with
+`python3 scripts/verify-loader-matrix.py --write`. Omit `--write` to check it offline.
+
+Each loader compiles separately for the selected game version and embeds that
+exact version in its metadata.
 Distributable jars are in `fabric/build/<minecraft>/libs/` and
 `forge/build/<minecraft>/libs/`, with both loader and game version in each filename.
 Use the jar matching your Minecraft version and loader.
