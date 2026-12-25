@@ -3,6 +3,7 @@ package dev.minetex.client;
 import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
+import dev.minetex.core.DisplayRaster;
 import dev.minetex.core.FormulaRenderer;
 import java.awt.image.BufferedImage;
 import java.util.ArrayDeque;
@@ -11,6 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.client.gui.font.TextRenderable;
@@ -226,6 +228,7 @@ public final class FormulaGlyphs {
         private final GlyphInfo info;
         private GameTexture texture;
         private BakedSheetGlyph baked;
+        private int bakedScale;
         private boolean released;
 
         private Entry(FontDescription font, Identifier id, BufferedImage image, ArrayDeque<Identifier> textureSlots) {
@@ -276,16 +279,26 @@ public final class FormulaGlyphs {
             if (textureSlots != null && released) {
                 throw new IllegalStateException("Book glyph used after completed-frame retirement");
             }
+            // World signs have no fixed screen size, so they keep the full raster.
+            int guiScale = SIGN.textureSlots == textureSlots ? 0
+                    : (int) Math.ceil(Minecraft.getInstance().getWindow().getGuiScale());
+            if (baked != null && bakedScale != guiScale) {
+                texture.close();
+                texture = null;
+                baked = null;
+            }
             if (baked == null) {
-                NativeImage pixels = new NativeImage(image.getWidth(), image.getHeight(), false);
-                for (int py = 0; py < image.getHeight(); py++) {
-                    for (int px = 0; px < image.getWidth(); px++) {
-                        pixels.setPixel(px, py, image.getRGB(px, py));
+                BufferedImage fitted = guiScale == 0 ? image : DisplayRaster.fit(image, width, height, guiScale);
+                NativeImage pixels = new NativeImage(fitted.getWidth(), fitted.getHeight(), false);
+                for (int py = 0; py < fitted.getHeight(); py++) {
+                    for (int px = 0; px < fitted.getWidth(); px++) {
+                        pixels.setPixel(px, py, fitted.getRGB(px, py));
                     }
                 }
                 texture = new GameTexture(id, pixels);
                 baked = new BakedSheetGlyph(info, GlyphRenderTypes.createForColorTexture(id),
                         texture.view(), 0, 1, 0, 1, 0, width, -4, height - 4);
+                bakedScale = guiScale;
             }
             return baked.createGlyph(x, y, color, shadowColor, style, 0, shadowOffset);
         }

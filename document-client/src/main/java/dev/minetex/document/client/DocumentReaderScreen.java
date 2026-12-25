@@ -2,6 +2,7 @@ package dev.minetex.document.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.minetex.client.GameTexture;
+import dev.minetex.core.DisplayRaster;
 import dev.minetex.document.PdfSession;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -125,8 +126,7 @@ public class DocumentReaderScreen extends DocumentScreen {
                 minecraft.execute(() -> {
                     if (closed || revision != generation) { image.flush(); return; }
                     pageCount = count;
-                    upload(wanted, image);
-                    image.flush();
+                    addPage(wanted, image);
                     loading = false;
                     status = "";
                     fitPage();
@@ -157,11 +157,15 @@ public class DocumentReaderScreen extends DocumentScreen {
         return message.replaceAll("[\\p{Cntrl}]", " ").substring(0, Math.min(240, message.length()));
     }
 
-    private void upload(int index, BufferedImage image) {
+    private void addPage(int index, BufferedImage image) {
         while (pages.size() >= 2) {
             Integer oldest = pages.keySet().iterator().next();
-            pages.remove(oldest).texture().close();
+            pages.remove(oldest).close();
         }
+        pages.put(index, new PageTexture(image));
+    }
+
+    private static GameTexture upload(BufferedImage image) {
         Identifier id = Identifier.fromNamespaceAndPath("minetex", "document/" + nextTexture++);
         NativeImage nativeImage = new NativeImage(image.getWidth(), image.getHeight(), false);
         try {
@@ -170,8 +174,7 @@ public class DocumentReaderScreen extends DocumentScreen {
                     nativeImage.setPixel(x, y, image.getRGB(x, y));
                 }
             }
-            GameTexture texture = new GameTexture(id, nativeImage);
-            pages.put(index, new PageTexture(texture, image.getWidth(), image.getHeight()));
+            return new GameTexture(id, nativeImage);
         } catch (RuntimeException | Error failure) {
             nativeImage.close();
             throw failure;
@@ -256,9 +259,10 @@ public class DocumentReaderScreen extends DocumentScreen {
         if (texture != null && !loading && status.isEmpty()) {
             int drawnWidth = Math.max(1, (int) Math.round(texture.width() * scale));
             int drawnHeight = Math.max(1, (int) Math.round(texture.height() * scale));
+            int guiScale = (int) Math.ceil(minecraft.getWindow().getGuiScale());
             int x = (width - drawnWidth) / 2 + (int) panX;
             int y = viewTop() + (viewBottom() - viewTop() - drawnHeight) / 2 + (int) panY;
-            graphics.blit(texture.texture().id(), x, y, x + drawnWidth, y + drawnHeight, 0, 1, 0, 1);
+            graphics.blit(texture.at(drawnWidth, drawnHeight, guiScale).id(), x, y, x + drawnWidth, y + drawnHeight, 0, 1, 0, 1);
         } else {
             graphics.textWithWordWrap(font, Component.literal(status), 20, viewTop() + 20, width - 40, 0xfff2dfaa);
         }
@@ -327,7 +331,7 @@ public class DocumentReaderScreen extends DocumentScreen {
         if (request != null) { request.cancel(true); }
         if (active != null) { active.close(); }
         rasterizer.shutdownNow();
-        for (PageTexture page : pages.values()) { page.texture().close(); }
+        for (PageTexture page : pages.values()) { page.close(); }
         pages.clear();
         releaseDocument.run();
     }
@@ -335,5 +339,34 @@ public class DocumentReaderScreen extends DocumentScreen {
     @Override
     public void onClose() { DocumentNavigation.back(library); }
 
-    private record PageTexture(GameTexture texture, int width, int height) {}
+    /** Keeps the full page on the CPU and uploads it at the size it is currently shown. */
+    private static final class PageTexture {
+        private final BufferedImage image;
+        private GameTexture texture;
+        private int textureWidth;
+        private int textureHeight;
+        private int textureScale;
+
+        private PageTexture(BufferedImage image) { this.image = image; }
+
+        private int width() { return image.getWidth(); }
+        private int height() { return image.getHeight(); }
+
+        private GameTexture at(int width, int height, int guiScale) {
+            if (texture == null || width != textureWidth || height != textureHeight || guiScale != textureScale) {
+                GameTexture fitted = upload(DisplayRaster.fit(image, width, height, guiScale));
+                if (texture != null) { texture.close(); }
+                texture = fitted;
+                textureWidth = width;
+                textureHeight = height;
+                textureScale = guiScale;
+            }
+            return texture;
+        }
+
+        private void close() {
+            if (texture != null) { texture.close(); }
+            image.flush();
+        }
+    }
 }
