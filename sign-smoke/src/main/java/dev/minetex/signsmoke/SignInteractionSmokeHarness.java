@@ -176,7 +176,7 @@ public final class SignInteractionSmokeHarness {
                         "native packet opens correct standing/hanging editor");
                 require(access.minetexSignInteraction$slot() == slot(face()), "native player position selected correct front/back face");
                 require(Arrays.equals(access.minetexSignInteraction$messages(), EXPECTED[face()]), "editor reads exact selected raw source");
-                SignEditor.pressDown(editor);
+                SignEditor.nextRow(editor);
                 require(SignEditor.row(editor) == 1, "formula row is selected");
                 key(editor, InputConstants.KEY_A, 'a');
                 key(editor, InputConstants.KEY_C, 'c');

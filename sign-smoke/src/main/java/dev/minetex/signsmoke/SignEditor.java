@@ -9,7 +9,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 final class SignEditor {
     private SignEditor() {}
 
-    static void pressDown(AbstractSignEditScreen editor) {
+    static void nextRow(AbstractSignEditScreen editor) {
         if (!editor.keyPressed(FixtureApi.key(InputConstants.KEY_DOWN, 0, 0))) {
             throw new IllegalStateException("MINETEX_SIGN_INTERACTION FAIL: native Down selects formula row");
         }

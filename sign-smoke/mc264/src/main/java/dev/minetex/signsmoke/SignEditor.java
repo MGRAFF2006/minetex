@@ -10,9 +10,12 @@ import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 final class SignEditor {
     private SignEditor() {}
 
-    /** Down is ordinary focus navigation here, which moves the focus but reports the key as unhandled. */
-    static void pressDown(AbstractSignEditScreen editor) {
-        editor.keyPressed(FixtureApi.key(InputConstants.KEY_DOWN, 0, 0));
+    /** Enter moves to the next row here; arrow keys are ordinary focus navigation since 26.4. */
+    static void nextRow(AbstractSignEditScreen editor) {
+        int before = row(editor);
+        if (!editor.keyPressed(FixtureApi.key(InputConstants.KEY_RETURN, 0, 0))) {
+            throw new IllegalStateException("MINETEX_SIGN_INTERACTION FAIL: native Enter ignored in row " + before);
+        }
     }
 
     static int row(AbstractSignEditScreen editor) { return rows(editor).indexOf(editor.getFocused()); }
