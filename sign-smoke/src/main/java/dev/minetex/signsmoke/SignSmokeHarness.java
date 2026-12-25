@@ -20,7 +20,6 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -53,6 +52,7 @@ import org.joml.Vector4f;
 
 /** First world slice only: rendering, native fallback and server source, not a full sign support gate. */
 public final class SignSmokeHarness {
+    private static final String MINECRAFT = System.getProperty("minetex.fixture.minecraft");
     private enum Case {
         FIT, PLAIN, DENSE, REFUSED_WITH_VALID, PLAIN_OVERWIDE,
         FIT_RED, FIT_BLACK, FIT_UNLIT, FIT_NIGHT, FIT_FAR, FIT_SCOPE, FIT_THIRD,
@@ -125,12 +125,12 @@ public final class SignSmokeHarness {
                 "no loader error screen");
         if (!(minecraft.gui.screen() instanceof TitleScreen title)) { return; }
         initializing = true;
-        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("sign-smoke-26.3"),
+        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("sign-smoke-" + MINECRAFT),
                 "isolated sign game directory");
-        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals("26.3"), "exact Minecraft 26.3");
+        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals(MINECRAFT), "exact Minecraft version");
         var device = RenderSystem.getDevice().getDeviceInfo();
         require(device.name().toLowerCase(Locale.ROOT).contains("llvmpipe"), "installed software llvmpipe graphics device");
-        evidence = Path.of(System.getProperty("minetex.signSmoke.screenshot", "build/sign-smoke/26.3/client.png")).toAbsolutePath();
+        evidence = Path.of(System.getProperty("minetex.signSmoke.screenshot", "build/sign-smoke/" + MINECRAFT + "/client.png")).toAbsolutePath();
         write(sibling("-backend.txt"), "backend=" + device.backendName() + "\ndevice=" + device.name()
                 + "\ndriver=" + device.driverInfo() + "\n");
         minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
@@ -279,14 +279,14 @@ public final class SignSmokeHarness {
                 int expected = details() ? 88 : 64;
                 require(captures == expected && new HashSet<>(CAPTURED).size() == expected, "all distinct planned world captures completed");
                 String profile = details() ? "details" : "world-slice";
-                write(sibling("-" + profile + ".json"), "{\n  \"scope\": \"" + profile + "\",\n  \"minecraft\": \"26.3\",\n  \"captures\": [\n    "
+                write(sibling("-" + profile + ".json"), "{\n  \"scope\": \"" + profile + "\",\n  \"minecraft\": \"" + MINECRAFT + "\",\n  \"captures\": [\n    "
                         + String.join(",\n    ", CAPTURED.stream().map(name -> "\"" + name + "\"").toList()) + "\n  ]\n}\n");
                 write(evidence.resolveSibling(evidence.getFileName() + "." + profile + ".passed"),
-                        details() ? "DETAILS_SLICE PASS: exact26.3; four variants/both faces; native dye/darkening/world light; "
+                        details() ? "DETAILS_SLICE PASS: exact " + MINECRAFT + "; four variants/both faces; native dye/darkening/world light; "
                         + "red glow; black glow beyond16m; unlit day/night; ordinary far outline suppression; actual first/third-person "
                         + "spyglass outline policy; malformed/unsupported/oversized/obfuscated complete raw fallback. "
                         + "Captures require visual review; no beyond4m readability claim. Other sign acceptance modes remain separate.\n"
-                        : "WORLD_SLICE PASS: exact26.3; natural startup; software backend recorded; four server-created sign variants; "
+                        : "WORLD_SLICE PASS: exact " + MINECRAFT + "; natural startup; software backend recorded; four server-created sign variants; "
                         + "both faces; FIT1/2/4m and oblique; actual submitted FCS/native bounds/outline/native texture ink/screenshot ink; "
                         + "plain/dense/refused-with-valid/plain-overwide native fallback; raw server contents; ordinary disconnect. "
                         + "NOT VERIFIED: editors, filtering, invalid/unsupported/oversized cases, reload/chunk unload, "
@@ -422,11 +422,11 @@ public final class SignSmokeHarness {
             for (int index = 0; index < 4; index++) {
                 SignSubmitTrace.Row row = rows.get(face * 4 + index);
                 require(row.face() == face && row.index() == index, "actual native front/back row order");
-                int dark = AbstractSignRenderer.getDarkColor(SignText.EMPTY.withColor(dye()).withGlowingText(glowing()));
+                int dark = SignColors.dark(dye(), glowing());
                 int expectedOutline = glowing() && (dye() == DyeColor.BLACK || row.nativeOutline()) ? dark : 0;
                 require(!row.shadow() && row.mode() == Font.DisplayMode.POLYGON_OFFSET
                                 && row.light() == (glowing() ? 15728880 : row.nativeLight())
-                                && row.color() == (glowing() ? dye().getTextColor() : dark) && row.outline() == expectedOutline,
+                                && row.color() == (glowing() ? SignColors.glowing(dye()) : dark) && row.outline() == expectedOutline,
                         "actual submissions preserve native dye/darkening/glow/world light/outline/display mode");
                 if (currentCase() == Case.FIT_FAR || currentCase() == Case.FIT_BLACK || currentCase() == Case.FIT_THIRD) {
                     require(!row.nativeOutline(), "native distance/perspective suppresses ordinary outline beyond16m");

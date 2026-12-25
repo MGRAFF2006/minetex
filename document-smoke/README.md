@@ -1,6 +1,6 @@
 # Full-document client fixture
 
-This development-only fixture opens the real Minecraft 26.3 document library
+This development-only fixture opens the real Minecraft document library (26.3, 26.4 or 26.4.1)
 and reader on Fabric and Forge. It compiles a two-page LaTeX project containing
 paragraphs, an enumerated list, a custom command, aligned amsmath, a booktabs
 table, a TikZ figure, an embedded PNG and resolved cross-references.

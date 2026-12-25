@@ -1,6 +1,7 @@
 package dev.minetex.client;
 
 import com.mojang.blaze3d.font.GlyphInfo;
+import dev.minetex.core.DisplayRaster;
 import java.awt.image.BufferedImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.font.FontSet;
@@ -16,6 +17,7 @@ final class FormulaFont extends FontSet {
     private final GlyphInfo info;
     private FontSet defaultFont;
     private BakedGlyph baked;
+    private float bakedScale;
 
     static ResourceLocation createId(long number) {
         return FormulaTexture.createId(number);
@@ -51,8 +53,14 @@ final class FormulaFont extends FontSet {
 
     @Override
     public BakedGlyph getGlyph(int codepoint) {
+        float pixelScale = (float) (Math.ceil(Minecraft.getInstance().getWindow().getGuiScale()) * ChatScale.get());
+        if (bakedScale != pixelScale) {
+            close();
+        }
         if (baked == null) {
-            baked = FormulaTexture.createTextureGlyph(id, image, width, height);
+            BufferedImage fitted = DisplayRaster.fit(image, width, height, pixelScale);
+            baked = FormulaTexture.createTextureGlyph(id, fitted, width, height);
+            bakedScale = pixelScale;
         }
         return baked;
     }

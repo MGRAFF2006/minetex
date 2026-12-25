@@ -3,6 +3,7 @@ package dev.minetex.client;
 import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
+import dev.minetex.core.DisplayRaster;
 import dev.minetex.core.FormulaRenderer;
 import java.awt.image.BufferedImage;
 import java.util.ArrayDeque;
@@ -17,7 +18,6 @@ import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.client.gui.font.TextRenderable;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.client.gui.font.glyphs.BakedSheetGlyph;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
@@ -226,7 +226,9 @@ public final class FormulaGlyphs {
         private final float width;
         private final float height;
         private final GlyphInfo info;
+        private GameTexture texture;
         private BakedSheetGlyph baked;
+        private float bakedScale;
         private boolean released;
 
         private Entry(FontDescription font, Identifier id, BufferedImage image, ArrayDeque<Identifier> textureSlots) {
@@ -245,7 +247,8 @@ public final class FormulaGlyphs {
                 return;
             }
             if (baked != null) {
-                Minecraft.getInstance().getTextureManager().release(id);
+                texture.close();
+                texture = null;
                 baked = null;
             }
             if (textureSlots != null) {
@@ -276,17 +279,31 @@ public final class FormulaGlyphs {
             if (textureSlots != null && released) {
                 throw new IllegalStateException("Book glyph used after completed-frame retirement");
             }
+            // World signs have no fixed screen size, so they keep the full raster.
+            float pixelScale = 0;
+            if (textureSlots != SIGN.textureSlots) {
+                pixelScale = (float) Math.ceil(Minecraft.getInstance().getWindow().getGuiScale());
+                if (textureSlots == CHAT.textureSlots) {
+                    pixelScale *= Minecraft.getInstance().options.chatScale().get().floatValue();
+                }
+            }
+            if (baked != null && bakedScale != pixelScale) {
+                texture.close();
+                texture = null;
+                baked = null;
+            }
             if (baked == null) {
-                NativeImage pixels = new NativeImage(image.getWidth(), image.getHeight(), false);
-                for (int py = 0; py < image.getHeight(); py++) {
-                    for (int px = 0; px < image.getWidth(); px++) {
-                        pixels.setPixel(px, py, image.getRGB(px, py));
+                BufferedImage fitted = pixelScale == 0 ? image : DisplayRaster.fit(image, width, height, pixelScale);
+                NativeImage pixels = new NativeImage(fitted.getWidth(), fitted.getHeight(), false);
+                for (int py = 0; py < fitted.getHeight(); py++) {
+                    for (int px = 0; px < fitted.getWidth(); px++) {
+                        pixels.setPixel(px, py, fitted.getRGB(px, py));
                     }
                 }
-                DynamicTexture texture = new DynamicTexture(() -> id.toString(), pixels);
-                Minecraft.getInstance().getTextureManager().register(id, texture);
+                texture = new GameTexture(id, pixels);
                 baked = new BakedSheetGlyph(info, GlyphRenderTypes.createForColorTexture(id),
-                        texture.getTextureView(), 0, 1, 0, 1, 0, width, -4, height - 4);
+                        texture.view(), 0, 1, 0, 1, 0, width, -4, height - 4);
+                bakedScale = pixelScale;
             }
             return baked.createGlyph(x, y, color, shadowColor, style, 0, shadowOffset);
         }

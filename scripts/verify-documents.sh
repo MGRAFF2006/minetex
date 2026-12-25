@@ -4,7 +4,7 @@ set -euo pipefail
 # Use an already-installed engine and cached packages. This script never installs
 # a compiler or downloads TeX resources; cache warming is an explicit test setup.
 version=${1:-26.3}
-[[ "$version" == 26.3 ]] || { echo 'Document mode is currently verified only on Minecraft 26.3.' >&2; exit 2; }
+case "$version" in 26.3|26.4|26.4.1) ;; *) echo 'Document mode targets Minecraft 26.3, 26.4 and 26.4.1.' >&2; exit 2 ;; esac
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 evidence_dir="build/document-smoke/$version"
 fixture_dir="$PWD/document-smoke/fixtures"

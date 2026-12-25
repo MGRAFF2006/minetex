@@ -50,6 +50,22 @@ class PreparationGuardTest(unittest.TestCase):
     def test_missing_output_rejected(self):
         self.assertNotEqual(self.run_guard().returncode, 0)
 
+    def test_failed_method_accepted_only_without_markers_in_patched_sources(self):
+        # Minecraft 26.4: Vineflower gives up on two methods that MCPConfig patches in.
+        self.archive(self.log.parent / 'decompile.jar')
+        self.log.write_text("WARN: Method accept in class Example couldn't be decompiled.\n")
+        patched = self.stage / 'patch/output.jar'
+        patched.parent.mkdir()
+        with zipfile.ZipFile(patched, 'w') as output:
+            output.writestr('Example.java', "// $VF: Couldn't be decompiled")
+        self.assertNotEqual(self.run_guard().returncode, 0)
+        self.archive(patched, name='META-INF/MANIFEST.MF')
+        self.assertNotEqual(self.run_guard().returncode, 0)
+        self.archive(patched)
+        self.assertEqual(self.run_guard().returncode, 0)
+        self.log.write_text("java.lang.OutOfMemoryError: Java heap space\ncouldn't be decompiled\n")
+        self.assertNotEqual(self.run_guard().returncode, 0)
+
     def test_java_heap_and_failed_method_rejected(self):
         self.archive(self.log.parent / 'decompile.jar')
         for message in ['java.lang.OutOfMemoryError: Java heap space',

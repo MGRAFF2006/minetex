@@ -2,14 +2,31 @@
 
 # MineTeX
 
-Client-side LaTeX math for Minecraft Java. The first version renders equations
-inline in chat, with **Fabric and Forge builds for Minecraft 26.3, 26.2 and 26.1.x**
-(Java 25 for these releases).
+MineTeX renders LaTeX equations inline in Minecraft Java chat. Only your client
+needs the mod. Servers and players without MineTeX receive the original text.
 
-Install the matching loader and put its MineTeX jar in your client's `mods`
-folder. JLaTeXMath and its fonts are bundled; Fabric API is not required.
-Servers and other players do not need the mod: the original text is sent and
-stored normally. Players without MineTeX see the LaTeX source.
+## Install
+
+The [loader and JAR table](compat/LOADERS.md) lists build outputs. There is
+currently no public download linked here. To build locally, see [Develop](#develop).
+
+1. Find your profile's **exact Minecraft version** in the table.
+   Check its Java version and choose one available loader. Some versions support only Fabric.
+2. Install or select that Fabric Loader or Forge profile. With the game closed,
+   put **only the JAR in your loader's column** in that profile's `mods/` folder.
+   Keep the `-srg.jar` suffix where shown. Skip `-dev.jar` and `-sources.jar`.
+3. Launch that profile. MineTeX bundles JLaTeXMath and its fonts. You can use
+   chat math without Fabric API or a TeX installation.
+
+## Try your first equation
+
+Open a single-player world, press **T**, paste `\(\frac{1}{2}\)` and press **Enter**.
+The input shows the source. The sent message should show a stacked fraction.
+Reopen chat and hover over the fraction to see its source. A price like `$5`
+should stay plain text.
+
+If the sent message still shows source, check the active profile, its game
+directory and the exact JAR filename, then retry with the delimiters intact.
 
 ## Write math
 
@@ -27,7 +44,7 @@ hover text takes precedence). Normal text, colours and click actions are kept.
 Invalid, unsupported or oversized formulas display their original source.
 No TeX installation, web service or shell process is used.
 
-![MineTeX rendering math in the Minecraft 26.3 Forge client smoke fixture](assets/chat-preview.png)
+![MineTeX rendering math in the Minecraft 26.4.1 client smoke fixture](assets/chat-preview.png)
 
 The supported math dialect includes fractions, roots, scripts, Greek letters,
 sums, integrals, common operators, accents and fixed matrix/cases environments.
@@ -37,13 +54,18 @@ array column expansion and document preambles. The command allowlist is in
 
 ## Verified game versions
 
-Each exact target below passed both distribution builds, the shared eight core
-tests, both isolated vanilla client smoke flows and packaged-metadata checks.
+Each exact target below passed both distribution builds, the shared core tests,
+both isolated vanilla client smoke flows and packaged-metadata checks.
 Both screenshots per target matched byte-for-byte and were visually inspected.
+Captures for 26.2 and older predate the fix that keeps thin strokes in tall
+formulas, so they still show missing fraction bars. The
+[26.4 record](assets/26.4/README.md) lists what was rerun after that fix.
 
 | Minecraft | Java | Fabric Loader | Forge | Client capture |
 | --- | --- | --- | --- | --- |
-| 26.3 | 25 | 0.20.1 | 66.1.2 | [Verified](assets/chat-preview.png) |
+| 26.4.1 | 25 | 0.20.1 | 68.0.2 | [Verified](assets/chat-preview.png) |
+| 26.4 | 25 | 0.20.1 | 67.0.8 | [Verified](assets/26.4/26.4-chat.png) |
+| 26.3 | 25 | 0.20.1 | 66.1.2 | [Verified](assets/26.4/26.3-chat.png) |
 | 26.2 | 25 | 0.20.1 | 65.1.5 | [Verified](assets/backports/26.2-chat.png) |
 | 26.1.2 | 25 | 0.20.1 | 64.1.5 | [Verified](assets/backports/26.1.2-chat.png) |
 | 26.1.1 | 25 | 0.20.1 | 63.0.2 | [Verified](assets/backports/26.1.1-chat.png) |
@@ -53,9 +75,9 @@ Older verified targets and their client captures are listed in the
 [legacy compatibility table](compat/README.md). A target is added only after its
 own build and client verification; sharing source does not establish support.
 
-## Full documents on Minecraft 26.3
+## Full documents on Minecraft 26.3 and later
 
-Fabric and Forge builds for **26.3 only** include a local PDF library and page
+Fabric and Forge builds for **26.3, 26.4 and 26.4.1** include a local PDF library and page
 reader. Compile a LaTeX document to PDF using your preferred engine, then put it
 in `<game directory>/minetex/documents/`. Open **MineTeX documents** from the title
 screen, pause menu, or a book/lectern reading screen and select its filename.
@@ -86,7 +108,7 @@ Password-protected PDFs, interactive links/forms, selection/search, and optional
 PDFBox codecs such as JPEG 2000/JBIG2 are not supported in this first reader.
 Errors leave the original PDF untouched and let you return to the library.
 
-### Compile a local TeX project (optional, 26.3 only)
+### Compile a local TeX project (optional, 26.3 and later)
 
 The library also lists `.tex` sources in the document folder and up to two
 nested project directories. Select one, or drop a local `.tex` file onto the
@@ -133,9 +155,9 @@ The separate [document client fixture](document-smoke/README.md) exercises the
 reader using a real, multi-page LaTeX PDF. Its source and test clients are excluded
 from distributable jars.
 
-### Inline book and lectern pages (26.3)
+### Inline book and lectern pages (26.3 and later)
 
-The 26.3 source includes display-only inline math in ordinary book and lectern
+The builds for 26.3, 26.4 and 26.4.1 include display-only inline math in ordinary book and lectern
 reading screens, using the same explicit delimiters and restricted math dialect
 as chat. Plain pages keep vanilla layout. Converted pages wrap within the
 vanilla 114 × 128 pixel text area, with row positions measured from actual font
@@ -180,16 +202,20 @@ this existing limit: page math stays bounded, but navigation controls are
 offscreen. This slice retains those controls and does not promise navigation
 at every GUI scale.
 
-### Inline sign math (26.3)
+### Inline sign math (26.3 and later)
 
-MineTeX's 26.3 source renders bounded inline math on both faces of standing,
-wall, ceiling-hanging and wall-hanging signs. PR #30 merged it after independent
+MineTeX renders bounded inline math on both faces of standing, wall,
+ceiling-hanging and wall-hanging signs in 26.3, 26.4 and 26.4.1. The paragraph
+below describes the original 26.3 evidence; the [26.4 record](assets/26.4/README.md)
+covers the reruns on all three versions.
+
+PR #30 merged it after independent
 final review and a passing CI build matrix. The client runs described here used
 the pre-merge source revisions. The [integration record](assets/signs/26.3/integration/README.md)
 confirms that the audited 26.3 sources, resources and fixture inputs match those
 revisions byte for byte; the Forge build file differed only in two legacy version
 lists that exclude 26.3. Through `844f793`, later changes left the 26.3 source
-selection and packaging rules unchanged. No client run on a merged head is claimed,
+selection and packaging rules unchanged. That evidence covers no merged head,
 and this development evidence does not establish released support.
 [The fixture contract and local evidence](sign-smoke/README.md) describe the
 tested behavior and follow-up visual proof.
@@ -222,10 +248,10 @@ claim follows from these runs. [Checkpoint and hashes](assets/signs/26.3/README.
 
 - **Implemented:** received player, server and local system chat, including chat
   history rewrapping. Original message components and signatures remain intact.
-  The 26.3 source also has bounded inline book/lectern reading and sign math as
+  Builds for 26.3 and later also have bounded inline book/lectern reading and sign math as
   described above; older targets retain their existing chat scope.
 - **Pending:** broader text surfaces.
-  The 26.3 local PDF reader is available from book/lectern screens; it does not
+  The local PDF reader (26.3 and later) is available from book/lectern screens; it does not
   replace their vanilla text. Editing fields keep source text. Tooltips, item names/lore, scoreboards,
   subtitles, titles and entity labels are later candidates.
 - Compatibility is declared only for exact catalog targets. Snapshots,
@@ -264,9 +290,13 @@ Select an exact Minecraft target with `-Pminecraft_version=26.2`, for example:
 ./gradlew :fabric:runClient -Pminecraft_version=26.2
 ```
 
-The version catalog is [`versions.json`](versions.json); older API-family ports
-can add targets in `compat/versions.json`. Each loader compiles separately for
-the selected game version and embeds that exact version in its metadata.
+The build reads [`versions.json`](versions.json) and the legacy catalog
+[`compat/versions.json`](compat/versions.json). After changing
+targets, loader requirements or the mod version, regenerate the table with
+`python3 scripts/verify-loader-matrix.py --write`. Omit `--write` to check it offline.
+
+Each loader compiles separately for the selected game version and embeds that
+exact version in its metadata.
 Distributable jars are in `fabric/build/<minecraft>/libs/` and
 `forge/build/<minecraft>/libs/`, with both loader and game version in each filename.
 Use the jar matching your Minecraft version and loader.
@@ -297,8 +327,22 @@ every target, and an invalid catalog fails CI. [`scripts/ci-matrix.py`](scripts/
 holds these rules. To build all targets for a branch, run the Build workflow manually
 (**Actions → Build → Run workflow**).
 
+To publish a release, set `mod_version` in `gradle.properties` on `main`, then
+tag a `main` commit `v<mod_version>` and push the tag. The tagged commit must
+already contain this release workflow (a tag push runs the commit's own workflow),
+for example
+`git fetch origin && git tag v0.1.0 origin/main && git push origin v0.1.0`.
+Do not move a pushed release tag. The Build workflow rejects a tag that does not
+match `mod_version` or is not on `main` before building. It then builds every
+target and creates a GitHub Release with one jar per target and loader (Forge
+SRG-runtime targets ship `…-srg.jar`) and notes generated from the merged pull
+requests. If a target fails, no release is created; re-run the failed jobs to
+finish it. If the release job itself fails, check the repository's Releases first:
+a release that was already created makes a re-run fail, so delete the incomplete
+release (not the tag) before re-running. A manual Build run on a tag only builds.
+
 Version sources: [Mojang manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json),
-[Forge 26.3 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_26.3.html),
+[Forge 26.4.1 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_26.4.1.html),
 [Fabric's 26.3 example](https://github.com/FabricMC/fabric-example-mod/tree/26.3).
 Dependency versions are pinned; there is no automatic claim to support later
 Minecraft releases.
@@ -312,7 +356,7 @@ notices remain inside the nested Fabric jars and under `META-INF/licenses/` in
 the Forge jar. [Upstream source for these exact dependencies](https://github.com/opencollab/jlatexmath/tree/1.0.7)
 is available; source jars are also published on Maven Central.
 
-The 26.3 document helper bundles Apache PDFBox, FontBox and pdfbox-io 3.0.8,
+The document helper (26.3 and later) bundles Apache PDFBox, FontBox and pdfbox-io 3.0.8,
 and Commons Logging 1.4.0 under the Apache License 2.0. Their original license
 and notice files remain under distinct `META-INF/licenses/` paths inside
 `META-INF/minetex/pdf-worker.jar`. PDF processing limits follow

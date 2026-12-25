@@ -2,7 +2,7 @@
 set -euo pipefail
 
 version=${1:-26.3}
-[[ "$version" == 26.3 ]] || { echo 'Inline book verification targets exact Minecraft 26.3.' >&2; exit 2; }
+case "$version" in 26.3|26.4|26.4.1) ;; *) echo 'Inline book verification targets Minecraft 26.3, 26.4 and 26.4.1.' >&2; exit 2 ;; esac
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 evidence_dir="build/inline-smoke/$version"
 mkdir -p "$evidence_dir"

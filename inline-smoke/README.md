@@ -1,7 +1,7 @@
 # Inline book client fixture
 
-This development fixture targets exact Minecraft 26.3. It is excluded from
-normal artifacts and uses isolated `run/inline-smoke-26.3` directories and a
+This development fixture targets Minecraft 26.3, 26.4 and 26.4.1. It is excluded from
+normal artifacts and uses isolated `run/inline-smoke-<minecraft>` directories and a
 disposable X server with installed llvmpipe software rendering. The actual game
 backend and driver are recorded for each loader; a Vulkan fallback is not an
 OpenGL verification claim.

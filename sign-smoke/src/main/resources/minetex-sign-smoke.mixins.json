@@ -4,7 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": ["SignSmokeClientMixin", "SignRenderTraceMixin", "SignSubmitTraceMixin", "SignTextureTraceMixin",
     "SignLifetimeSubmitMixin", "SignLifetimePreparedMixin", "SignLifetimeShutdownMixin",
-    "SignEditAccessor", "SignFilterOverrideMixin"],
+    "SignEditAccessor", "SignEditFieldAccessor", "SignFilterOverrideMixin"],
   "injectors": { "defaultRequire": 1 },
   "minVersion": "0.8.7"
 }

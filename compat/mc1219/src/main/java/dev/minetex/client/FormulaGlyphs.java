@@ -2,6 +2,7 @@ package dev.minetex.client;
 
 import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.platform.NativeImage;
+import dev.minetex.core.DisplayRaster;
 import dev.minetex.core.FormulaRenderer;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
@@ -85,6 +86,7 @@ public final class FormulaGlyphs {
         private final float height;
         private final GlyphInfo info;
         private BakedSheetGlyph baked;
+        private float bakedScale;
 
         private Entry(FontDescription font, ResourceLocation id, BufferedImage image) {
             this.font = font;
@@ -114,17 +116,26 @@ public final class FormulaGlyphs {
         @Override
         public TextRenderable createGlyph(float x, float y, int color, int shadowColor,
                 Style style, float boldOffset, float shadowOffset) {
+            // Chat text is drawn at the GUI scale times the player's chat scale.
+            float pixelScale = (float) (Math.ceil(Minecraft.getInstance().getWindow().getGuiScale())
+                    * Minecraft.getInstance().options.chatScale().get());
+            if (baked != null && bakedScale != pixelScale) {
+                Minecraft.getInstance().getTextureManager().release(id);
+                baked = null;
+            }
             if (baked == null) {
-                NativeImage pixels = new NativeImage(image.getWidth(), image.getHeight(), false);
-                for (int py = 0; py < image.getHeight(); py++) {
-                    for (int px = 0; px < image.getWidth(); px++) {
-                        pixels.setPixel(px, py, image.getRGB(px, py));
+                BufferedImage fitted = DisplayRaster.fit(image, width, height, pixelScale);
+                NativeImage pixels = new NativeImage(fitted.getWidth(), fitted.getHeight(), false);
+                for (int py = 0; py < fitted.getHeight(); py++) {
+                    for (int px = 0; px < fitted.getWidth(); px++) {
+                        pixels.setPixel(px, py, fitted.getRGB(px, py));
                     }
                 }
                 DynamicTexture texture = new DynamicTexture(() -> id.toString(), pixels);
                 Minecraft.getInstance().getTextureManager().register(id, texture);
                 baked = new BakedSheetGlyph(info, GlyphRenderTypes.createForColorTexture(id),
                         texture.getTextureView(), 0, 1, 0, 1, 0, width, -4, height - 4);
+                bakedScale = pixelScale;
             }
             return baked.createGlyph(x, y, color, shadowColor, style, 0, shadowOffset);
         }

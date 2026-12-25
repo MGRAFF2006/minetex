@@ -1,6 +1,7 @@
 package dev.minetex.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.minetex.client.GameText;
 import dev.minetex.client.SignInlineLayout;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,14 +27,14 @@ abstract class SignRendererMixin {
                 state.maxTextLineWidth, state.textLineHeight);
         if (layout.isEmpty()) { return; }
 
-        int darkColor = AbstractSignRenderer.getDarkColor(sign);
+        int darkColor = GameText.darkSignColor(sign);
         int color = darkColor;
         int light = state.lightCoords;
         int outline = 0;
         if (sign.hasGlowingText()) {
-            color = sign.getColor().getTextColor();
+            color = GameText.glowingSignColor(sign);
             light = 15728880;
-            if (color == DyeColor.BLACK.getTextColor() || state.drawOutline) {
+            if (sign.getColor() == DyeColor.BLACK || state.drawOutline) {
                 outline = darkColor;
             }
         }

@@ -1,6 +1,9 @@
-# Latest sign implementation checkpoint
+# Sign client fixture
 
-This is development verification for Minecraft 26.3 only. Both real Fabric and
+The [26.4 record](../assets/26.4/README.md) lists the latest runs, on 26.3, 26.4 and
+26.4.1. Everything below describes the original 26.3 checkpoint.
+
+This was development verification for Minecraft 26.3 only. Both real Fabric and
 Forge clients compiled and passed the local runtime assertions below. Main
 source integration merged in PR #30 after independent final review and CI.
 The [integration binding](../assets/signs/26.3/integration/README.md) distinguishes
@@ -131,7 +134,8 @@ bash scripts/verify-sign-profiles.sh interaction
 bash scripts/verify-sign-profiles.sh lifetime
 ```
 
-`-PsignSmoke` is latest-only and uses `run/sign-smoke-26.3`. Its package and mixin
+Pass `26.4` or `26.4.1` as the last argument for those versions; the default is 26.3.
+`-PsignSmoke` needs a document-mode target and uses `run/sign-smoke-<minecraft>`. Its package and mixin
 configuration were absent from both final release JARs and their metadata.
 The first recipe captured 64 world states per loader. Details captured another
 88 per loader; actual editor, command, filtering, chunk and saved-world flows

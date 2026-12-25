@@ -5,6 +5,8 @@ import dev.minetex.smoke.mixin.ChatAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.Identifier;
 
 /** Version-specific client access; the assertions stay shared. */
 final class SmokePlatform {
@@ -32,5 +34,9 @@ final class SmokePlatform {
         ((ChatAccessor) chat(minecraft)).minetexSmoke$extract(graphics,
                 minecraft.getWindow().getGuiScaledHeight(), guiTicks(minecraft),
                 ChatComponent.DisplayMode.FOREGROUND);
+    }
+
+    static boolean isUploaded(Minecraft minecraft, Identifier id) {
+        return minecraft.getTextureManager().getTexture(id) instanceof DynamicTexture;
     }
 }

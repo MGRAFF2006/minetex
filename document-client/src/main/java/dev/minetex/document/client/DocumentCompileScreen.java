@@ -17,7 +17,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /** An explicit, local compilation. Selecting a source never starts an executable. */
-public final class DocumentCompileScreen extends Screen {
+public final class DocumentCompileScreen extends DocumentScreen {
     private final Screen library;
     private final Path source;
     private final Object lifecycle = new Object();
@@ -183,7 +183,7 @@ public final class DocumentCompileScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void drawDocument(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, width, height, 0xff20252b);
         graphics.centeredText(font, title, width / 2, 36, 0xffffffff);
         graphics.text(font, font.plainSubstrByWidth("Source: " + source.getFileName(), width - 32), 16, 56, 0xffc3cbd5);
@@ -198,7 +198,6 @@ public final class DocumentCompileScreen extends Screen {
             graphics.textWithWordWrap(font, Component.literal(excerpt), 16, 166 + Math.max(32, statusHeight), width - 32, 0xffc3cbd5);
         }
         graphics.disableScissor();
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override

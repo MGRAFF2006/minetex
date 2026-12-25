@@ -5,5 +5,5 @@
   "name": "MineTeX document verification fixture",
   "environment": "client",
   "mixins": ["minetex-document-smoke.mixins.json"],
-  "depends": { "minetex": "*", "minecraft": "26.3", "java": ">=25" }
+  "depends": { "minetex": "*", "minecraft": "${minecraft_version}", "java": ">=${java_version}" }
 }

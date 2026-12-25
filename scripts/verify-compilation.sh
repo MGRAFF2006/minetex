@@ -2,7 +2,7 @@
 set -euo pipefail
 
 version=${1:-26.3}
-[[ "$version" == 26.3 ]] || { echo 'Local compilation is currently verified only on Minecraft 26.3.' >&2; exit 2; }
+case "$version" in 26.3|26.4|26.4.1) ;; *) echo 'Local compilation targets Minecraft 26.3, 26.4 and 26.4.1.' >&2; exit 2 ;; esac
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export MINETEX_COMPILE_SMOKE=1
 export MINETEX_COMPILE_PROJECT="$PWD/document-smoke/fixtures/full-document.tex"

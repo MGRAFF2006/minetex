@@ -19,7 +19,6 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
 import net.minecraft.client.multiplayer.chat.GuiMessageTag;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
@@ -257,7 +256,7 @@ public final class SmokeHarness {
         List<FontDescription> fonts = formulaFonts(access(minecraft).minetexSmoke$lines().stream()
                 .map(GuiMessage.Line::content).toList());
         long uploaded = fonts.stream().map(font -> ((FontDescription.Resource) font).id())
-                .distinct().filter(id -> minecraft.getTextureManager().getTexture(id) instanceof DynamicTexture).count();
+                .distinct().filter(id -> SmokePlatform.isUploaded(minecraft, id)).count();
         require(uploaded >= 4, "actual chat rendering uploads multiple formula textures to the GPU");
     }
 
