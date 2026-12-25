@@ -1,6 +1,9 @@
-# Latest sign implementation checkpoint
+# Sign client fixture
 
-This is development verification for Minecraft 26.3 only. Both real Fabric and
+The [26.4 record](../assets/26.4/README.md) lists the latest runs, on 26.3, 26.4 and
+26.4.1. Everything below describes the original 26.3 checkpoint.
+
+This was development verification for Minecraft 26.3 only. Both real Fabric and
 Forge clients compiled and passed the local runtime assertions below. Main
 source integration merged in PR #30 after independent final review and CI.
 The [integration binding](../assets/signs/26.3/integration/README.md) distinguishes

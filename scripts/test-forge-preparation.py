@@ -50,7 +50,7 @@ class PreparationGuardTest(unittest.TestCase):
     def test_missing_output_rejected(self):
         self.assertNotEqual(self.run_guard().returncode, 0)
 
-    def test_failed_method_accepted_only_when_the_patch_step_supplies_it(self):
+    def test_failed_method_accepted_only_without_markers_in_patched_sources(self):
         # Minecraft 26.4: Vineflower gives up on two methods that MCPConfig patches in.
         self.archive(self.log.parent / 'decompile.jar')
         self.log.write_text("WARN: Method accept in class Example couldn't be decompiled.\n")

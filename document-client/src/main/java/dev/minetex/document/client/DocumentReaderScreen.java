@@ -348,7 +348,6 @@ public class DocumentReaderScreen extends DocumentScreen {
         private GameTexture texture;
         private int textureWidth;
         private int textureHeight;
-        private int textureScale;
 
         private PageTexture(BufferedImage image) { this.image = image; }
 
@@ -356,13 +355,15 @@ public class DocumentReaderScreen extends DocumentScreen {
         private int height() { return image.getHeight(); }
 
         private GameTexture at(int width, int height, int guiScale) {
-            if (texture == null || width != textureWidth || height != textureHeight || guiScale != textureScale) {
-                GameTexture fitted = upload(DisplayRaster.fit(image, width, height, guiScale));
+            // Past the page's own resolution every zoom level shares the full texture.
+            int fittedWidth = Math.min(width(), width * guiScale);
+            int fittedHeight = Math.min(height(), height * guiScale);
+            if (texture == null || fittedWidth != textureWidth || fittedHeight != textureHeight) {
+                GameTexture fitted = upload(DisplayRaster.fit(image, fittedWidth, fittedHeight, 1));
                 if (texture != null) { texture.close(); }
                 texture = fitted;
-                textureWidth = width;
-                textureHeight = height;
-                textureScale = guiScale;
+                textureWidth = fittedWidth;
+                textureHeight = fittedHeight;
             }
             return texture;
         }
