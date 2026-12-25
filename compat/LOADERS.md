@@ -11,6 +11,8 @@ These are build filenames. [Install MineTeX](../README.md#install) and
 
 | Minecraft | Java | Fabric JAR | Forge version and JAR |
 | --- | --- | --- | --- |
+| 26.4.1 | 25 | `minetex-fabric-26.4.1-0.1.0.jar` | 68.0.2 · `minetex-forge-26.4.1-0.1.0.jar` |
+| 26.4 | 25 | `minetex-fabric-26.4-0.1.0.jar` | 67.0.8 · `minetex-forge-26.4-0.1.0.jar` |
 | 26.3 | 25 | `minetex-fabric-26.3-0.1.0.jar` | 66.1.2 · `minetex-forge-26.3-0.1.0.jar` |
 | 26.2 | 25 | `minetex-fabric-26.2-0.1.0.jar` | 65.1.5 · `minetex-forge-26.2-0.1.0.jar` |
 | 26.1.2 | 25 | `minetex-fabric-26.1.2-0.1.0.jar` | 64.1.5 · `minetex-forge-26.1.2-0.1.0.jar` |
