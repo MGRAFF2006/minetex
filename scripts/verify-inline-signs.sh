@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 version=${1:-26.3}
-[[ "$version" == 26.3 ]] || { echo 'Sign verification targets exact Minecraft 26.3.' >&2; exit 2; }
-evidence_dir=build/sign-smoke/26.3
+case "$version" in 26.3|26.4|26.4.1) ;; *) echo 'Sign verification targets Minecraft 26.3, 26.4 and 26.4.1.' >&2; exit 2 ;; esac
+evidence_dir="build/sign-smoke/$version"
 mkdir -p "$evidence_dir"
 read -r -a loaders <<< "${MINETEX_SIGN_LOADERS:-fabric forge}"
 [[ ${#loaders[@]} -gt 0 ]] || { echo 'Select at least one loader.' >&2; exit 2; }
@@ -20,13 +20,13 @@ if [[ -f "$evidence_dir/world-verified.json" ]]; then
 fi
 
 # Produce clean release artifacts first, then compile both selected fixtures before any client.
-./gradlew "${tasks[@]}" -Pminecraft_version=26.3 --max-workers=1 --no-daemon --offline \
+./gradlew "${tasks[@]}" -Pminecraft_version="$version" --max-workers=1 --no-daemon --offline \
     > "$evidence_dir/build.log" 2>&1
-./gradlew "${fixture_tasks[@]}" -PsignSmoke -Pminecraft_version=26.3 --max-workers=1 --no-daemon --offline \
+./gradlew "${fixture_tasks[@]}" -PsignSmoke -Pminecraft_version="$version" --max-workers=1 --no-daemon --offline \
     > "$evidence_dir/fixture-build.log" 2>&1
 
 for loader in "${loaders[@]}"; do
-    run_dir="$loader/run/sign-smoke-26.3"
+    run_dir="$loader/run/sign-smoke-$version"
     mkdir -p "$run_dir"
     cat > "$run_dir/options.txt" <<'OPTIONS'
 soundCategory_master:0.0
@@ -40,22 +40,23 @@ lang:en_us
 OPTIONS
     LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 900s \
         xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' \
-        ./gradlew ":$loader:runClient" -PsignSmoke -Pminecraft_version=26.3 \
+        ./gradlew ":$loader:runClient" -PsignSmoke -Pminecraft_version="$version" \
         --max-workers=1 --no-daemon --offline > "$evidence_dir/$loader.log" 2>&1
 done
 
-python3 - "${loaders[@]}" <<'PY'
+python3 - "$version" "${loaders[@]}" <<'PY'
 from pathlib import Path
 from zipfile import ZipFile
 import hashlib
 import json
 import sys
 
-folder = Path('build/sign-smoke/26.3')
+version = sys.argv[1]
+folder = Path(f'build/sign-smoke/{version}')
 mod_version = next(line.split('=', 1)[1] for line in Path('gradle.properties').read_text().splitlines()
                    if line.startswith('mod_version='))
 artifacts = {}
-for loader in sys.argv[1:]:
+for loader in sys.argv[2:]:
     assert (folder / f'{loader}.png.world-slice.passed').is_file(), f'{loader}: no fresh world-slice marker'
     log = (folder / f'{loader}.log').read_text()
     assert 'MINETEX_SIGN_SMOKE natural TitleScreen' in log, f'{loader}: startup unverified'
@@ -70,7 +71,7 @@ for loader in sys.argv[1:]:
         image = folder / f'{loader}-{name}.png'
         assert image.is_file() and image.stat().st_size > 0, f'{loader}: missing {name}'
         assert f'MINETEX_SIGN_SMOKE captured {name};' in log, f'{loader}: stale {name}'
-    artifact = Path(f'{loader}/build/26.3/libs/minetex-{loader}-26.3-{mod_version}.jar')
+    artifact = Path(f'{loader}/build/{version}/libs/minetex-{loader}-{version}-{mod_version}.jar')
     with ZipFile(artifact) as jar:
         names = jar.namelist()
         assert len(names) == len(set(names))
@@ -87,7 +88,7 @@ for loader in sys.argv[1:]:
     artifacts[loader] = {'sha256': hashlib.sha256(artifact.read_bytes()).hexdigest(),
                          'captures': len(expected), 'renderer': backend, 'world_slice': 'passed'}
 (folder / 'world-verified.json').write_text(json.dumps({
-    'minecraft': '26.3', 'scope': 'first world-render slice only; full sign acceptance remains unverified',
+    'minecraft': version, 'scope': 'first world-render slice only; full sign acceptance remains unverified',
     'loaders': artifacts,
 }, indent=2) + '\n')
 print('PASS first sign world-render slice; editor, filtering, lighting, budget and queued-failure gates remain separate')

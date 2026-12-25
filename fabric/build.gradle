@@ -1,6 +1,6 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.19.3' apply false
-    id 'net.fabricmc.fabric-loom-remap' version '1.19.3' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7' apply false
 }
 apply plugin: rootProject.minecraftTarget.remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 apply from: rootProject.file('gradle/game-sources.gradle')
@@ -34,6 +34,7 @@ processResources {
 
 loom.runs.client.runDir(project.hasProperty('smoke')
         ? "run/smoke-${rootProject.minecraft_version}" : "run/${rootProject.minecraft_version}")
+if (fixtureRun) { loom.runs.client.vmArg("-D${allowSoftwareVulkan}=true") }
 
 // Development-only client fixture; never included in the distributable jar.
 if (project.hasProperty('smoke')) {
@@ -80,16 +81,27 @@ if (rootProject.minecraftTarget.document_mode) {
     }
 }
 
+def configureDocumentFixture = { sourceSet, String fixture ->
+    configureFixtureSources(sourceSet, fixture)
+    tasks.named(sourceSet.processResourcesTaskName) {
+        inputs.property 'minecraft_version', rootProject.minecraft_version
+        inputs.property 'java_version', rootProject.minecraftTarget.java
+        filesMatching('fabric.mod.json') {
+            expand minecraft_version: rootProject.minecraft_version,
+                    java_version: rootProject.minecraftTarget.java
+        }
+    }
+}
+
 // Separate document fixture so existing chat smoke continues unchanged.
 if (project.hasProperty('documentSmoke') && rootProject.minecraftTarget.document_mode) {
     sourceSets {
         documentSmoke {
-            java.srcDir rootProject.file('document-smoke/src/main/java')
-            resources.srcDir rootProject.file('document-smoke/src/main/resources')
             compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
             runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
         }
     }
+    configureDocumentFixture(sourceSets.documentSmoke, 'document-smoke')
     loom {
         mods {
             minetex { sourceSet sourceSets.main }
@@ -98,24 +110,24 @@ if (project.hasProperty('documentSmoke') && rootProject.minecraftTarget.document
         runs {
             client {
                 source sourceSets.documentSmoke
-                runDir 'run/document-smoke-26.3'
+                runDir "run/document-smoke-${rootProject.minecraft_version}"
                 programArgs '--width', '1280', '--height', '720'
-                vmArg "-Dminetex.documentSmoke.screenshot=${rootProject.file('build/document-smoke/26.3/fabric.png')}"
+                vmArg "-Dminetex.fixture.minecraft=${rootProject.minecraft_version}"
+                vmArg "-Dminetex.documentSmoke.screenshot=${rootProject.file("build/document-smoke/${rootProject.minecraft_version}/fabric.png")}"
             }
         }
     }
 }
 
 // The inline book fixture has its own isolated run directory and is never shipped.
-if (project.hasProperty('inlineSmoke') && rootProject.minecraft_version == '26.3') {
+if (project.hasProperty('inlineSmoke') && rootProject.minecraftTarget.document_mode) {
     sourceSets {
         inlineSmoke {
-            java.srcDir rootProject.file('inline-smoke/src/main/java')
-            resources.srcDir rootProject.file('inline-smoke/src/main/resources')
             compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
             runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
         }
     }
+    configureDocumentFixture(sourceSets.inlineSmoke, 'inline-smoke')
     loom {
         mods {
             minetex { sourceSet sourceSets.main }
@@ -124,24 +136,24 @@ if (project.hasProperty('inlineSmoke') && rootProject.minecraft_version == '26.3
         runs {
             client {
                 source sourceSets.inlineSmoke
-                runDir 'run/inline-smoke-26.3'
+                runDir "run/inline-smoke-${rootProject.minecraft_version}"
                 programArgs '--width', '1280', '--height', '720'
-                vmArg "-Dminetex.inlineSmoke.screenshot=${rootProject.file('build/inline-smoke/26.3/fabric.png')}"
+                vmArg "-Dminetex.fixture.minecraft=${rootProject.minecraft_version}"
+                vmArg "-Dminetex.inlineSmoke.screenshot=${rootProject.file("build/inline-smoke/${rootProject.minecraft_version}/fabric.png")}"
             }
         }
     }
 }
 
-// Separate latest-only world-sign fixture; production metadata remains unchanged.
-if (project.hasProperty('signSmoke') && rootProject.minecraft_version == '26.3') {
+// Separate world-sign fixture; production metadata remains unchanged.
+if (project.hasProperty('signSmoke') && rootProject.minecraftTarget.document_mode) {
     sourceSets {
         signSmoke {
-            java.srcDir rootProject.file('sign-smoke/src/main/java')
-            resources.srcDir rootProject.file('sign-smoke/src/main/resources')
             compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
             runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
         }
     }
+    configureDocumentFixture(sourceSets.signSmoke, 'sign-smoke')
     loom {
         mods {
             minetex { sourceSet sourceSets.main }
@@ -150,9 +162,10 @@ if (project.hasProperty('signSmoke') && rootProject.minecraft_version == '26.3')
         runs {
             client {
                 source sourceSets.signSmoke
-                runDir 'run/sign-smoke-26.3'
+                runDir "run/sign-smoke-${rootProject.minecraft_version}"
                 programArgs '--width', '1280', '--height', '720'
-                vmArg "-Dminetex.signSmoke.screenshot=${rootProject.file('build/sign-smoke/26.3/fabric.png')}"
+                vmArg "-Dminetex.fixture.minecraft=${rootProject.minecraft_version}"
+                vmArg "-Dminetex.signSmoke.screenshot=${rootProject.file("build/sign-smoke/${rootProject.minecraft_version}/fabric.png")}"
             }
         }
     }

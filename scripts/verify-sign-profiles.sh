@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-profile=${1:?Usage: scripts/verify-sign-profiles.sh details\|lifetime\|interaction}
+profile=${1:?Usage: scripts/verify-sign-profiles.sh details\|lifetime\|interaction [version]}
+version=${2:-26.3}
+case "$version" in 26.3|26.4|26.4.1) ;; *) echo 'Choose Minecraft 26.3, 26.4 or 26.4.1.' >&2; exit 2 ;; esac
 case "$profile" in
     details) flag=MINETEX_SIGN_DETAILS ;;
     lifetime) flag=MINETEX_SIGN_LIFETIME ;;
     interaction) flag=MINETEX_SIGN_INTERACTION ;;
     *) echo 'Choose details, lifetime or interaction.' >&2; exit 2 ;;
 esac
-folder=build/sign-smoke/26.3
+folder="build/sign-smoke/$version"
 mkdir -p "$folder"
 read -r -a loaders <<< "${MINETEX_SIGN_LOADERS:-fabric forge}"
 [[ ${#loaders[@]} -gt 0 ]] || { echo 'Select at least one loader.' >&2; exit 2; }
@@ -21,11 +23,11 @@ for loader in "${loaders[@]}"; do
     esac
     rm -f "$folder/$loader.png.$profile.passed"
 done
-./gradlew "${tasks[@]}" -PsignSmoke -Pminecraft_version=26.3 --max-workers=1 --no-daemon --offline \
+./gradlew "${tasks[@]}" -PsignSmoke -Pminecraft_version="$version" --max-workers=1 --no-daemon --offline \
     > "$folder/$profile-build.log" 2>&1
 for loader in "${loaders[@]}"; do
-    mkdir -p "$loader/run/sign-smoke-26.3"
-    cat > "$loader/run/sign-smoke-26.3/options.txt" <<'OPTIONS'
+    mkdir -p "$loader/run/sign-smoke-$version"
+    cat > "$loader/run/sign-smoke-$version/options.txt" <<'OPTIONS'
 soundCategory_master:0.0
 narrator:0
 pauseOnLostFocus:false
@@ -38,7 +40,7 @@ OPTIONS
     env MINETEX_SIGN_DETAILS=0 MINETEX_SIGN_LIFETIME=0 MINETEX_SIGN_INTERACTION=0 "$flag=1" \
         LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 900s \
         xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' \
-        ./gradlew ":$loader:runClient" -PsignSmoke -Pminecraft_version=26.3 \
+        ./gradlew ":$loader:runClient" -PsignSmoke -Pminecraft_version="$version" \
         --max-workers=1 --no-daemon --offline > "$folder/$loader-$profile.log" 2>&1
     python3 - "$folder" "$loader" "$profile" <<'PY'
 from pathlib import Path

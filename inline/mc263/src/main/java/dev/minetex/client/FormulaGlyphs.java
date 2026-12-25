@@ -11,13 +11,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.client.gui.font.TextRenderable;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.client.gui.font.glyphs.BakedSheetGlyph;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
@@ -226,6 +224,7 @@ public final class FormulaGlyphs {
         private final float width;
         private final float height;
         private final GlyphInfo info;
+        private GameTexture texture;
         private BakedSheetGlyph baked;
         private boolean released;
 
@@ -245,7 +244,8 @@ public final class FormulaGlyphs {
                 return;
             }
             if (baked != null) {
-                Minecraft.getInstance().getTextureManager().release(id);
+                texture.close();
+                texture = null;
                 baked = null;
             }
             if (textureSlots != null) {
@@ -283,10 +283,9 @@ public final class FormulaGlyphs {
                         pixels.setPixel(px, py, image.getRGB(px, py));
                     }
                 }
-                DynamicTexture texture = new DynamicTexture(() -> id.toString(), pixels);
-                Minecraft.getInstance().getTextureManager().register(id, texture);
+                texture = new GameTexture(id, pixels);
                 baked = new BakedSheetGlyph(info, GlyphRenderTypes.createForColorTexture(id),
-                        texture.getTextureView(), 0, 1, 0, 1, 0, width, -4, height - 4);
+                        texture.view(), 0, 1, 0, 1, 0, width, -4, height - 4);
             }
             return baked.createGlyph(x, y, color, shadowColor, style, 0, shadowOffset);
         }

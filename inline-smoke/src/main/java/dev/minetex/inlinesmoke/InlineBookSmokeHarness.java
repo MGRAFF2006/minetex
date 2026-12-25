@@ -10,6 +10,7 @@ import dev.minetex.inlinesmoke.mixin.BookEditAccessor;
 import dev.minetex.inlinesmoke.mixin.BookViewAccessor;
 import dev.minetex.inlinesmoke.mixin.ChatAccessor;
 import dev.minetex.inlinesmoke.mixin.TextStateAccessor;
+import dev.minetex.smoke.api.FixtureApi;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,7 +40,6 @@ import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 import net.minecraft.client.gui.screens.inventory.BookSignScreen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.client.gui.screens.inventory.LecternScreen;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.core.BlockPos;
@@ -77,6 +77,7 @@ import org.joml.Matrix3x2f;
 
 /** Isolated real-client fixture. Server mutations only prepare data; UI actions use vanilla handlers. */
 public final class InlineBookSmokeHarness {
+    private static final String MINECRAFT = System.getProperty("minetex.fixture.minecraft");
     private static final Component PLAIN = Component.literal("Plain book first row\nPlain book second row\nUnicode: ä ö ü ß");
     private static final Style LINK = Style.EMPTY.withColor(0x1850a0)
             .withClickEvent(new ClickEvent.ChangePage(2))
@@ -121,13 +122,13 @@ public final class InlineBookSmokeHarness {
         require(screen == null || !screen.getClass().getSimpleName().equals("LoadingErrorScreen"), "no loader error screen");
         if (!(screen instanceof TitleScreen)) { return; }
         initializing = true;
-        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("inline-smoke-26.3"),
+        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("inline-smoke-" + MINECRAFT),
                 "fixture uses its isolated game directory");
-        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals("26.3"), "fixture runs exact Minecraft 26.3");
+        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals(MINECRAFT), "fixture runs exact Minecraft version");
         var graphicsDevice = RenderSystem.getDevice().getDeviceInfo();
         require(graphicsDevice.name().toLowerCase(java.util.Locale.ROOT).contains("llvmpipe"),
                 "fixture uses installed software llvmpipe device: " + graphicsDevice.name());
-        evidence = Path.of(System.getProperty("minetex.inlineSmoke.screenshot", "build/inline-smoke/26.3/client.png")).toAbsolutePath();
+        evidence = Path.of(System.getProperty("minetex.inlineSmoke.screenshot", "build/inline-smoke/" + MINECRAFT + "/client.png")).toAbsolutePath();
         try {
             Files.createDirectories(evidence.getParent());
             Files.writeString(evidence.resolveSibling(evidence.getFileName().toString().replace(".png", "-backend.txt")),
@@ -278,8 +279,8 @@ public final class InlineBookSmokeHarness {
             }
             case 13 -> {
                 var field = ((BookEditAccessor) editor).minetexInlineSmoke$editor();
-                require(field.keyPressed(new KeyEvent(InputConstants.KEY_A, 'a', InputConstants.MOD_CONTROL)), "source editor handles Select All");
-                require(field.keyPressed(new KeyEvent(InputConstants.KEY_C, 'c', InputConstants.MOD_CONTROL)), "source editor handles Copy");
+                require(field.keyPressed(FixtureApi.key(InputConstants.KEY_A, 'a', InputConstants.MOD_CONTROL)), "source editor handles Select All");
+                require(field.keyPressed(FixtureApi.key(InputConstants.KEY_C, 'c', InputConstants.MOD_CONTROL)), "source editor handles Copy");
                 require(minecraft.keyboardHandler.getClipboard().equals(EDIT_SOURCE), "copy obtains exact source rather than display glyphs");
                 field.setValue(EDIT_SOURCE + " edited");
                 require(((BookEditAccessor) editor).minetexInlineSmoke$pages().getFirst().equals(EDIT_SOURCE + " edited"),
@@ -591,7 +592,7 @@ public final class InlineBookSmokeHarness {
             FormattedText raw = ComponentUtils.mergeStyles(access(screen).minetexInlineSmoke$book()
                     .getPage(access(screen).minetexInlineSmoke$page()), Style.EMPTY.withoutShadow().withColor(0xff000000));
             FormattedText converted = FormulaText.renderBook(raw, 114);
-            log("unexpected raw fitting case: raw=" + raw.getString() + "; converted=" + converted.getString()
+            log("unexpected raw fitting case: raw=" + FixtureApi.string(raw) + "; converted=" + FixtureApi.string(converted)
                     + "; books=" + FormulaGlyphs.bookCount() + "; retired=" + FormulaGlyphs.retiredBookCount());
             for (FormattedCharSequence line : minecraft.font.split(converted, 114)) {
                 log("fitting-case diagnostic line=" + plain(line) + "; advance=" + minecraft.font.width(line)
@@ -651,7 +652,7 @@ public final class InlineBookSmokeHarness {
     }
 
     private static void clickButton(Screen screen, Button button) {
-        require(button.visible && button.active, "clicked vanilla button is available");
+        require(FixtureApi.isVisible(button) && button.active, "clicked vanilla button is available");
         MouseButtonEvent event = mouse(button.getX() + button.getWidth() / 2.0, button.getY() + button.getHeight() / 2.0);
         require(screen.mouseClicked(event, false), "actual screen handles button click");
         screen.mouseReleased(event);
@@ -717,8 +718,7 @@ public final class InlineBookSmokeHarness {
         int y = (int)((glyph.top() + glyph.bottom()) / 2);
         GuiRenderState state = new GuiRenderState();
         GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(minecraft, state, x, y);
-        book.extractRenderState(graphics, x, y, 0);
-        graphics.extractDeferredElements(x, y, 0);
+        FixtureApi.extract(book, graphics, x, y);
         List<ScreenRectangle> tooltips = new ArrayList<>();
         state.forEachText(text -> {
             if (plain(((TextStateAccessor) (Object) text).minetexInlineSmoke$text()).contains("Formula link: page two")) {
@@ -855,7 +855,7 @@ public final class InlineBookSmokeHarness {
         try {
             Files.createDirectories(evidence.getParent());
             Files.writeString(evidence.resolveSibling(evidence.getFileName() + ".passed"),
-                    "PASS Minecraft 26.3: natural startup, integrated test world, actual book visitor/prepared bounds/ink, "
+                    "PASS Minecraft " + MINECRAFT + ": natural startup, integrated test world, actual book visitor/prepared bounds/ink, "
                     + "plain/mixed/raw fallback/wrap, styles/click/ChangePage/page buttons, GUI scale/font/language/reload/chat clear, "
                     + "bounded registry close/reopen, raw source editor copy/edit/save/sign/server roundtrip, actual hover tooltip, PDF entry/Back, "
                     + "actual server lectern page/content/Take Book/inventory/replacement flows.\n");

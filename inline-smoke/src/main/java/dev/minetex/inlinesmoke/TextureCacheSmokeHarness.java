@@ -18,6 +18,7 @@ import net.minecraft.sounds.SoundSource;
 
 /** Repeated real book extraction must not grow vanilla's texture-keyed render-type caches. */
 public final class TextureCacheSmokeHarness {
+    private static final String MINECRAFT = System.getProperty("minetex.fixture.minecraft");
     private static final Set<Identifier> TEXTURES = new HashSet<>();
     private static final Set<FontDescription> FONTS = new HashSet<>();
     private static boolean started;
@@ -45,9 +46,9 @@ public final class TextureCacheSmokeHarness {
         var screen = minecraft.gui.screen();
         require(screen == null || !screen.getClass().getSimpleName().equals("LoadingErrorScreen"), "no loader error screen");
         if (!(screen instanceof TitleScreen)) { return; }
-        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("inline-smoke-26.3"),
+        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("inline-smoke-" + MINECRAFT),
                 "isolated game directory");
-        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals("26.3"), "exact game version");
+        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals(MINECRAFT), "exact game version");
         minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
         minecraft.options.narrator().set(NarratorStatus.OFF);
         started = true;

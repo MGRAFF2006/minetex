@@ -15,7 +15,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /** Local files are opened only after a player selects one. Nothing comes from a server. */
-public class DocumentLibraryScreen extends Screen {
+public class DocumentLibraryScreen extends DocumentScreen {
     private final Screen origin;
     private List<Path> documents = List.of();
     private int offset;
@@ -121,13 +121,12 @@ public class DocumentLibraryScreen extends Screen {
     public Component getNarrationMessage() { return Component.literal(title.getString() + ". " + status); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void drawDocument(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, width, height, 0xff20252b);
         graphics.centeredText(font, title, width / 2, 36, 0xffffffff);
         graphics.text(font, "Local document folder:", 16, 52, 0xffc3cbd5);
         graphics.text(font, font.plainSubstrByWidth(libraryFolder().toString(), width - 32), 16, 64, 0xffc3cbd5);
         graphics.textWithWordWrap(font, Component.literal(status), 16, height - 52, width - 32, 0xfff2dfaa);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override

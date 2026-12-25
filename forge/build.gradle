@@ -37,6 +37,7 @@ minecraft {
                 })
             }
             args '--mixin.config=minetex.mixins.json'
+            if (fixtureRun) { systemProperty allowSoftwareVulkan, 'true' }
         }
         register('client') {
             if (rootProject.minecraft_version in ['1.18.2', '1.18.1', '1.18', '1.17.1']) {
@@ -124,34 +125,34 @@ if (rootProject.minecraftTarget.document_mode) {
 }
 
 if (project.hasProperty('documentSmoke') && rootProject.minecraftTarget.document_mode) {
-    sourceSets.main.java.srcDir rootProject.file('document-smoke/src/main/java')
-    sourceSets.main.resources.srcDir rootProject.file('document-smoke/src/main/resources')
+    configureFixtureSources(sourceSets.main, 'document-smoke')
     minecraft.runs.configureEach {
-        workingDir = layout.projectDirectory.dir('run/document-smoke-26.3')
+        workingDir = layout.projectDirectory.dir("run/document-smoke-${rootProject.minecraft_version}")
         args '--mixin.config=minetex-document-smoke.mixins.json'
         args '--width', '1280', '--height', '720'
-        systemProperty 'minetex.documentSmoke.screenshot', rootProject.file('build/document-smoke/26.3/forge.png').absolutePath
+        systemProperty 'minetex.fixture.minecraft', rootProject.minecraft_version
+        systemProperty 'minetex.documentSmoke.screenshot', rootProject.file("build/document-smoke/${rootProject.minecraft_version}/forge.png").absolutePath
     }
 }
 
-if (project.hasProperty('inlineSmoke') && rootProject.minecraft_version == '26.3') {
-    sourceSets.main.java.srcDir rootProject.file('inline-smoke/src/main/java')
-    sourceSets.main.resources.srcDir rootProject.file('inline-smoke/src/main/resources')
+if (project.hasProperty('inlineSmoke') && rootProject.minecraftTarget.document_mode) {
+    configureFixtureSources(sourceSets.main, 'inline-smoke')
     minecraft.runs.configureEach {
-        workingDir = layout.projectDirectory.dir('run/inline-smoke-26.3')
+        workingDir = layout.projectDirectory.dir("run/inline-smoke-${rootProject.minecraft_version}")
         args '--mixin.config=minetex-inline-smoke.mixins.json'
         args '--width', '1280', '--height', '720'
-        systemProperty 'minetex.inlineSmoke.screenshot', rootProject.file('build/inline-smoke/26.3/forge.png').absolutePath
+        systemProperty 'minetex.fixture.minecraft', rootProject.minecraft_version
+        systemProperty 'minetex.inlineSmoke.screenshot', rootProject.file("build/inline-smoke/${rootProject.minecraft_version}/forge.png").absolutePath
     }
 }
 
-if (project.hasProperty('signSmoke') && rootProject.minecraft_version == '26.3') {
-    sourceSets.main.java.srcDir rootProject.file('sign-smoke/src/main/java')
-    sourceSets.main.resources.srcDir rootProject.file('sign-smoke/src/main/resources')
+if (project.hasProperty('signSmoke') && rootProject.minecraftTarget.document_mode) {
+    configureFixtureSources(sourceSets.main, 'sign-smoke')
     minecraft.runs.configureEach {
-        workingDir = layout.projectDirectory.dir('run/sign-smoke-26.3')
+        workingDir = layout.projectDirectory.dir("run/sign-smoke-${rootProject.minecraft_version}")
         args '--mixin.config=minetex-sign-smoke.mixins.json'
         args '--width', '1280', '--height', '720'
-        systemProperty 'minetex.signSmoke.screenshot', rootProject.file('build/sign-smoke/26.3/forge.png').absolutePath
+        systemProperty 'minetex.fixture.minecraft', rootProject.minecraft_version
+        systemProperty 'minetex.signSmoke.screenshot', rootProject.file("build/sign-smoke/${rootProject.minecraft_version}/forge.png").absolutePath
     }
 }

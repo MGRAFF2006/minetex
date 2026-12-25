@@ -1,4 +1,6 @@
 {
+  "26.4.1": { "document_mode": true, "forge": "26.4.1-68.0.2", "forge_loader": 68, "java": 25, "source_set": ["common", "inline/mc263", "inline/mc264"], "smoke_set": ["smoke", "smoke/mc264"], "smoke_platform": "26.4", "fixture_set": "mc264", "remap": false },
+  "26.4": { "document_mode": true, "forge": "26.4-67.0.8", "forge_loader": 67, "java": 25, "source_set": ["common", "inline/mc263", "inline/mc264"], "smoke_set": ["smoke", "smoke/mc264"], "smoke_platform": "26.4", "fixture_set": "mc264", "remap": false },
   "26.3": { "document_mode": true, "forge": "26.3-66.1.2", "forge_loader": 66, "java": 25, "source_set": ["common", "inline/mc263"], "smoke_platform": "modern", "remap": false },
   "26.2": { "forge": "26.2-65.1.5", "forge_loader": 65, "java": 25, "source_set": ["common"], "smoke_platform": "modern", "remap": false },
   "26.1.2": { "forge": "26.1.2-64.1.5", "forge_loader": 64, "java": 25, "source_set": ["common"], "smoke_platform": "26.1", "remap": false },

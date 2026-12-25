@@ -37,3 +37,16 @@ if (rootProject.minecraftTarget.document_mode) {
     addOverlays(sourceSets.main.java, [rootProject.file('document-client/src/main/java')])
     addOverlays(sourceSets.main.resources, [rootProject.file('document-client/src/main/resources')])
 }
+
+// Fixtures run on software Vulkan, which Minecraft skips by default since 26.4.
+ext.fixtureRun = ['smoke', 'documentSmoke', 'inlineSmoke', 'signSmoke'].any { project.hasProperty(it) }
+ext.allowSoftwareVulkan = 'renderpearl.vulkan.allowcpudevice'
+
+// Document, book and sign fixtures. A target's fixture_set overlays API differences.
+ext.configureFixtureSources = { sourceSet, String fixture ->
+    def roots = ['smoke/fixture-api', fixture].collectMany { root ->
+        [root] + (rootProject.minecraftTarget.fixture_set ? ["${root}/${rootProject.minecraftTarget.fixture_set}"] : [])
+    }
+    addOverlays(sourceSet.java, roots.collect { rootProject.file("${it}/src/main/java") })
+    addOverlays(sourceSet.resources, roots.collect { rootProject.file("${it}/src/main/resources") })
+}

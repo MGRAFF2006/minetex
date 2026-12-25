@@ -1,6 +1,7 @@
 package dev.minetex.document.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import dev.minetex.client.GameTexture;
 import dev.minetex.document.PdfSession;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -15,13 +16,12 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import com.mojang.blaze3d.platform.InputConstants;
 
 /** Only GPU upload and drawing run on the game thread; PDF work belongs to a killable JVM. */
-public class DocumentReaderScreen extends Screen {
+public class DocumentReaderScreen extends DocumentScreen {
     private static long nextTexture;
     private final Screen library;
     private final Path file;
@@ -160,7 +160,7 @@ public class DocumentReaderScreen extends Screen {
     private void upload(int index, BufferedImage image) {
         while (pages.size() >= 2) {
             Integer oldest = pages.keySet().iterator().next();
-            minecraft.getTextureManager().release(pages.remove(oldest).id());
+            pages.remove(oldest).texture().close();
         }
         Identifier id = Identifier.fromNamespaceAndPath("minetex", "document/" + nextTexture++);
         NativeImage nativeImage = new NativeImage(image.getWidth(), image.getHeight(), false);
@@ -170,8 +170,8 @@ public class DocumentReaderScreen extends Screen {
                     nativeImage.setPixel(x, y, image.getRGB(x, y));
                 }
             }
-            minecraft.getTextureManager().register(id, new DynamicTexture(() -> id.toString(), nativeImage));
-            pages.put(index, new PageTexture(id, image.getWidth(), image.getHeight()));
+            GameTexture texture = new GameTexture(id, nativeImage);
+            pages.put(index, new PageTexture(texture, image.getWidth(), image.getHeight()));
         } catch (RuntimeException | Error failure) {
             nativeImage.close();
             throw failure;
@@ -248,7 +248,7 @@ public class DocumentReaderScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void drawDocument(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, width, height, 0xff20252b);
         graphics.text(font, font.plainSubstrByWidth(title.getString(), width - 80), 72, 14, 0xffffffff);
         graphics.enableScissor(0, viewTop(), width, viewBottom());
@@ -258,7 +258,7 @@ public class DocumentReaderScreen extends Screen {
             int drawnHeight = Math.max(1, (int) Math.round(texture.height() * scale));
             int x = (width - drawnWidth) / 2 + (int) panX;
             int y = viewTop() + (viewBottom() - viewTop() - drawnHeight) / 2 + (int) panY;
-            graphics.blit(texture.id(), x, y, x + drawnWidth, y + drawnHeight, 0, 1, 0, 1);
+            graphics.blit(texture.texture().id(), x, y, x + drawnWidth, y + drawnHeight, 0, 1, 0, 1);
         } else {
             graphics.textWithWordWrap(font, Component.literal(status), 20, viewTop() + 20, width - 40, 0xfff2dfaa);
         }
@@ -268,7 +268,6 @@ public class DocumentReaderScreen extends Screen {
         if (width > 460) {
             graphics.text(font, "Scroll / drag to pan; +/- to zoom", 224, 38, 0xffc3cbd5);
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
@@ -328,7 +327,7 @@ public class DocumentReaderScreen extends Screen {
         if (request != null) { request.cancel(true); }
         if (active != null) { active.close(); }
         rasterizer.shutdownNow();
-        for (PageTexture texture : pages.values()) { minecraft.getTextureManager().release(texture.id()); }
+        for (PageTexture page : pages.values()) { page.texture().close(); }
         pages.clear();
         releaseDocument.run();
     }
@@ -336,5 +335,5 @@ public class DocumentReaderScreen extends Screen {
     @Override
     public void onClose() { DocumentNavigation.back(library); }
 
-    private record PageTexture(Identifier id, int width, int height) {}
+    private record PageTexture(GameTexture texture, int width, int height) {}
 }

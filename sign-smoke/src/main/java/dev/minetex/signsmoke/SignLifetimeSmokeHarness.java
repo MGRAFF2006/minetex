@@ -45,6 +45,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 /** Separate actual-client process: the final intentional failed submission poisons its sign lifetime. */
 public final class SignLifetimeSmokeHarness {
+    private static final String MINECRAFT = System.getProperty("minetex.fixture.minecraft");
     private static final int STRESS_CYCLES = 129;
     private static final String FAULT = "MINETEX_SIGN_LIFETIME_INTENTIONAL_QUEUED_FAILURE";
     private static final Map<FontDescription, GpuTextureView> NATIVE_VIEWS = new HashMap<>();
@@ -110,12 +111,12 @@ public final class SignLifetimeSmokeHarness {
                 || !(minecraft.gui.screen() instanceof TitleScreen title)) { return; }
         busy = true;
         try {
-            require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("sign-smoke-26.3"),
+            require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("sign-smoke-" + MINECRAFT),
                     "isolated sign lifetime game directory");
-            require(net.minecraft.SharedConstants.getCurrentVersion().id().equals("26.3"), "exact Minecraft26.3");
+            require(net.minecraft.SharedConstants.getCurrentVersion().id().equals(MINECRAFT), "exact Minecraft version");
             var device = com.mojang.blaze3d.systems.RenderSystem.getDevice().getDeviceInfo();
             require(device.name().toLowerCase(Locale.ROOT).contains("llvmpipe"), "installed software llvmpipe device");
-            evidence = Path.of(System.getProperty("minetex.signSmoke.screenshot", "build/sign-smoke/26.3/client.png")).toAbsolutePath();
+            evidence = Path.of(System.getProperty("minetex.signSmoke.screenshot", "build/sign-smoke/" + MINECRAFT + "/client.png")).toAbsolutePath();
             write(sibling("-lifetime-backend.txt"), "backend=" + device.backendName() + "\ndevice=" + device.name()
                     + "\ndriver=" + device.driverInfo() + "\n");
             minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);

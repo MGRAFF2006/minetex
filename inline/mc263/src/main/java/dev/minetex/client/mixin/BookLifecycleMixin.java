@@ -39,6 +39,8 @@ abstract class BookLifecycleMixin {
     @Inject(method = "close", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/renderer/texture/TextureManager;close()V"))
     private void minetex$shutdownBooks(CallbackInfo callback) {
+        // Since 26.4 the texture manager no longer frees textures it did not create.
+        FormulaGlyphs.clear();
         FormulaGlyphs.clearBooks();
         FormulaGlyphs.releaseRetiredBooks();
     }

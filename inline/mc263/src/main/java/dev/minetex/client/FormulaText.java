@@ -30,7 +30,7 @@ public final class FormulaText {
             Function<String, Optional<FontDescription>> register) {
         MutableComponent result = Component.empty();
         boolean[] changed = {false};
-        original.visit((style, text) -> {
+        GameText.forEachRun(original, (style, text) -> {
             for (MathParser.Segment segment : MathParser.parse(text)) {
                 Style displayStyle = style;
                 String displayText = segment.text();
@@ -49,8 +49,7 @@ public final class FormulaText {
                 }
                 result.append(Component.literal(displayText).setStyle(displayStyle));
             }
-            return Optional.empty();
-        }, Style.EMPTY);
+        });
         return changed[0] ? result : original;
     }
 }

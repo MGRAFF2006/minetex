@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import dev.minetex.document.client.DocumentCompileScreen;
 import dev.minetex.document.client.DocumentLibraryScreen;
 import dev.minetex.document.client.DocumentReaderScreen;
+import dev.minetex.smoke.api.FixtureApi;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,7 +19,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
@@ -27,6 +27,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 /** Development-only exercise of actual screens, input handlers and GPU page textures. */
 public final class DocumentSmokeHarness {
+    private static final String MINECRAFT = System.getProperty("minetex.fixture.minecraft");
     private static boolean started;
     private static boolean initializing;
     private static boolean stepping;
@@ -72,9 +73,9 @@ public final class DocumentSmokeHarness {
         minecraft.options.guiScale().set(2);
         minecraft.resizeGui();
         screenshot = Path.of(System.getProperty("minetex.documentSmoke.screenshot",
-                "build/document-smoke/26.3/client.png")).toAbsolutePath();
+                "build/document-smoke/" + MINECRAFT + "/client.png")).toAbsolutePath();
         folder = minecraft.gameDirectory.toPath().resolve("minetex/documents").toAbsolutePath();
-        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("document-smoke-26.3"),
+        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("document-smoke-" + MINECRAFT),
                 "fixture is isolated from ordinary game directories");
         for (String file : FILES) { require(Files.isRegularFile(folder.resolve(file)), "fixture exists: " + file); }
         log("initial screen=" + minecraft.gui.screen().getClass().getSimpleName());
@@ -174,7 +175,7 @@ public final class DocumentSmokeHarness {
                     capture(minecraft, "page-2-width", 9);
                 }
                 case 9 -> {
-                    reader.keyPressed(new KeyEvent(InputConstants.KEY_PAGEUP, 0, 0));
+                    reader.keyPressed(FixtureApi.key(InputConstants.KEY_PAGEUP, 0, 0));
                     require(reader.documentPage() == 0, "Page Up returns to previous cached page");
                     click(reader, "Fit page");
                     require(reader.panX() == 0 && reader.panY() == 0, "fit page recenters pan");
@@ -461,7 +462,7 @@ public final class DocumentSmokeHarness {
     private static void finish(Minecraft minecraft) throws IOException {
         Files.createDirectories(screenshot.getParent());
         Files.writeString(screenshot.resolveSibling(screenshot.getFileName() + ".passed"),
-                "PASS Minecraft 26.3: actual title/book library entries, full LaTeX PDF pages, "
+                "PASS Minecraft " + MINECRAFT + ": actual title/book library entries, full LaTeX PDF pages, "
                 + "GPU textures, fit/zoom/scroll/drag, navigation, cancel/close/reopen, "
                 + "origin preservation, invalid/huge PDF errors, empty library, GUI scale."
                 + (compileSmoke ? " Explicit local real-engine compilation, missing engine, source error, retained project and cancel." : "")
@@ -489,7 +490,7 @@ public final class DocumentSmokeHarness {
         Button button = screen.children().stream().filter(child -> child instanceof Button)
                 .map(child -> (Button) child).filter(candidate -> candidate.getMessage().getString().equals(label))
                 .findFirst().orElseThrow(() -> new IllegalStateException("MINETEX_DOCUMENT_SMOKE FAIL: no button " + label));
-        require(button.active && button.visible, "button is enabled: " + label);
+        require(button.active && FixtureApi.isVisible(button), "button is enabled: " + label);
         MouseButtonEvent event = mouse(button.getX() + button.getWidth() / 2.0,
                 button.getY() + button.getHeight() / 2.0);
         require(screen.mouseClicked(event, false), "screen handles click: " + label);

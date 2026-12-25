@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.minetex.client.FormulaGlyphs;
 import dev.minetex.signsmoke.mixin.SignEditAccessor;
+import dev.minetex.smoke.api.FixtureApi;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -25,7 +26,6 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.HangingSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.SignEditScreen;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.core.BlockPos;
@@ -59,6 +59,7 @@ import net.minecraft.world.scores.ScoreHolder;
 
 /** Actual native sign editing and server interactions in a disposable integrated world. */
 public final class SignInteractionSmokeHarness {
+    private static final String MINECRAFT = System.getProperty("minetex.fixture.minecraft");
     private static final String SEED = "\\(x^2\\)";
     private static final String FRACTION_57 = "\\(\\frac1i\\)";
     private static final String FRACTION_61 = "\\(\\frac12\\)";
@@ -96,12 +97,12 @@ public final class SignInteractionSmokeHarness {
         require(screen == null || !screen.getClass().getSimpleName().equals("LoadingErrorScreen"), "no loader error screen");
         if (!(screen instanceof TitleScreen title)) { return; }
         initializing = true;
-        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("sign-smoke-26.3"),
+        require(minecraft.gameDirectory.toPath().toAbsolutePath().normalize().toString().contains("sign-smoke-" + MINECRAFT),
                 "isolated sign interaction game directory");
-        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals("26.3"), "exact Minecraft 26.3");
+        require(net.minecraft.SharedConstants.getCurrentVersion().id().equals(MINECRAFT), "exact Minecraft version");
         var device = RenderSystem.getDevice().getDeviceInfo();
         require(device.name().toLowerCase(Locale.ROOT).contains("llvmpipe"), "isolated software llvmpipe device");
-        evidence = Path.of(System.getProperty("minetex.signSmoke.screenshot", "build/sign-smoke/26.3/client.png")).toAbsolutePath();
+        evidence = Path.of(System.getProperty("minetex.signSmoke.screenshot", "build/sign-smoke/" + MINECRAFT + "/client.png")).toAbsolutePath();
         write(sibling("-interaction-backend.txt"), "backend=" + device.backendName() + "\ndevice=" + device.name() + "\n");
         minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
         minecraft.options.narrator().set(NarratorStatus.OFF);
@@ -175,8 +176,8 @@ public final class SignInteractionSmokeHarness {
                         "native packet opens correct standing/hanging editor");
                 require(access.minetexSignInteraction$slot() == slot(face()), "native player position selected correct front/back face");
                 require(Arrays.equals(access.minetexSignInteraction$messages(), EXPECTED[face()]), "editor reads exact selected raw source");
-                require(editor.keyPressed(new KeyEvent(InputConstants.KEY_DOWN, 0, 0)), "native Down selects formula row");
-                require(access.minetexSignInteraction$line() == 1, "formula row is selected");
+                SignEditor.pressDown(editor);
+                require(SignEditor.row(editor) == 1, "formula row is selected");
                 key(editor, InputConstants.KEY_A, 'a');
                 key(editor, InputConstants.KEY_C, 'c');
                 require(minecraft.keyboardHandler.getClipboard().equals(SEED), "native Select All and Copy preserve raw delimiters");
@@ -192,8 +193,8 @@ public final class SignInteractionSmokeHarness {
                 require(access().minetexSignInteraction$messages()[1].equals(hanging() ? FRACTION_57 : FRACTION_61),
                         "61px raw source rejected by hanging editor and accepted by ordinary editor");
                 if (!hanging()) { pasteSelected(minecraft, FRACTION_57); }
-                access().minetexSignInteraction$field().setCursorToEnd();
-                require(!access().minetexSignInteraction$field().isSelecting(), "width rejection starts with no selected text");
+                SignEditor.moveCursorToEnd(editor);
+                require(!SignEditor.isSelecting(editor), "width rejection starts with no selected text");
                 String addition = "W".repeat(30);
                 require(minecraft.font.width(FRACTION_57 + addition) > (hanging() ? 60 : 90), "append negative control exceeds actual native source width");
                 minecraft.keyboardHandler.setClipboard(addition);
@@ -535,7 +536,7 @@ public final class SignInteractionSmokeHarness {
     }
 
     private static void key(Screen screen, int input, int keycode) {
-        require(screen.keyPressed(new KeyEvent(input, keycode, InputConstants.MOD_CONTROL)), "native editor handles source shortcut " + (char) keycode);
+        require(screen.keyPressed(FixtureApi.key(input, keycode, InputConstants.MOD_CONTROL)), "native editor handles source shortcut " + (char) keycode);
     }
 
     private static void pasteSelected(Minecraft minecraft, String source) {
@@ -548,7 +549,7 @@ public final class SignInteractionSmokeHarness {
         Button button = editor.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(candidate -> candidate.getMessage().getString().equals(Component.translatable("gui.done").getString()))
                 .findFirst().orElseThrow();
-        require(button.active && button.visible, "native Done is available");
+        require(button.active && FixtureApi.isVisible(button), "native Done is available");
         var event = new MouseButtonEvent(button.getX() + button.getWidth() / 2.0,
                 button.getY() + button.getHeight() / 2.0, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
         require(editor.mouseClicked(event, false), "actual native Done button handles click");
@@ -560,7 +561,7 @@ public final class SignInteractionSmokeHarness {
         Button button = screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(candidate -> candidate.getMessage().getString().equals(label.getString()))
                 .findFirst().orElseThrow();
-        require(button.active && button.visible, "expected native continuation button is available");
+        require(button.active && FixtureApi.isVisible(button), "expected native continuation button is available");
         var event = new MouseButtonEvent(button.getX() + button.getWidth() / 2.0,
                 button.getY() + button.getHeight() / 2.0, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
         require(screen.mouseClicked(event, false), "actual native confirmation button handles click");
@@ -710,7 +711,7 @@ public final class SignInteractionSmokeHarness {
 
     private static void finish(Minecraft minecraft) {
         require(CAPTURES.size() == 28 && CAPTURES.stream().distinct().count() == 28, "all 28 distinct actual interaction states captured");
-        write(sibling("-interaction.json"), "{\n  \"minecraft\": \"26.3\",\n  \"scope\": \"native-sign-interactions\",\n"
+        write(sibling("-interaction.json"), "{\n  \"minecraft\": \"" + MINECRAFT + "\",\n  \"scope\": \"native-sign-interactions\",\n"
                 + "  \"filtering\": \"fixture-only native branch override; account setting unverified\",\n  \"captures\": ["
                 + String.join(", ", CAPTURES.stream().map(name -> "\"" + name + "\"").toList()) + "]\n}\n");
         write(evidence.resolveSibling(evidence.getFileName() + ".interaction.passed"),

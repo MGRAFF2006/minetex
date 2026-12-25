@@ -13,8 +13,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.TextRenderable;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.renderer.blockentity.state.SignRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
@@ -78,12 +76,10 @@ public final class SignSubmitTrace {
                 context.nativeLight, context.nativeOutline));
     }
 
-    public static void uploaded(Identifier id, AbstractTexture texture) {
+    public static void uploaded(Identifier id, NativeImage pixels, GpuTextureView view) {
         if (!id.getNamespace().equals("minetex") || !id.getPath().startsWith("sign-texture/")) { return; }
-        require(texture instanceof DynamicTexture, "sign upload uses a real DynamicTexture");
-        DynamicTexture dynamic = (DynamicTexture) texture;
-        requireNativeInk(dynamic.getPixels());
-        INK_TEXTURES.add(dynamic.getTextureView());
+        requireNativeInk(pixels);
+        INK_TEXTURES.add(view);
     }
 
     public static List<Row> rows(BlockPos pos) {

@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+version=${1:-26.3}
+case "$version" in 26.3|26.4|26.4.1) ;; *) echo 'Choose Minecraft 26.3, 26.4 or 26.4.1.' >&2; exit 2 ;; esac
 baseline_dir=${MINETEX_SIGN_RELOAD_BASELINES:?Set MINETEX_SIGN_RELOAD_BASELINES to the preserved per-loader healthy-reload PNG directory}
-folder=build/sign-smoke/26.3
+folder="build/sign-smoke/$version"
 mkdir -p "$folder"
 for loader in fabric forge; do
     test -f "$baseline_dir/$loader-lifetime-healthy-reload.png"
     rm -f "$folder/$loader.png.reload-visual.passed"
 done
-./gradlew :fabric:signSmokeClasses :forge:classes -PsignSmoke -Pminecraft_version=26.3 \
+./gradlew :fabric:signSmokeClasses :forge:classes -PsignSmoke -Pminecraft_version="$version" \
     --max-workers=1 --no-daemon --offline > "$folder/reload-visual-build.log" 2>&1
 for loader in fabric forge; do
-    mkdir -p "$loader/run/sign-smoke-26.3"
-    cat > "$loader/run/sign-smoke-26.3/options.txt" <<'OPTIONS'
+    mkdir -p "$loader/run/sign-smoke-$version"
+    cat > "$loader/run/sign-smoke-$version/options.txt" <<'OPTIONS'
 soundCategory_master:0.0
 narrator:0
 pauseOnLostFocus:false
@@ -26,7 +28,7 @@ OPTIONS
         MINETEX_SIGN_RELOAD_BASELINE="$baseline_dir/$loader-lifetime-healthy-reload.png" \
         LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null timeout 300s \
         xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' \
-        ./gradlew ":$loader:runClient" -PsignSmoke -Pminecraft_version=26.3 \
+        ./gradlew ":$loader:runClient" -PsignSmoke -Pminecraft_version="$version" \
         --max-workers=1 --no-daemon --offline > "$folder/$loader-reload-visual.log" 2>&1
     python3 - "$folder" "$loader" "$baseline_dir" <<'PY'
 from pathlib import Path
