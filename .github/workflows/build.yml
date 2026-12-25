@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-java@v6.1.0
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: '25'
       - run: python3 scripts/test-resource-pack.py
       - run: python3 scripts/test-ci-build.py
@@ -83,7 +83,7 @@ jobs:
       - run: echo "$MINECRAFT_VERSION" > .ci-target
       - uses: actions/setup-java@v6.1.0
         with:
-          distribution: temurin
+          distribution: zulu
           # Forge's preparation needs a JDK 8 (modifyAccess). ubuntu-latest
           # (26.04) ships none, and Forge's own Disco download of it can fail
           # checksum verification and stay cached. The last version is default.
