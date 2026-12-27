@@ -7,16 +7,26 @@ needs the mod. Servers and players without MineTeX receive the original text.
 
 ## Install
 
-The [loader and JAR table](compat/LOADERS.md) lists build outputs. There is
-currently no public download linked here. To build locally, see [Develop](#develop).
+1. Open the [latest release](https://github.com/MGRAFF2006/minetex/releases/latest)
+   and download **one** JAR: the one naming your loader and your **exact** Minecraft
+   version. For Fabric on 26.4.1 that is `minetex-fabric-26.4.1-0.1.0.jar`.
+2. Close the game and put the JAR into the `mods` folder of that profile.
+   Remove any older MineTeX JAR there.
+3. Start the profile with Fabric Loader 0.20.1 or newer, or with the Forge version
+   from the [version table](compat/LOADERS.md).
 
-1. Find your profile's **exact Minecraft version** in the table.
-   Check its Java version and choose one available loader. Some versions support only Fabric.
-2. Install or select that Fabric Loader or Forge profile. With the game closed,
-   put **only the JAR in your loader's column** in that profile's `mods/` folder.
-   Keep the `-srg.jar` suffix where shown. Skip `-dev.jar` and `-sources.jar`.
-3. Launch that profile. MineTeX bundles JLaTeXMath and its fonts. You can use
-   chat math without Fabric API or a TeX installation.
+You don't need Fabric API or a TeX installation for chat math. Some versions support
+only Fabric. On older Forge versions the right file ends in `-srg.jar`. To build
+MineTeX yourself, see [Develop](#develop).
+
+**What was tested:** all test games ran offline with software rendering, not on a
+real graphics card. The newest three versions were tested on Fabric and Forge.
+Twelve older versions were rerun on Fabric for 0.1.0. The remaining versions and
+the older Forge builds were built but not rerun for this release. The
+[test record](assets/26.4/README.md) has the details.
+
+**How it was made:** the code was largely written with AI agents under
+Mathis Graff's direction.
 
 ## Try your first equation
 

@@ -6,7 +6,8 @@ Use Fabric Loader `>=0.20.1` or the Forge version shown beside the filename.
 **Unavailable** means there is no MineTeX build for that combination.
 For older Forge versions, the file ending in `-srg.jar` is the production build.
 
-These are build filenames. [Install MineTeX](../README.md#install) and
+Download the file from the
+[latest release](https://github.com/MGRAFF2006/minetex/releases/latest). [Install MineTeX](../README.md#install) and
 [try your first equation](../README.md#try-your-first-equation).
 
 | Minecraft | Java | Fabric JAR | Forge version and JAR |
